@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 104 104">
+  <title>Segel hasil ronde</title>
+  <g fill="none" stroke="#E9B949" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-opacity=".65" stroke-width="1.4" d="M10 40a44 44 0 0 1 30-30m24 0a44 44 0 0 1 30 30m0 24a44 44 0 0 1-30 30m-24 0a44 44 0 0 1-30-30"/>
+    <circle cx="52" cy="52" r="34" stroke-opacity=".6" stroke-width="1.4"/>
+    <path stroke-width="2" d="M52 9v5m0 76v5M9 52h5m76 0h5m-60 0c8-4 13-9 17-17 4 8 9 13 17 17-8 4-13 9-17 17-4-8-9-13-17-17Z"/>
+  </g>
+  <circle cx="52" cy="52" r="2.7" fill="#E9B949"/>
+</svg>

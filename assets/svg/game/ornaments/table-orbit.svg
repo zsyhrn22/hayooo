@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="324" viewBox="0 0 324 324">
+  <title>Garis melingkar meja</title>
+  <g fill="none" stroke="#9B818E">
+    <circle cx="162" cy="162" r="145" stroke-opacity=".37" stroke-width="1.2"/>
+    <circle cx="162" cy="162" r="135" stroke-opacity=".27" stroke-width="1.2"/>
+    <path stroke-opacity=".52" stroke-linecap="round" stroke-width="1.4" d="M17 147v30m290-30v30M147 17h30m-30 290h30"/>
+  </g>
+  <path fill="#CA738B" fill-opacity=".64" d="m162 11 4 6-4 6-4-6Zm0 290 4 6-4 6-4-6ZM11 162l6-4 6 4-6 4Zm290 0 6-4 6 4-6 4Z"/>
+</svg>

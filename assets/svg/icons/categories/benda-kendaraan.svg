@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <title>Ikon kategori Benda dan Kendaraan</title>
+  <g fill="none" stroke="#F6F1E7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4h3l2.1 11h9.1M9 7h9v8M12 7V4h4v3m-7 4h9"/>
+    <circle cx="10" cy="19.5" r="1.4"/>
+    <circle cx="17.5" cy="19.5" r="1.4"/>
+  </g>
+</svg>
