@@ -1,5 +1,6 @@
 import 'package:hayooo/core/assets/app_assets.dart';
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:hayooo/features/game/domain/types.dart';
@@ -99,43 +100,14 @@ class ResultScreen extends StatelessWidget {
           ],
         ),
         body: SingleChildScrollView(
-          padding: const EdgeInsets.only(bottom: HayoooSpacing.md),
+          padding: const EdgeInsets.only(bottom: HayoooSpacing.xs),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               Center(
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween<double>(begin: 0, end: 1),
-                  duration: HayoooMotion.resolve(context, HayoooMotion.reveal),
-                  curve: HayoooMotion.decelerateCurve,
-                  builder: (context, t, child) => Opacity(
-                    opacity: t,
-                    child: Transform.scale(
-                      scale: 0.86 + 0.14 * t,
-                      child: child,
-                    ),
-                  ),
-                  child: SizedBox(
-                    width: 88,
-                    height: 88,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: <Widget>[
-                        ExcludeSemantics(
-                          child: HayoooSvg(
-                            AppAssets.ornamentResultSeal,
-                            size: 88,
-                            color: accent.withValues(alpha: 0.7),
-                          ),
-                        ),
-                        HayoooSvg(
-                          AppAssets.roleIcon(_winningRole.name),
-                          size: 36,
-                          color: accent,
-                        ),
-                      ],
-                    ),
-                  ),
+                child: _ResultHeroMedallion(
+                  roleSlug: _winningRole.name,
+                  accent: accent,
                 ),
               ),
               const SizedBox(height: HayoooSpacing.sm),
@@ -171,15 +143,14 @@ class ResultScreen extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: HayoooSpacing.lg),
-              Container(
-                padding: const EdgeInsets.all(HayoooSpacing.md),
-                decoration: BoxDecoration(
-                  color: colors.surfaceRaised,
-                  borderRadius: const BorderRadius.all(
-                    Radius.circular(HayoooRadius.panel),
-                  ),
-                  border: Border.all(color: colors.divider),
-                ),
+              HayoooPrintPanel(
+                notchRadius: HayoooCardMetrics.notchPlaque,
+                backgroundColor: colors.surfaceRaised,
+                borderColor: accent.withValues(alpha: 0.52),
+                doubleLine: true,
+                innerLineColor: accent.withValues(alpha: 0.22),
+                showDiamonds: true,
+                diamondColor: accent.withValues(alpha: 0.65),
                 child: Column(
                   children: <Widget>[
                     _ResultDetailRow(
@@ -187,13 +158,13 @@ class ResultScreen extends StatelessWidget {
                       value: result.original,
                       accent: colors.roleMortal,
                     ),
-                    Divider(height: 20, color: colors.divider),
+                    Divider(height: HayoooSpacing.lg, color: colors.divider),
                     _ResultDetailRow(
                       label: AppStrings.similarWordLabel,
                       value: result.similar,
                       accent: colors.roleVampire,
                     ),
-                    Divider(height: 20, color: colors.divider),
+                    Divider(height: HayoooSpacing.lg, color: colors.divider),
                     _ResultDetailRow(
                       label: AppStrings.categoryWordLabel,
                       value: result.category.name,
@@ -202,29 +173,109 @@ class ResultScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: HayoooSpacing.xl),
+              const SizedBox(height: HayoooSpacing.lg),
+              const HayoooDiamondDivider(),
+              const SizedBox(height: HayoooSpacing.md),
               Text(AppStrings.roundResultRolesHeader, style: text.title),
               const SizedBox(height: HayoooSpacing.sm),
-              for (var i = 0; i < result.scores.length; i++) ...<Widget>[
-                _ScoreBreakdownRow(
-                  playerName: nameById[result.scores[i].playerId] ?? 'Pemain',
-                  roleSlug: _roleSlug(
-                    result.roles[result.scores[i].playerId] ?? Role.mortal,
-                  ),
-                  roleLabel: _roleLabel(
-                    result.roles[result.scores[i].playerId] ?? Role.mortal,
-                  ),
-                  delta: result.scores[i],
+              HayoooPrintPanel(
+                doubleLine: true,
+                innerLineColor: colors.divider.withValues(alpha: 0.65),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    for (var i = 0; i < result.scores.length; i++) ...<Widget>[
+                      _ScoreBreakdownRow(
+                        playerName:
+                            nameById[result.scores[i].playerId] ??
+                            AppStrings.playerFallbackName,
+                        roleSlug: _roleSlug(
+                          result.roles[result.scores[i].playerId] ??
+                              Role.mortal,
+                        ),
+                        roleLabel: _roleLabel(
+                          result.roles[result.scores[i].playerId] ??
+                              Role.mortal,
+                        ),
+                        delta: result.scores[i],
+                      ),
+                      if (i < result.scores.length - 1)
+                        Divider(
+                          height: HayoooSpacing.lg,
+                          color: colors.divider,
+                        ),
+                    ],
+                  ],
                 ),
-                if (i < result.scores.length - 1)
-                  Divider(height: 20, color: colors.divider),
-              ],
+              ),
             ],
           ),
         ),
       ),
     );
   }
+}
+
+class _ResultHeroMedallion extends StatefulWidget {
+  const new({required this.roleSlug, required this.accent});
+
+  final String roleSlug;
+  final Color accent;
+
+  @override
+  State<_ResultHeroMedallion> createState() => _ResultHeroMedallionState();
+}
+
+class _ResultHeroMedallionState extends State<_ResultHeroMedallion>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: HayoooMotion.reveal,
+  );
+  late final CurvedAnimation _opacity = CurvedAnimation(
+    parent: _controller,
+    curve: HayoooMotion.decelerateCurve,
+  );
+  late final Animation<double> _scale = Tween<double>(
+    begin: 0.86,
+    end: 1,
+  ).animate(_opacity);
+  var _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final duration = HayoooMotion.resolve(context, HayoooMotion.reveal);
+    _controller.duration = duration;
+    if (!_started) {
+      _started = true;
+      if (duration == Duration.zero) {
+        _controller.value = 1;
+      } else {
+        _controller.forward();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _opacity.dispose();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: _opacity,
+    child: ScaleTransition(
+      scale: _scale,
+      child: HayoooIconMedallion(
+        iconAsset: AppAssets.roleIcon(widget.roleSlug),
+        accentColor: widget.accent,
+        showSeal: true,
+      ),
+    ),
+  );
 }
 
 class _ResultDetailRow extends StatelessWidget {
@@ -266,7 +317,8 @@ class _ResultDetailRow extends StatelessWidget {
       builder: (context, constraints) {
         final compact =
             constraints.maxWidth < 260 ||
-            MediaQuery.textScalerOf(context).scale(1) >= 1.3;
+            MediaQuery.textScalerOf(context).scale(1) >=
+                HayoooSpacing.compactTextScale;
         if (compact) {
           return SizedBox(
             width: double.infinity,
@@ -310,7 +362,7 @@ class _ScoreBreakdownRow extends StatelessWidget {
   List<String> _breakdownParts() {
     final parts = <String>[];
     if (delta.base > 0) {
-      parts.add('Menang (+${delta.base})');
+      parts.add(AppStrings.bonusWinBase(delta.base));
     }
     if (delta.survival > 0) {
       parts.add(
@@ -340,18 +392,19 @@ class _ScoreBreakdownRow extends StatelessWidget {
     final text = context.hayoooText;
     final parts = _breakdownParts();
 
-    final score = Text(
-      AppStrings.scorePoints(delta.total),
-      style: text.label.copyWith(
-        color: delta.total > 0 ? colors.amber : colors.onSurfaceMuted,
-        fontFeatures: const [FontFeature.tabularFigures()],
-      ),
-    );
     return LayoutBuilder(
       builder: (context, constraints) {
         final compact =
             constraints.maxWidth < 300 ||
-            MediaQuery.textScalerOf(context).scale(1) >= 1.3;
+            MediaQuery.textScalerOf(context).scale(1) >=
+                HayoooSpacing.compactTextScale;
+        final score = Text(
+          AppStrings.scorePoints(delta.total),
+          textAlign: compact ? TextAlign.left : TextAlign.right,
+          style: text.label.tabular.copyWith(
+            color: delta.total > 0 ? colors.amber : colors.onSurfaceMuted,
+          ),
+        );
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -359,13 +412,7 @@ class _ScoreBreakdownRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    playerName,
-                    style: text.body.copyWith(
-                      color: colors.onSurface,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  Text(playerName, style: text.bodyStrong),
                   const SizedBox(height: HayoooSpacing.xxs),
                   HayoooRoleBadge(
                     roleSlug: roleSlug,
@@ -390,8 +437,11 @@ class _ScoreBreakdownRow extends StatelessWidget {
             ),
             if (!compact) ...[
               const SizedBox(width: HayoooSpacing.sm),
-              Flexible(
-                child: Align(alignment: Alignment.topRight, child: score),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: constraints.maxWidth * 0.45,
+                ),
+                child: score,
               ),
             ],
           ],

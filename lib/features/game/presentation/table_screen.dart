@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:hayooo/core/assets/app_assets.dart';
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:hayooo/features/game/domain/types.dart';
@@ -45,6 +46,7 @@ class TableScreen extends StatefulWidget {
     required this.onSelectOut,
     required this.onCancelRound,
     required this.onBackToHome,
+    this.currentSpeakerId,
     this.onNextSpeaker,
     this.soundEnabled = true,
     this.onToggleSound,
@@ -55,6 +57,7 @@ class TableScreen extends StatefulWidget {
 
   final List<TableSeat> seats;
   final String firstSpeakerName;
+  final String? currentSpeakerId;
   final TimerDuration timerDuration;
   final int remainingMs;
   final bool isTimerRunning;
@@ -99,7 +102,8 @@ class _TableScreenState extends State<TableScreen>
     final animate =
         widget.isTimerRunning &&
         widget.timerDuration != TimerDuration.off &&
-        !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
+        HayoooMotion.resolve(context, const Duration(milliseconds: 1400)) !=
+            Duration.zero;
     if (animate && !_pulse.isAnimating) {
       _pulse.repeat(reverse: true);
     } else if (!animate && _pulse.isAnimating) {
@@ -112,7 +116,8 @@ class _TableScreenState extends State<TableScreen>
   void _checkTimerAudioCues(TableScreen oldWidget) {
     if (widget.timerDuration == TimerDuration.off) return;
     final totalMs = widget.timerDuration.seconds * 1000;
-    if (widget.firstSpeakerName != oldWidget.firstSpeakerName ||
+    if (widget.currentSpeakerId != oldWidget.currentSpeakerId ||
+        widget.firstSpeakerName != oldWidget.firstSpeakerName ||
         widget.remainingMs >= totalMs) {
       _lastTickSecond = null;
       _notifiedTimeUp = false;
@@ -257,11 +262,10 @@ class _TableScreenState extends State<TableScreen>
                     ],
                   ),
                 ),
-              PopupMenuItem(
+              const PopupMenuItem(
                 value: _TableMenuAction.cancelRound,
-                child: Text(
+                child: HayoooPopupDestructiveText(
                   AppStrings.tableCancelRoundAction,
-                  style: TextStyle(color: colors.onErrorContainer),
                 ),
               ),
             ],
@@ -294,6 +298,7 @@ class _TableScreenState extends State<TableScreen>
                   const SizedBox(height: HayoooSpacing.xs),
                   _TableOrbitArena(
                     seats: orderedSeats,
+                    currentSpeakerId: widget.currentSpeakerId,
                     currentSpeakerName: widget.firstSpeakerName,
                     timerEnabled: timerEnabled,
                     clockText: _formatClock(widget.remainingMs),
@@ -362,6 +367,7 @@ class _TimerIconButton extends StatelessWidget {
 class _TableOrbitArena extends StatelessWidget {
   const new({
     required this.seats,
+    required this.currentSpeakerId,
     required this.currentSpeakerName,
     required this.timerEnabled,
     required this.clockText,
@@ -373,6 +379,7 @@ class _TableOrbitArena extends StatelessWidget {
   });
 
   final List<TableSeat> seats;
+  final String? currentSpeakerId;
   final String currentSpeakerName;
   final bool timerEnabled;
   final String clockText;
@@ -382,8 +389,14 @@ class _TableOrbitArena extends StatelessWidget {
   final Animation<double> pulse;
   final Widget? controls;
 
-  List<Rect>? _seatPositions(Size size, double textScale) {
-    if (seats.isEmpty || seats.length > 10 || textScale >= 1.5) return null;
+  List<Rect>? _seatPositions(Size size, double screenWidth, double textScale) {
+    if (seats.isEmpty ||
+        seats.length > 10 ||
+        textScale >= 1.5 ||
+        (textScale >= HayoooSpacing.compactTextScale && seats.length >= 9) ||
+        screenWidth < 320) {
+      return null;
+    }
 
     final widthFactor = switch (seats.length) {
       <= 6 => 0.30,
@@ -415,12 +428,13 @@ class _TableOrbitArena extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = math.min<double>(constraints.maxWidth, 396);
         final size = Size(width, width * 1.04);
         final scale = MediaQuery.textScalerOf(context).scale(1);
-        final positions = _seatPositions(size, scale);
+        final positions = _seatPositions(size, screenWidth, scale);
 
         Widget timer(double diameter) => _CenterOrbitTimer(
           diameter: diameter,
@@ -436,7 +450,10 @@ class _TableOrbitArena extends StatelessWidget {
             _OrbitSeatBadge(
               seat: seat,
               isCurrentSpeaker:
-                  seat.isActive && seat.name == currentSpeakerName,
+                  seat.isActive &&
+                  (currentSpeakerId != null
+                      ? seat.playerId == currentSpeakerId
+                      : seat.name == currentSpeakerName),
               onOrbit: onOrbit,
               dense: onOrbit && seats.length >= 9,
             );
@@ -506,24 +523,26 @@ class _TableSurface extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.hayoooColors;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          center: const Alignment(-0.15, -0.2),
-          radius: 0.66,
-          colors: [
-            Color.alphaBlend(
-              colors.cardCover.withValues(alpha: 0.50),
+    return RepaintBoundary(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            center: const Alignment(-0.15, -0.2),
+            radius: 0.66,
+            colors: [
+              Color.alphaBlend(
+                colors.cardCover.withValues(alpha: 0.50),
+                colors.surfaceRaised,
+              ),
               colors.surfaceRaised,
-            ),
-            colors.surfaceRaised,
-            colors.surface,
-          ],
-          stops: const [0.1, 0.76, 1],
+              colors.surface,
+            ],
+            stops: const [0.1, 0.76, 1],
+          ),
         ),
+        child: const HayoooSvg(AppAssets.ornamentTableOrbit),
       ),
-      child: const HayoooSvg(AppAssets.ornamentTableOrbit),
     );
   }
 }
@@ -564,16 +583,15 @@ class _CenterOrbitTimer extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             if (timerEnabled)
-              AnimatedBuilder(
-                animation: pulse,
-                builder: (context, _) => CustomPaint(
+              RepaintBoundary(
+                child: CustomPaint(
                   size: Size.square(diameter),
                   painter: _OrbitProgressPainter(
                     progress: progress,
                     color: ringColor,
                     trackColor: colors.divider,
                     strokeWidth: 2.5,
-                    pulse: pulse.value,
+                    pulse: pulse,
                   ),
                 ),
               ),
@@ -592,18 +610,22 @@ class _CenterOrbitTimer extends StatelessWidget {
                             ),
                           ),
                           if (isTimeUp)
-                            Text(
-                              AppStrings.tableTimeUpTitle,
-                              style: text.caption.copyWith(color: ringColor),
+                            Semantics(
+                              liveRegion: true,
+                              child: Text(
+                                AppStrings.tableTimeUpTitle,
+                                style: text.caption.copyWith(color: ringColor),
+                              ),
                             ),
                         ],
                       ),
                     )
-                  : Opacity(
-                      opacity: 0.86,
-                      child: HayoooSvg(
-                        AppAssets.brandMark,
-                        size: diameter * 0.51,
+                  : HayoooSvg(
+                      AppAssets.brandMark,
+                      size: diameter * 0.51,
+                      colorFilter: ColorFilter.mode(
+                        Colors.white.withValues(alpha: 0.86),
+                        BlendMode.modulate,
                       ),
                     ),
             ),
@@ -615,19 +637,24 @@ class _CenterOrbitTimer extends StatelessWidget {
 }
 
 class _OrbitProgressPainter extends CustomPainter {
-  const new({
+  new({
     required this.progress,
     required this.color,
     required this.trackColor,
     required this.strokeWidth,
     required this.pulse,
-  });
+  }) : super(repaint: pulse);
 
   final double progress;
   final Color color;
   final Color trackColor;
   final double strokeWidth;
-  final double pulse;
+  final Animation<double> pulse;
+
+  final Paint _trackPaint = Paint()..style = PaintingStyle.stroke;
+  final Paint _activePaint = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -635,24 +662,22 @@ class _OrbitProgressPainter extends CustomPainter {
     final radius = size.width * 0.43;
     final rect = Rect.fromCircle(center: center, radius: radius);
 
-    final trackPaint = Paint()
+    _trackPaint
       ..color = trackColor
-      ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth;
-    canvas.drawArc(rect, 0, math.pi * 2, false, trackPaint);
+    canvas.drawArc(rect, 0, math.pi * 2, false, _trackPaint);
 
     if (progress <= 0) return;
-    final activePaint = Paint()
-      ..color = color.withValues(alpha: 0.85 + pulse * 0.15)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth + pulse * 1.2
-      ..strokeCap = StrokeCap.round;
+    final pulseValue = pulse.value;
+    _activePaint
+      ..color = color.withValues(alpha: 0.85 + pulseValue * 0.15)
+      ..strokeWidth = strokeWidth + pulseValue * 1.2;
     canvas.drawArc(
       rect,
       -math.pi / 2,
       math.pi * 2 * progress,
       false,
-      activePaint,
+      _activePaint,
     );
   }
 
@@ -695,8 +720,13 @@ class _OrbitSeatBadge extends StatelessWidget {
     final role = isOut ? seat.revealedRole : null;
     final roleName = _roleLabel(role);
     final semanticLabel = isOut
-        ? '${seat.name}, ${roleName == null ? 'gugur' : '$roleName gugur'}'
-        : (isCurrentSpeaker ? '${seat.name}, giliran clue' : seat.name);
+        ? AppStrings.tableSeatOutSemantics(seat.name, roleName)
+        : (isCurrentSpeaker
+              ? AppStrings.tableSeatCurrentSemantics(seat.name)
+              : seat.name);
+    final borderColor = isCurrentSpeaker
+        ? colors.amber
+        : (isOut ? colors.divider : colors.outline.withValues(alpha: 0.7));
 
     return Semantics(
       selected: isCurrentSpeaker ? true : null,
@@ -707,7 +737,7 @@ class _OrbitSeatBadge extends StatelessWidget {
           color: isOut ? colors.surface : colors.surfaceRaised,
           borderRadius: BorderRadius.circular(HayoooRadius.compact),
           border: Border.all(
-            color: isCurrentSpeaker ? colors.amber : colors.sheetTopRim,
+            color: borderColor,
             width: isCurrentSpeaker ? 1.5 : 1,
           ),
         ),

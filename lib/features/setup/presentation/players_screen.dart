@@ -1,5 +1,6 @@
 import 'package:hayooo/core/assets/app_assets.dart';
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:hayooo/features/game/domain/types.dart';
@@ -142,36 +143,24 @@ class _PlayersScreenState extends State<PlayersScreen> {
                       ),
                     ),
                     const SizedBox(width: HayoooSpacing.xs),
-                    Semantics(
-                      button: true,
+                    HayoooSelectableTile(
+                      onTap: canAdd ? _handleAdd : null,
                       enabled: canAdd,
-                      label: AppStrings.addPlayerSemantics,
-                      child: Material(
-                        color: canAdd ? colors.primary : colors.surfaceDisabled,
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(HayoooRadius.control),
-                        ),
-                        child: InkWell(
-                          onTap: canAdd ? _handleAdd : null,
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(HayoooRadius.control),
-                          ),
-                          child: SizedBox(
-                            width: HayoooSpacing.inputMinHeight,
-                            height: HayoooSpacing.inputMinHeight,
-                            child: Center(
-                              child: HayoooSvg(
-                                AppAssets.icAdd,
-                                size: 24,
-                                color: canAdd
-                                    ? colors.onPrimary
-                                    : colors.onSurfaceMuted.withValues(
-                                        alpha: 0.45,
-                                      ),
-                              ),
-                            ),
-                          ),
-                        ),
+                      borderRadius: HayoooRadius.control,
+                      padding: EdgeInsets.zero,
+                      color: colors.primary,
+                      borderColor: colors.primary,
+                      minWidth: HayoooSpacing.inputMinHeight,
+                      minHeight: HayoooSpacing.inputMinHeight,
+                      alignment: Alignment.center,
+                      semanticsLabel: AppStrings.addPlayerSemantics,
+                      excludeChildSemantics: true,
+                      child: HayoooSvg(
+                        AppAssets.icAdd,
+                        size: 24,
+                        color: canAdd
+                            ? colors.onPrimary
+                            : colors.onSurfaceMuted.withValues(alpha: 0.45),
                       ),
                     ),
                   ],
@@ -198,21 +187,28 @@ class _PlayersScreenState extends State<PlayersScreen> {
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.only(bottom: HayoooSpacing.md),
+            padding: const EdgeInsets.only(bottom: HayoooSpacing.xs),
             sliver: SliverReorderableList(
               itemCount: widget.players.length,
               onReorderItem: widget.onReorderPlayer,
               proxyDecorator: (child, index, animation) => Material(
                 color: Colors.transparent,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(
+                  decoration: ShapeDecoration(
                     color: colors.surfaceRaised,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(HayoooRadius.panel),
+                    shape: HayoooCardShape(
+                      notchRadius: HayoooCardMetrics.notchRow,
+                      side: BorderSide(
+                        color: colors.rose.withValues(alpha: 0.75),
+                      ),
                     ),
-                    border: Border.all(
-                      color: colors.rose.withValues(alpha: 0.75),
-                    ),
+                    shadows: <BoxShadow>[
+                      BoxShadow(
+                        color: colors.scrim,
+                        blurRadius: 16,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
                   ),
                   child: child,
                 ),
@@ -256,89 +252,99 @@ class _PlayerRosterRow extends StatelessWidget {
     final colors = context.hayoooColors;
     final text = context.hayoooText;
 
-    return Container(
+    return ConstrainedBox(
       constraints: const BoxConstraints(
         minHeight: HayoooSpacing.inputMinHeight,
       ),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(HayoooRadius.panel),
-        ),
-        border: Border.all(color: colors.divider),
-      ),
-      child: Row(
-        children: <Widget>[
-          ReorderableDragStartListener(
-            index: index,
-            child: Semantics(
-              label: '${AppStrings.reorderPlayerSemantics} ${player.name}',
-              child: SizedBox(
-                width: HayoooSpacing.minTouchTarget,
-                height: HayoooSpacing.minTouchTarget,
-                child: Center(
-                  child: HayoooSvg(
-                    AppAssets.icReorder,
-                    size: 20,
-                    color: colors.onSurfaceMuted,
+      child: HayoooPrintPanel(
+        padding: EdgeInsets.zero,
+        notchRadius: HayoooCardMetrics.notchRow,
+        child: Row(
+          children: <Widget>[
+            ReorderableDragStartListener(
+              index: index,
+              child: Semantics(
+                label: '${AppStrings.reorderPlayerSemantics} ${player.name}',
+                child: SizedBox(
+                  width: HayoooSpacing.minTouchTarget,
+                  height: HayoooSpacing.minTouchTarget,
+                  child: Center(
+                    child: HayoooSvg(
+                      AppAssets.icReorder,
+                      size: 20,
+                      color: colors.onSurfaceMuted,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Container(
-            width: 24,
-            height: 24,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: colors.surfaceRaised,
-              shape: BoxShape.circle,
-            ),
-            child: Text(
-              '${index + 1}',
-              style: text.caption.copyWith(color: colors.onSurfaceMuted),
-            ),
-          ),
-          const SizedBox(width: HayoooSpacing.xs),
-          Expanded(
-            child: Text(
-              player.name,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: text.body.copyWith(
-                color: colors.onSurface,
-                fontWeight: FontWeight.w600,
+            Container(
+              width: 24,
+              height: 24,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: colors.surfaceRaised,
+                shape: BoxShape.circle,
+              ),
+              child: Text(
+                '${index + 1}',
+                style: text.caption.tabular.copyWith(
+                  color: colors.onSurfaceMuted,
+                ),
               ),
             ),
-          ),
-          IconButton(
-            onPressed: onEdit,
-            tooltip: '${AppStrings.editPlayerTitle} ${player.name}',
-            constraints: const BoxConstraints(
-              minWidth: HayoooSpacing.minTouchTarget,
-              minHeight: HayoooSpacing.minTouchTarget,
+            const SizedBox(width: HayoooSpacing.xs),
+            Expanded(
+              child: Text(
+                player.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: text.bodyStrong.copyWith(color: colors.onSurface),
+              ),
             ),
-            icon: HayoooSvg(
-              AppAssets.icEdit,
-              size: 20,
-              color: colors.onSurfaceMuted,
+            IconButton(
+              onPressed: onEdit,
+              tooltip: '${AppStrings.editPlayerTitle} ${player.name}',
+              constraints: const BoxConstraints(
+                minWidth: HayoooSpacing.minTouchTarget,
+                minHeight: HayoooSpacing.minTouchTarget,
+              ),
+              icon: HayoooSvg(
+                AppAssets.icEdit,
+                size: 20,
+                color: colors.onSurfaceMuted,
+              ),
             ),
-          ),
-          const SizedBox(width: HayoooSpacing.xxs),
-          IconButton(
-            onPressed: onRemove,
-            tooltip: '${AppStrings.removePlayerSemantics} ${player.name}',
-            constraints: const BoxConstraints(
-              minWidth: HayoooSpacing.minTouchTarget,
-              minHeight: HayoooSpacing.minTouchTarget,
+            const SizedBox(width: HayoooSpacing.xxs),
+            IconButton(
+              onPressed: onRemove,
+              tooltip: '${AppStrings.removePlayerSemantics} ${player.name}',
+              constraints: const BoxConstraints(
+                minWidth: HayoooSpacing.minTouchTarget,
+                minHeight: HayoooSpacing.minTouchTarget,
+              ),
+              style: ButtonStyle(
+                iconColor: WidgetStateProperty.resolveWith<Color>((states) {
+                  if (states.contains(WidgetState.pressed) ||
+                      states.contains(WidgetState.hovered) ||
+                      states.contains(WidgetState.focused)) {
+                    return colors.onErrorContainer;
+                  }
+                  return colors.onSurfaceMuted;
+                }),
+              ),
+              icon: Builder(
+                builder: (iconContext) => HayoooSvg(
+                  AppAssets.icClose,
+                  size: 20,
+                  color:
+                      IconTheme.of(iconContext).color ?? colors.onSurfaceMuted,
+                ),
+              ),
             ),
-            icon: HayoooSvg(
-              AppAssets.icClose,
-              size: 20,
-              color: colors.onErrorContainer,
-            ),
-          ),
-        ],
+            const SizedBox(width: HayoooSpacing.xxs),
+          ],
+        ),
       ),
     );
   }

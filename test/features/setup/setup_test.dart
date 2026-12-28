@@ -204,6 +204,8 @@ void main() {
       matchesSemantics(
         label: label,
         isButton: true,
+        isEnabled: true,
+        hasEnabledState: true,
         hasSelectedState: true,
         hasTapAction: true,
       ),

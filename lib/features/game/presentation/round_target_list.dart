@@ -1,4 +1,6 @@
 import 'package:hayooo/core/assets/app_assets.dart';
+import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:hayooo/features/game/presentation/table_screen.dart';
@@ -16,13 +18,8 @@ class RoundTargetList extends StatelessWidget {
     final colors = context.hayoooColors;
     final text = context.hayoooText;
 
-    return Material(
-      color: colors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HayoooRadius.panel),
-        side: BorderSide(color: colors.divider),
-      ),
-      clipBehavior: Clip.antiAlias,
+    return HayoooPrintPanel(
+      padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -48,13 +45,22 @@ class RoundTargetList extends StatelessWidget {
                   child: Row(
                     children: [
                       Semantics(
-                        label: 'Kursi ${seat.seat + 1}',
+                        label: AppStrings.seatLabel(seat.seat + 1),
                         excludeSemantics: true,
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(minWidth: 24),
+                        child: Container(
+                          width: 28,
+                          height: 28,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: colors.surfaceRaised,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: colors.divider),
+                          ),
                           child: Text(
                             '${seat.seat + 1}',
-                            style: text.caption.copyWith(color: colors.rose),
+                            style: text.caption.tabular.copyWith(
+                              color: colors.rose,
+                            ),
                           ),
                         ),
                       ),
@@ -62,9 +68,8 @@ class RoundTargetList extends StatelessWidget {
                       Expanded(
                         child: Text(
                           seat.name,
-                          style: text.body.copyWith(
+                          style: text.bodyStrong.copyWith(
                             color: colors.onSurface,
-                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),

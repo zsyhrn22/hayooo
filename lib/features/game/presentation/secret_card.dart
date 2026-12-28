@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:hayooo/core/assets/app_assets.dart';
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -53,11 +54,9 @@ class SecretCardDeck extends StatefulWidget {
 
 class SecretCardDeckState extends State<SecretCardDeck>
     with SingleTickerProviderStateMixin {
-  static const _width = 324.0;
-  static const _height = 480.0;
   // Positions the sleeve tab cleanly above the face content without clipping
   // the bottom inner arch apex at the top edge of the card frame.
-  static const double _maximumLift = 396 / _height;
+  static const double _maximumLift = 396 / HayoooCardMetrics.height;
   // Commits reveal once the face content is comfortably uncovered.
   static const _readyLift = 0.88;
 
@@ -67,6 +66,8 @@ class SecretCardDeckState extends State<SecretCardDeck>
   var _resetting = false;
   var _dragging = false;
   var _accessibleOpen = false;
+  var _showFace = false;
+  var _showArrow = true;
 
   bool get isLifted => _lift.value > 0;
   bool get isReady => _ready;
@@ -76,6 +77,8 @@ class SecretCardDeckState extends State<SecretCardDeck>
     super.initState();
     _ready = widget.isOpen;
     _accessibleOpen = _ready;
+    _showFace = _ready;
+    _showArrow = !_ready;
     _lift = AnimationController(vsync: this, value: _ready ? 1 : 0)
       ..addListener(_liftChanged);
   }
@@ -91,35 +94,53 @@ class SecretCardDeckState extends State<SecretCardDeck>
       _resetting = true;
       _lift.value = 0;
       _ready = _requested = _dragging = _accessibleOpen = false;
+      _showFace = false;
+      _showArrow = true;
       _resetting = false;
     } else if (!oldWidget.isOpen && widget.isOpen && !_requested) {
       _resetting = true;
       _lift.value = 1;
       _ready = _accessibleOpen = true;
+      _showFace = true;
+      _showArrow = false;
       _resetting = false;
     }
   }
 
-  void _liftChanged() {
+  void _liftChanged({bool forceRebuild = false}) {
     if (_resetting || !mounted) return;
     final ready = (_dragging || _accessibleOpen) && _lift.value >= _readyLift;
+    final showFace = _lift.value > 0;
+    final showArrow = _lift.value == 0;
+    var needsRebuild =
+        forceRebuild || showFace != _showFace || showArrow != _showArrow;
+    _showFace = showFace;
+    _showArrow = showArrow;
+
     if (ready != _ready) {
       _ready = ready;
+      needsRebuild = true;
       widget.onReadyChanged?.call(ready);
     }
     if (ready && !widget.isOpen && !_requested) {
       _requested = true;
+      needsRebuild = true;
       widget.onRevealCommitted();
     }
-    setState(() {});
+    if (needsRebuild && mounted) {
+      setState(() {});
+    }
   }
 
   void _moveCover(bool open) {
+    final changed = _dragging || _accessibleOpen != open;
     _dragging = false;
     _accessibleOpen = open;
-    _liftChanged();
+    _liftChanged(forceRebuild: changed);
     if (open) widget.onPeekStart?.call();
-    if (MediaQuery.disableAnimationsOf(context)) {
+    final disabled =
+        HayoooMotion.resolve(context, HayoooMotion.reveal) == Duration.zero;
+    if (disabled) {
       _lift.value = open ? 1 : 0;
       if (!open) widget.onPeekEnd?.call();
       return;
@@ -128,9 +149,7 @@ class SecretCardDeckState extends State<SecretCardDeck>
       _lift
           .animateTo(
             open ? 1 : 0,
-            duration: open
-                ? HayoooMotion.reveal
-                : const Duration(milliseconds: 140),
+            duration: open ? HayoooMotion.reveal : HayoooMotion.quick,
             curve: HayoooMotion.decelerateCurve,
           )
           .whenComplete(() {
@@ -159,14 +178,13 @@ class SecretCardDeckState extends State<SecretCardDeck>
 
   @override
   Widget build(BuildContext context) => ConstrainedBox(
-    constraints: const BoxConstraints(maxWidth: _width),
+    constraints: const BoxConstraints(maxWidth: HayoooCardMetrics.width),
     child: AspectRatio(
-      aspectRatio: _width / _height,
+      aspectRatio: HayoooCardMetrics.aspectRatio,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final scale = constraints.maxWidth / _width;
+          final scale = constraints.maxWidth / HayoooCardMetrics.width;
           final maxSlide = constraints.maxHeight * _maximumLift;
-          final offset = _lift.value * maxSlide;
           final content = (_dragging || _accessibleOpen)
               ? (widget.peekContent ??
                     ((widget.isOpen || _requested)
@@ -179,7 +197,9 @@ class SecretCardDeckState extends State<SecretCardDeck>
           final cover = Stack(
             fit: StackFit.expand,
             children: [
-              const HayoooSvg(AppAssets.cardSecretSleeve),
+              const RepaintBoundary(
+                child: HayoooSvg(AppAssets.cardSecretSleeve),
+              ),
               if (!_ready)
                 Positioned(
                   top: 106 * scale,
@@ -189,10 +209,10 @@ class SecretCardDeckState extends State<SecretCardDeck>
                   child: _CoverText(
                     playerName: widget.playerName,
                     scale: scale,
-                    hint: offset > 0
+                    hint: _showFace
                         ? AppStrings.cardPeekHint
                         : AppStrings.cardLiftHint,
-                    showArrow: offset == 0,
+                    showArrow: _showArrow,
                   ),
                 ),
             ],
@@ -211,9 +231,10 @@ class SecretCardDeckState extends State<SecretCardDeck>
               behavior: HitTestBehavior.opaque,
               onVerticalDragStart: (_) {
                 _lift.stop();
+                final changed = _accessibleOpen || !_dragging;
                 _accessibleOpen = false;
                 _dragging = true;
-                _liftChanged();
+                _liftChanged(forceRebuild: changed);
               },
               onVerticalDragUpdate: (details) => _drag(details, maxSlide),
               onVerticalDragEnd: (_) => close(),
@@ -222,12 +243,27 @@ class SecretCardDeckState extends State<SecretCardDeck>
             ),
           );
 
+          final faceWidget = _showFace && content != null
+              ? ExcludeSemantics(
+                  excluding: !readable,
+                  child: IgnorePointer(
+                    ignoring: !readable,
+                    child: _CardFace(content: content, scale: scale),
+                  ),
+                )
+              : null;
+
           return DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(HayoooRadius.card * scale),
               boxShadow: [
                 BoxShadow(
-                  color: colors.primary.withValues(alpha: 0.16),
+                  color: colors.scrim,
+                  blurRadius: 24 * scale,
+                  offset: Offset(0, 8 * scale),
+                ),
+                BoxShadow(
+                  color: colors.primary.withValues(alpha: 0.14),
                   blurRadius: 28 * scale,
                   offset: Offset(0, 10 * scale),
                 ),
@@ -240,22 +276,32 @@ class SecretCardDeckState extends State<SecretCardDeck>
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    const HayoooSvg(AppAssets.cardSecretBacking),
-                    const HayoooSvg(AppAssets.cardSecretFace),
-                    if (offset > 0 && content != null)
-                      ClipRect(
-                        clipper: readable ? null : _CardLiftClip(offset),
-                        child: ExcludeSemantics(
-                          excluding: !readable,
-                          child: IgnorePointer(
-                            ignoring: !readable,
-                            child: _CardFace(content: content, scale: scale),
-                          ),
+                    const RepaintBoundary(
+                      child: HayoooSvg(AppAssets.cardSecretBacking),
+                    ),
+                    const RepaintBoundary(
+                      child: HayoooSvg(AppAssets.cardSecretFace),
+                    ),
+                    if (faceWidget != null)
+                      AnimatedBuilder(
+                        key: const ValueKey<String>('secret-face'),
+                        animation: _lift,
+                        child: faceWidget,
+                        builder: (context, child) => ClipRect(
+                          clipper: readable
+                              ? null
+                              : _CardLiftClip(_lift.value * maxSlide),
+                          child: child,
                         ),
                       ),
-                    Transform.translate(
-                      offset: Offset(0, -offset),
+                    AnimatedBuilder(
+                      key: const ValueKey<String>('secret-sleeve'),
+                      animation: _lift,
                       child: interactiveCover,
+                      builder: (context, child) => Transform.translate(
+                        offset: Offset(0, -_lift.value * maxSlide),
+                        child: child,
+                      ),
                     ),
                   ],
                 ),
@@ -347,14 +393,52 @@ class _CoverText extends StatelessWidget {
   }
 }
 
-class _CardFace extends StatelessWidget {
+class _CardFace extends StatefulWidget {
   const new({required this.content, required this.scale});
 
   final SecretCardContent content;
   final double scale;
 
   @override
+  State<_CardFace> createState() => _CardFaceState();
+}
+
+class _CardFaceState extends State<_CardFace> {
+  String? _cachedTitle;
+  double? _cachedMaxWidth;
+  TextScaler? _cachedScaler;
+  Color? _cachedColor;
+  TextStyle? _cachedStyle;
+
+  TextStyle _resolveBaseStyle({
+    required String title,
+    required double maxWidth,
+    required TextScaler textScaler,
+    required Color color,
+  }) {
+    if (_cachedStyle != null &&
+        _cachedTitle == title &&
+        _cachedMaxWidth == maxWidth &&
+        _cachedScaler == textScaler &&
+        _cachedColor == color) {
+      return _cachedStyle!;
+    }
+    _cachedTitle = title;
+    _cachedMaxWidth = maxWidth;
+    _cachedScaler = textScaler;
+    _cachedColor = color;
+    return _cachedStyle = HayoooTypography.secretWordStyle(
+      title,
+      color: color,
+      maxWidth: maxWidth,
+      textScaler: textScaler,
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final content = widget.content;
+    final scale = widget.scale;
     final colors = context.hayoooColors;
     final text = context.hayoooText;
     final title = content.isPhantom
@@ -373,14 +457,15 @@ class _CardFace extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final baseWordStyle = HayoooTypography.secretWordStyle(
-            title,
+          final baseWordStyle = _resolveBaseStyle(
+            title: title,
             color: colors.onCardFace,
             maxWidth: constraints.maxWidth / (scale > 0 ? scale : 1),
             textScaler: MediaQuery.textScalerOf(context),
           );
           final scaledWordStyle = baseWordStyle.copyWith(
             fontSize: (baseWordStyle.fontSize ?? 48) * scale,
+            letterSpacing: (baseWordStyle.letterSpacing ?? 0) * scale,
           );
           return SingleChildScrollView(
             primary: false,

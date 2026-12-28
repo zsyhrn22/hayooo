@@ -1,5 +1,6 @@
 import 'package:hayooo/core/assets/app_assets.dart';
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:hayooo/features/game/presentation/round_target_list.dart';
@@ -35,12 +36,7 @@ class ReaperScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              ExcludeSemantics(
-                child: SizedBox(
-                  height: 132,
-                  child: Image.asset(AppAssets.illusReaperPull),
-                ),
-              ),
+              const HayoooAssetImage(AppAssets.illusReaperPull, height: 168),
               const SizedBox(height: HayoooSpacing.sm),
               Text(
                 reaperName,
@@ -53,7 +49,11 @@ class ReaperScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: text.body.copyWith(color: colors.onSurfaceMuted),
               ),
-              const SizedBox(height: HayoooSpacing.xl),
+              const SizedBox(height: HayoooSpacing.md),
+              HayoooDiamondDivider(
+                diamondColor: colors.roleReaper.withValues(alpha: 0.75),
+              ),
+              const SizedBox(height: HayoooSpacing.md),
               RoundTargetList(
                 seats: targetCandidates,
                 onSelect: onSelectTarget,

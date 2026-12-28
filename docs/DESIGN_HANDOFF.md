@@ -28,7 +28,7 @@ Flutter wajib memakai **satu set kanonis dari `DESIGN.md`** di kelas `HayoooColo
 | `surface` | `#181418` | Kontainer dasar, baris daftar, kartu setup | `HayoooColors.surface` (`surfaceContainerLow`) |
 | `surface-raised` | `#25191F` | Kartu/pilihan yang ditekankan, layer belakang kartu | `HayoooColors.surfaceRaised` (`surfaceContainer`) |
 | `surface-overlay` | `#31222C` | Bottom sheet, dialog, panel mengambang | `HayoooColors.surfaceOverlay` (`surfaceContainerHigh`) |
-| `surface-disabled` | `#332A30` | Latar tombol dan kontrol nonaktif | `HayoooColors.surfaceDisabled` |
+| `surface-disabled` | `#141013` | Latar tombol dan kontrol nonaktif (lebih gelap dari `surface` agar jelas mundur) | `HayoooColors.surfaceDisabled` |
 | `on-surface` | `#F6F1E7` | Judul, nama pemain, teks utama | `ColorScheme.onSurface` |
 | `on-surface-muted` | `#BFB0B8` | Metadata, subjudul, keterangan sekunder | `ColorScheme.onSurfaceVariant` |
 | `primary` | `#A94765` | Satu tombol aksi utama per layar | `ColorScheme.primary` |
@@ -50,8 +50,8 @@ Flutter wajib memakai **satu set kanonis dari `DESIGN.md`** di kelas `HayoooColo
 | `on-success-container` | `#A8D7BC` | Teks/ikon di atas `success-container` | `HayoooColors.onSuccessContainer` |
 | `warning-container` | `#4F3D26` | Latar peringatan (mis. langganan berakhir) | `HayoooColors.warningContainer` |
 | `on-warning-container` | `#F7D889` | Teks/ikon di atas `warning-container` | `HayoooColors.onWarningContainer` |
-| `info-container` | `#344156` | Latar informasi (mis. pemulihan sesi/langganan) | `HayoooColors.infoContainer` |
-| `on-info-container` | `#CBD7EE` | Teks/ikon di atas `info-container` | `HayoooColors.onInfoContainer` |
+| `info-container` | `#2C1F2D` | Latar informasi bernuansa plum hangat (mis. pemulihan sesi/langganan) | `HayoooColors.infoContainer` |
+| `on-info-container` | `#E4D5EA` | Teks/ikon di atas `info-container` | `HayoooColors.onInfoContainer` |
 | `role-mortal` | `#F6F1E7` | Aksen peran Mortal | `HayoooColors.roleMortal` |
 | `role-vampire` | `#CA738B` | Aksen peran Vampire | `HayoooColors.roleVampire` |
 | `role-phantom` | `#C8BCE9` | Aksen peran Phantom | `HayoooColors.rolePhantom` |
@@ -263,7 +263,7 @@ Sesi lokal punya daftar pemain, ronde, dan skor masing-masing. **Lihat skor** da
 ### 7.1 Inventaris Komponen Inti
 
 - **Tombol**:
-  - Utama: tinggi `56 dp`, radius `12 dp`, latar `#A94765`, pressed `#89324F`, teks `#FFF9EE` (`15.5 sp` Bold). Saat loading (`P16a`), pertahankan lebar tombol. Saat nonaktif, pakai `#332A30` dan tampilkan alasan di dekat kontrol.
+  - Utama: tinggi `56 dp`, radius `12 dp`, latar `#A94765`, pressed `#89324F`, teks `#FFF9EE` (`15.5 sp` Bold). Saat loading (`P16a`), pertahankan lebar tombol. Saat nonaktif, pakai `#141013` dan tampilkan alasan di dekat kontrol.
   - Sekunder (outlined): tinggi `48 dp`, radius `12 dp`, garis `outline` `#9B818E` (`1 dp`), teks `#F6F1E7`.
   - Tombol teks: area sentuh minimal `48 × 48 dp`.
 - **Input Nama (`P07-P08`)**: tinggi minimal `56 dp`, radius `12 dp`, label tetap terlihat, pesan validasi menempel di dekat field, bilah aksi tersusun rapi di atas papan ketik.

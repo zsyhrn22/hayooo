@@ -1,5 +1,6 @@
 import 'package:hayooo/core/assets/app_assets.dart';
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -59,46 +60,26 @@ class _GuideTabItem extends StatelessWidget {
     final colors = context.hayoooColors;
     final text = context.hayoooText;
 
-    return Semantics(
-      button: true,
+    return HayoooSelectableTile(
       selected: selected,
-      child: Material(
-        color: selected ? colors.surfaceRaised : Colors.transparent,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(HayoooRadius.compact),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: const BorderRadius.all(
-            Radius.circular(HayoooRadius.compact),
-          ),
-          child: Container(
-            constraints: const BoxConstraints(
-              minHeight: HayoooSpacing.minTouchTarget,
-            ),
-            padding: const EdgeInsets.symmetric(
-              horizontal: HayoooSpacing.sm,
-              vertical: HayoooSpacing.xs,
-            ),
-            decoration: selected
-                ? BoxDecoration(
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(HayoooRadius.compact),
-                    ),
-                    border: Border.all(
-                      color: colors.rose.withValues(alpha: 0.7),
-                    ),
-                  )
-                : null,
-            alignment: Alignment.center,
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              style: text.label.copyWith(
-                color: selected ? colors.onSurface : colors.onSurfaceMuted,
-              ),
-            ),
-          ),
+      onTap: onTap,
+      borderRadius: HayoooRadius.compact,
+      borderWidth: 1,
+      minHeight: HayoooSpacing.minTouchTarget,
+      alignment: Alignment.center,
+      padding: const EdgeInsets.symmetric(
+        horizontal: HayoooSpacing.sm,
+        vertical: HayoooSpacing.xs,
+      ),
+      color: Colors.transparent,
+      selectedColor: colors.surfaceRaised,
+      borderColor: Colors.transparent,
+      selectedBorderColor: colors.rose.withValues(alpha: 0.7),
+      child: Text(
+        label,
+        textAlign: TextAlign.center,
+        style: text.label.copyWith(
+          color: selected ? colors.onSurface : colors.onSurfaceMuted,
         ),
       ),
     );
@@ -136,12 +117,7 @@ class HowToPlayScreen extends StatelessWidget {
               },
             ),
             const SizedBox(height: HayoooSpacing.lg),
-            ExcludeSemantics(
-              child: SizedBox(
-                height: 176,
-                child: Image.asset(AppAssets.illusHowToPeek),
-              ),
-            ),
+            const HayoooAssetImage(AppAssets.illusHowToPeek, height: 176),
             const SizedBox(height: HayoooSpacing.md),
             Text(
               AppStrings.howToPlayIntro,
@@ -154,34 +130,32 @@ class HowToPlayScreen extends StatelessWidget {
               body: AppStrings.howToPlayStep1Body,
               iconAsset: AppAssets.icPassDevice,
             ),
-            Divider(height: 24, color: colors.divider),
+            Divider(height: HayoooSpacing.xl, color: colors.divider),
             const _FlowStepRow(
               title: AppStrings.howToPlayStep2Title,
               body: AppStrings.howToPlayStep2Body,
               iconAsset: AppAssets.icFirstSpeaker,
             ),
-            Divider(height: 24, color: colors.divider),
+            Divider(height: HayoooSpacing.xl, color: colors.divider),
             const _FlowStepRow(
               title: AppStrings.howToPlayStep3Title,
               body: AppStrings.howToPlayStep3Body,
               iconAsset: AppAssets.icPlayerOut,
             ),
-            Divider(height: 24, color: colors.divider),
+            Divider(height: HayoooSpacing.xl, color: colors.divider),
             const _FlowStepRow(
               title: AppStrings.howToPlayStep4Title,
               body: AppStrings.howToPlayStep4Body,
               iconAsset: AppAssets.icScore,
             ),
             const SizedBox(height: HayoooSpacing.xl),
-            Container(
-              padding: const EdgeInsets.all(HayoooSpacing.md),
-              decoration: BoxDecoration(
-                color: colors.surface,
-                borderRadius: const BorderRadius.all(
-                  Radius.circular(HayoooRadius.panel),
-                ),
-                border: Border.all(color: colors.divider),
-              ),
+            HayoooPrintPanel(
+              notchRadius: HayoooCardMetrics.notchPlaque,
+              borderColor: colors.rose.withValues(alpha: 0.42),
+              doubleLine: true,
+              innerLineColor: colors.rose.withValues(alpha: 0.18),
+              showDiamonds: true,
+              diamondColor: colors.rose.withValues(alpha: 0.55),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[

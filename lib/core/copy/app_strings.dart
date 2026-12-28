@@ -32,6 +32,10 @@ abstract final class AppStrings {
   static const String homePremium = 'Premium';
   static const String premiumActiveShort = 'Aktif';
   static const String homeActiveSessionLabel = 'Sesi aktif';
+  static const String homeMenuSubtitleSessions = 'Grup & riwayat';
+  static const String homeMenuSubtitleGuide = 'Alur & 5 peran';
+  static const String homeMenuSubtitleScoreboard = 'Klasemen sesi';
+  static const String homeMenuSubtitlePremium = '4 dek tambahan';
 
   static String completedRoundsLabel(int count) => '$count ronde';
 
@@ -69,6 +73,8 @@ abstract final class AppStrings {
 
   static String sessionDeleteTitle(String name) => 'Hapus $name?';
   static String sessionOptions(String name) => 'Opsi sesi $name';
+  static String sessionsCountLabel(int count) => '$count sesi tersimpan';
+  static const String playerFallbackName = 'Pemain';
 
   // ---------------------------------------------------------------------------
   // How to Play (P04-P05)
@@ -156,6 +162,9 @@ abstract final class AppStrings {
   static const String privacyCurtainBody =
       'Ketuk layar untuk kembali ke kartu tertutup.';
   static const String privacyCurtainCta = 'Ketuk untuk lanjut';
+  static const String privacyCurtainDefaultCta = 'Lanjutkan buka kartu';
+
+  static String privacyCurtainClosedTitle(String name) => 'Kartu $name ditutup';
 
   // ---------------------------------------------------------------------------
   // Setup: Players (P07-P08)
@@ -231,6 +240,7 @@ abstract final class AppStrings {
   static const String timer15s = '15 dtk';
   static const String timer20s = '20 dtk';
   static const String startRoundCta = 'Mulai ronde';
+  static const String setupStartingRoundLabel = 'Menyiapkan ronde…';
 
   static String timerSecondsLabel(int seconds) =>
       seconds <= 0 ? timerOff : '$seconds dtk';
@@ -315,6 +325,7 @@ abstract final class AppStrings {
   static const String cardPhantomEmpty = 'Tidak ada kata';
   static const String cardPhantomHint = 'Dengar clue pemain lain dulu.';
   static const String cardCloseAndStart = 'Mulai main';
+  static const String cardPassingLabel = 'Mengoper kartu…';
 
   static String passDeviceTo(String name) => 'Oper HP ke $name';
 
@@ -339,6 +350,14 @@ abstract final class AppStrings {
   static const String tableCancelRoundAction = 'Batalkan ronde';
   static const String tableActivePlayersHeader = 'Pemain aktif';
   static const String tableOutPlayersHeader = 'Sudah gugur';
+  static const String tablePlayerOutLabel = 'gugur';
+
+  static String seatLabel(int seatNumber) => 'Kursi $seatNumber';
+
+  static String tableSeatOutSemantics(String name, String? roleLabel) =>
+      roleLabel == null ? '$name, gugur' : '$name, $roleLabel gugur';
+
+  static String tableSeatCurrentSemantics(String name) => '$name, giliran clue';
 
   // ---------------------------------------------------------------------------
   // Select Player Out & Confirm Sheet (P26-P27)
@@ -427,6 +446,10 @@ abstract final class AppStrings {
   static const String backToHomeCta = 'Ke beranda';
 
   static String scorePoints(int pts) => pts > 0 ? '+$pts poin' : '$pts poin';
+
+  static String totalScorePoints(int pts) => '$pts poin';
+
+  static String bonusWinBase(int pts) => 'Menang (+$pts)';
 
   static String bonusLabelWithPoints(String label, int pts) => '$label (+$pts)';
 

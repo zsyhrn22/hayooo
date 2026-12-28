@@ -1,4 +1,5 @@
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:hayooo/features/game/domain/types.dart';
@@ -53,42 +54,51 @@ class EliminateScreen extends StatelessWidget {
                 style: text.label.copyWith(color: colors.onSurfaceMuted),
               ),
               const SizedBox(height: HayoooSpacing.xs),
-              for (var i = 0; i < out.length; i++) ...<Widget>[
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HayoooSpacing.md,
-                    vertical: HayoooSpacing.sm,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.surface.withValues(alpha: 0.6),
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(HayoooRadius.panel),
-                    ),
-                    border: Border.all(color: colors.divider),
-                  ),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text(
-                          out[i].name,
-                          style: text.body.copyWith(
-                            color: colors.onSurfaceMuted,
-                            decoration: TextDecoration.lineThrough,
-                          ),
+              HayoooPrintPanel(
+                padding: EdgeInsets.zero,
+                notchRadius: HayoooCardMetrics.notchRow,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    for (var i = 0; i < out.length; i++) ...<Widget>[
+                      if (i > 0)
+                        Divider(
+                          height: 1,
+                          indent: HayoooSpacing.md,
+                          endIndent: HayoooSpacing.md,
+                          color: colors.divider,
+                        ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: HayoooSpacing.md,
+                          vertical: HayoooSpacing.sm,
+                        ),
+                        child: Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: Text(
+                                out[i].name,
+                                style: text.body.copyWith(
+                                  color: colors.onSurfaceMuted,
+                                  decoration: TextDecoration.lineThrough,
+                                ),
+                              ),
+                            ),
+                            if (out[i].revealedRole != null) ...<Widget>[
+                              const SizedBox(width: HayoooSpacing.sm),
+                              HayoooRoleBadge(
+                                roleSlug: out[i].revealedRole!.name,
+                                label: _roleLabel(out[i].revealedRole!),
+                                compact: true,
+                              ),
+                            ],
+                          ],
                         ),
                       ),
-                      if (out[i].revealedRole != null)
-                        HayoooRoleBadge(
-                          roleSlug: out[i].revealedRole!.name,
-                          label: _roleLabel(out[i].revealedRole!),
-                          compact: true,
-                        ),
                     ],
-                  ),
+                  ],
                 ),
-                if (i < out.length - 1)
-                  const SizedBox(height: HayoooSpacing.xs),
-              ],
+              ),
             ],
           ],
         ),

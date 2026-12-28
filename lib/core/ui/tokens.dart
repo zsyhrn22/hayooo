@@ -46,7 +46,7 @@ class HayoooColors extends ThemeExtension<HayoooColors> {
     surface: Color(0xFF181418),
     surfaceRaised: Color(0xFF25191F),
     surfaceOverlay: Color(0xFF31222C),
-    surfaceDisabled: Color(0xFF332A30),
+    surfaceDisabled: Color(0xFF141013),
     onSurface: Color(0xFFF6F1E7),
     onSurfaceMuted: Color(0xFFBFB0B8),
     primary: Color(0xFFA94765),
@@ -70,8 +70,8 @@ class HayoooColors extends ThemeExtension<HayoooColors> {
     onSuccessContainer: Color(0xFFA8D7BC),
     warningContainer: Color(0xFF4F3D26),
     onWarningContainer: Color(0xFFF7D889),
-    infoContainer: Color(0xFF344156),
-    onInfoContainer: Color(0xFFCBD7EE),
+    infoContainer: Color(0xFF2C1F2D),
+    onInfoContainer: Color(0xFFE4D5EA),
     roleMortal: Color(0xFFF6F1E7),
     roleVampire: Color(0xFFCA738B),
     rolePhantom: Color(0xFFC8BCE9),
@@ -348,6 +348,7 @@ abstract final class HayoooSpacing {
   static const double xxl = 32;
   static const double section = 40;
   static const double bottomBarInset = 16;
+  static const double topBarGap = xs;
 
   static const double minTouchTarget = 48;
   static const double primaryButtonHeight = 56;
@@ -357,7 +358,10 @@ abstract final class HayoooSpacing {
   static const double gridGutter = 12;
 
   static const double compactBreakpoint = 360;
+  static const double twoColumnMinWidth = 340;
   static const double tabletBreakpoint = 600;
+  static const double largeTextScale = 1.25;
+  static const double compactTextScale = 1.3;
 
   static double horizontalMargin(double screenWidth) {
     if (screenWidth < compactBreakpoint) {

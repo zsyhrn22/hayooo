@@ -1,5 +1,6 @@
 import 'package:hayooo/core/assets/app_assets.dart';
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:hayooo/features/game/application/session_store.dart';
@@ -51,12 +52,11 @@ class ScoreboardScreen extends StatelessWidget {
                   color: colors.onSurface,
                 ),
                 onSelected: (_) => onResetSession?.call(),
-                itemBuilder: (_) => [
-                  PopupMenuItem(
+                itemBuilder: (_) => const <PopupMenuEntry<bool>>[
+                  PopupMenuItem<bool>(
                     value: true,
-                    child: Text(
+                    child: HayoooPopupDestructiveText(
                       AppStrings.scoreboardResetSessionCta,
-                      style: TextStyle(color: colors.onErrorContainer),
                     ),
                   ),
                 ],
@@ -93,72 +93,59 @@ class ScoreboardScreen extends StatelessWidget {
   Widget _buildStandings(BuildContext context, bool isEmpty) {
     final colors = context.hayoooColors;
     final text = context.hayoooText;
-    return isEmpty
-        ? Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(vertical: HayoooSpacing.xl),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  ExcludeSemantics(
-                    child: Container(
-                      width: 72,
-                      height: 72,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: colors.surfaceRaised,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: colors.divider),
-                      ),
-                      child: HayoooSvg(
-                        AppAssets.icScore,
-                        size: 32,
-                        color: colors.onSurfaceMuted,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: HayoooSpacing.lg),
-                  Text(
-                    AppStrings.scoreboardEmptyTitle,
-                    textAlign: TextAlign.center,
-                    style: text.headline,
-                  ),
-                  const SizedBox(height: HayoooSpacing.xs),
-                  Text(
-                    AppStrings.scoreboardEmptyBody,
-                    textAlign: TextAlign.center,
-                    style: text.body.copyWith(color: colors.onSurfaceMuted),
-                  ),
-                ],
+    if (isEmpty) {
+      return Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(vertical: HayoooSpacing.xl),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              const HayoooIconMedallion(
+                iconAsset: AppAssets.icScore,
+                showSeal: true,
               ),
+              const SizedBox(height: HayoooSpacing.lg),
+              Text(
+                AppStrings.scoreboardEmptyTitle,
+                textAlign: TextAlign.center,
+                style: text.headline,
+              ),
+              const SizedBox(height: HayoooSpacing.xs),
+              Text(
+                AppStrings.scoreboardEmptyBody,
+                textAlign: TextAlign.center,
+                style: text.body.copyWith(color: colors.onSurfaceMuted),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return ListView.separated(
+      padding: const EdgeInsets.only(bottom: HayoooSpacing.xs),
+      itemCount: summary.standings.length + 1,
+      separatorBuilder: (_, index) =>
+          SizedBox(height: index == 0 ? HayoooSpacing.lg : HayoooSpacing.xs),
+      itemBuilder: (_, index) {
+        if (index == 0) {
+          return Text(
+            AppStrings.sessionSummaryLabel(
+              summary.completedRounds,
+              summary.standings.length,
             ),
-          )
-        : SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: HayoooSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Text(
-                  AppStrings.sessionSummaryLabel(
-                    summary.completedRounds,
-                    summary.standings.length,
-                  ),
-                  textAlign: TextAlign.center,
-                  style: text.caption.copyWith(color: colors.onSurfaceMuted),
-                ),
-                const SizedBox(height: HayoooSpacing.lg),
-                for (var i = 0; i < summary.standings.length; i++) ...<Widget>[
-                  _StandingRow(
-                    standing: summary.standings[i],
-                    playerName:
-                        playerNames[summary.standings[i].playerId] ?? 'Pemain',
-                  ),
-                  if (i < summary.standings.length - 1)
-                    const SizedBox(height: HayoooSpacing.xs),
-                ],
-              ],
-            ),
+            textAlign: TextAlign.center,
+            style: text.caption.copyWith(color: colors.onSurfaceMuted),
           );
+        }
+        final standing = summary.standings[index - 1];
+        return _StandingRow(
+          standing: standing,
+          playerName:
+              playerNames[standing.playerId] ?? AppStrings.playerFallbackName,
+        );
+      },
+    );
   }
 }
 
@@ -221,29 +208,31 @@ class _StandingRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.hayoooColors;
     final text = context.hayoooText;
-    final isFirst = standing.rank == 1;
+    final hasPoints = standing.total > 0;
+    final isLeader = standing.rank == 1 && hasPoints;
 
-    return Container(
-      padding: const EdgeInsets.all(HayoooSpacing.md),
-      decoration: BoxDecoration(
-        color: isFirst ? colors.surfaceRaised : colors.surface,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(HayoooRadius.panel),
-        ),
-        border: Border.all(
-          color: isFirst ? colors.amber.withValues(alpha: 0.7) : colors.divider,
-        ),
-      ),
+    return HayoooPrintPanel(
+      backgroundColor: isLeader ? colors.surfaceRaised : colors.surface,
+      borderColor: isLeader
+          ? colors.amber.withValues(alpha: 0.72)
+          : colors.divider,
+      doubleLine: isLeader,
+      innerLineColor: isLeader ? colors.amber.withValues(alpha: 0.25) : null,
+      showDiamonds: isLeader,
+      diamondColor: colors.amber.withValues(alpha: 0.65),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final compact =
               constraints.maxWidth < 290 ||
-              MediaQuery.textScalerOf(context).scale(1) >= 1.3;
+              MediaQuery.textScalerOf(context).scale(1) >=
+                  HayoooSpacing.compactTextScale;
           final score = Text(
-            AppStrings.scorePoints(standing.total),
-            style: text.title.copyWith(
-              color: isFirst ? colors.amber : colors.onSurface,
-              fontFeatures: const [FontFeature.tabularFigures()],
+            AppStrings.totalScorePoints(standing.total),
+            textAlign: compact ? TextAlign.left : TextAlign.right,
+            style: text.title.tabular.copyWith(
+              color: isLeader
+                  ? colors.amber
+                  : (hasPoints ? colors.onSurface : colors.onSurfaceMuted),
             ),
           );
           return Row(
@@ -256,14 +245,22 @@ class _StandingRow extends StatelessWidget {
                 padding: const EdgeInsets.all(HayoooSpacing.xxs),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: isFirst ? colors.amber : colors.surfaceOverlay,
-                  borderRadius: BorderRadius.circular(HayoooRadius.full),
+                  color: isLeader
+                      ? colors.amber
+                      : (hasPoints ? colors.surfaceOverlay : colors.surface),
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(HayoooRadius.full),
+                  ),
+                  border: hasPoints ? null : Border.all(color: colors.divider),
                 ),
                 child: Text(
                   '${standing.rank}',
-                  style: text.label.copyWith(
-                    color: isFirst ? colors.onAmber : colors.onSurface,
-                    fontFeatures: const [FontFeature.tabularFigures()],
+                  style: text.label.tabular.copyWith(
+                    color: isLeader
+                        ? colors.onAmber
+                        : (hasPoints
+                              ? colors.onSurface
+                              : colors.onSurfaceMuted),
                   ),
                 ),
               ),
@@ -272,13 +269,7 @@ class _StandingRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      playerName,
-                      style: text.body.copyWith(
-                        color: colors.onSurface,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+                    Text(playerName, style: text.bodyStrong),
                     const SizedBox(height: HayoooSpacing.xxs),
                     Text(
                       AppStrings.tieWinnerNote(standing.wins, standing.bonus),
@@ -295,7 +286,12 @@ class _StandingRow extends StatelessWidget {
               ),
               if (!compact) ...[
                 const SizedBox(width: HayoooSpacing.sm),
-                Flexible(child: score),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: constraints.maxWidth * 0.45,
+                  ),
+                  child: score,
+                ),
               ],
             ],
           );

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:hayooo/core/assets/app_assets.dart';
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:hayooo/features/game/presentation/secret_card.dart';
@@ -143,11 +144,10 @@ class _DealScreenState extends State<DealScreen> {
                         ),
                       ),
                     if (widget.onCancelRound != null)
-                      PopupMenuItem(
+                      const PopupMenuItem(
                         value: _DealMenuAction.cancelRound,
-                        child: Text(
+                        child: HayoooPopupDestructiveText(
                           AppStrings.tableCancelRoundAction,
-                          style: TextStyle(color: colors.onErrorContainer),
                         ),
                       ),
                   ],
@@ -155,6 +155,8 @@ class _DealScreenState extends State<DealScreen> {
         ),
         bottomBar: HayoooPrimaryButton(
           label: advanceLabel,
+          isLoading: _passing,
+          loadingLabel: AppStrings.cardPassingLabel,
           iconAsset: widget.isLastPlayer
               ? AppAssets.icPlay
               : AppAssets.icPassDevice,
@@ -173,7 +175,7 @@ class _DealScreenState extends State<DealScreen> {
         body: LayoutBuilder(
           builder: (context, constraints) {
             return SingleChildScrollView(
-              padding: const EdgeInsets.only(bottom: HayoooSpacing.sm),
+              padding: const EdgeInsets.only(bottom: HayoooSpacing.xs),
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: Column(
@@ -191,12 +193,11 @@ class _DealScreenState extends State<DealScreen> {
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
                           maxWidth: math.min(
-                            324,
+                            HayoooCardMetrics.width,
                             math.max(
-                              236,
-                              (constraints.maxHeight - HayoooSpacing.sm) *
-                                  324 /
-                                  480,
+                              HayoooCardMetrics.minDisplayWidth,
+                              (constraints.maxHeight - HayoooSpacing.xs) *
+                                  HayoooCardMetrics.aspectRatio,
                             ),
                           ),
                         ),

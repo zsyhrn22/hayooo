@@ -25,7 +25,7 @@ void main() {
       expect(colors.surface, const Color(0xFF181418));
       expect(colors.surfaceRaised, const Color(0xFF25191F));
       expect(colors.surfaceOverlay, const Color(0xFF31222C));
-      expect(colors.surfaceDisabled, const Color(0xFF332A30));
+      expect(colors.surfaceDisabled, const Color(0xFF141013));
       expect(colors.onSurface, const Color(0xFFF6F1E7));
       expect(colors.onSurfaceMuted, const Color(0xFFBFB0B8));
       expect(colors.primary, const Color(0xFFA94765));
@@ -49,14 +49,37 @@ void main() {
       expect(colors.onSuccessContainer, const Color(0xFFA8D7BC));
       expect(colors.warningContainer, const Color(0xFF4F3D26));
       expect(colors.onWarningContainer, const Color(0xFFF7D889));
-      expect(colors.infoContainer, const Color(0xFF344156));
-      expect(colors.onInfoContainer, const Color(0xFFCBD7EE));
+      expect(colors.infoContainer, const Color(0xFF2C1F2D));
+      expect(colors.onInfoContainer, const Color(0xFFE4D5EA));
       expect(colors.roleMortal, const Color(0xFFF6F1E7));
       expect(colors.roleVampire, const Color(0xFFCA738B));
       expect(colors.rolePhantom, const Color(0xFFC8BCE9));
       expect(colors.roleJester, const Color(0xFFE9B949));
       expect(colors.roleReaper, const Color(0xFFA7CDD7));
     });
+
+    test(
+      'surface luminance keeps disabled sunken below interactive surfaces',
+      () {
+        const colors = HayoooColors.dark;
+        expect(
+          colors.background.computeLuminance(),
+          lessThan(colors.surfaceDisabled.computeLuminance()),
+        );
+        expect(
+          colors.surfaceDisabled.computeLuminance(),
+          lessThan(colors.surface.computeLuminance()),
+        );
+        expect(
+          colors.surface.computeLuminance(),
+          lessThan(colors.surfaceRaised.computeLuminance()),
+        );
+        expect(
+          colors.surfaceRaised.computeLuminance(),
+          lessThan(colors.surfaceOverlay.computeLuminance()),
+        );
+      },
+    );
 
     test('buildHayoooTheme registers HayoooColors and dark M3 surface', () {
       final theme = buildHayoooTheme();

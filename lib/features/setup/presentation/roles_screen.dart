@@ -1,5 +1,6 @@
 import 'package:hayooo/core/assets/app_assets.dart';
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:hayooo/features/game/domain/types.dart';
@@ -63,7 +64,8 @@ class RolesScreen extends StatelessWidget {
         builder: (context, constraints) {
           final textScale = MediaQuery.textScalerOf(context).scale(1);
           final useSingleColumn =
-              constraints.maxWidth < 340 || textScale >= 1.25;
+              constraints.maxWidth < HayoooSpacing.twoColumnMinWidth ||
+              textScale >= HayoooSpacing.largeTextScale;
 
           final stepperTiles = <Widget>[
             _RoleStepperTile(
@@ -105,7 +107,7 @@ class RolesScreen extends StatelessWidget {
           ];
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: HayoooSpacing.md),
+            padding: const EdgeInsets.only(bottom: HayoooSpacing.xs),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
@@ -163,15 +165,14 @@ class RolesScreen extends StatelessWidget {
                 ],
                 const SizedBox(height: HayoooSpacing.md),
                 // Mortal summary row (auto-computed).
-                Container(
-                  padding: const EdgeInsets.all(HayoooSpacing.md),
-                  decoration: BoxDecoration(
-                    color: colors.surfaceRaised,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(HayoooRadius.panel),
-                    ),
-                    border: Border.all(color: colors.divider),
-                  ),
+                HayoooPrintPanel(
+                  notchRadius: HayoooCardMetrics.notchPlaque,
+                  backgroundColor: colors.surfaceRaised,
+                  borderColor: colors.roleMortal.withValues(alpha: 0.42),
+                  doubleLine: true,
+                  innerLineColor: colors.roleMortal.withValues(alpha: 0.16),
+                  showDiamonds: true,
+                  diamondColor: colors.roleMortal.withValues(alpha: 0.45),
                   child: Row(
                     children: <Widget>[
                       Expanded(
@@ -196,11 +197,8 @@ class RolesScreen extends StatelessWidget {
                       const SizedBox(width: HayoooSpacing.sm),
                       Text(
                         '${config.mortal}',
-                        style: text.reveal.copyWith(
+                        style: text.reveal.tabular.copyWith(
                           color: colors.onSurface,
-                          fontFeatures: const <FontFeature>[
-                            FontFeature.tabularFigures(),
-                          ],
                         ),
                       ),
                     ],
@@ -220,26 +218,22 @@ class RolesScreen extends StatelessWidget {
                 else
                   Column(
                     children: <Widget>[
-                      IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            Expanded(child: stepperTiles[0]),
-                            const SizedBox(width: HayoooSpacing.gridGutter),
-                            Expanded(child: stepperTiles[1]),
-                          ],
-                        ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Expanded(child: stepperTiles[0]),
+                          const SizedBox(width: HayoooSpacing.gridGutter),
+                          Expanded(child: stepperTiles[1]),
+                        ],
                       ),
                       const SizedBox(height: HayoooSpacing.gridGutter),
-                      IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            Expanded(child: stepperTiles[2]),
-                            const SizedBox(width: HayoooSpacing.gridGutter),
-                            Expanded(child: stepperTiles[3]),
-                          ],
-                        ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Expanded(child: stepperTiles[2]),
+                          const SizedBox(width: HayoooSpacing.gridGutter),
+                          Expanded(child: stepperTiles[3]),
+                        ],
                       ),
                     ],
                   ),
@@ -264,49 +258,31 @@ class _PresetChoiceChip extends StatelessWidget {
     final colors = context.hayoooColors;
     final text = context.hayoooText;
 
-    return Semantics(
-      button: true,
+    return HayoooSelectableTile(
+      onTap: onTap,
       selected: selected,
-      child: Material(
-        color: selected ? colors.surfaceRaised : colors.surface,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(HayoooRadius.compact),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: const BorderRadius.all(
-            Radius.circular(HayoooRadius.compact),
-          ),
-          child: Container(
-            constraints: const BoxConstraints(
-              minHeight: HayoooSpacing.minTouchTarget,
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: HayoooSpacing.sm),
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(HayoooRadius.compact),
-              ),
-              border: Border.all(
-                color: selected ? colors.rose : colors.divider,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                if (selected) ...<Widget>[
-                  HayoooSvg(AppAssets.icCheck, size: 16, color: colors.rose),
-                  const SizedBox(width: HayoooSpacing.xxs),
-                ],
-                Text(
-                  label,
-                  style: text.label.copyWith(
-                    color: selected ? colors.onSurface : colors.onSurfaceMuted,
-                  ),
-                ),
-              ],
+      borderRadius: HayoooRadius.compact,
+      padding: const EdgeInsets.symmetric(horizontal: HayoooSpacing.sm),
+      minHeight: HayoooSpacing.minTouchTarget,
+      color: colors.surface,
+      selectedColor: colors.surfaceRaised,
+      borderColor: colors.divider,
+      selectedBorderColor: colors.rose,
+      borderWidth: 1,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          if (selected) ...<Widget>[
+            HayoooSvg(AppAssets.icCheck, size: 16, color: colors.rose),
+            const SizedBox(width: HayoooSpacing.xxs),
+          ],
+          Text(
+            label,
+            style: text.label.copyWith(
+              color: selected ? colors.onSurface : colors.onSurfaceMuted,
             ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -335,19 +311,19 @@ class _RoleStepperTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.hayoooColors;
     final text = context.hayoooText;
+    final roleColor = HayoooRoleColor.fromSlug(colors, roleSlug);
 
-    return Container(
-      padding: const EdgeInsets.all(HayoooSpacing.sm),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(HayoooRadius.panel),
-        ),
-        border: Border.all(color: value > 0 ? colors.outline : colors.divider),
-      ),
+    final isActive = value > 0;
+    return HayoooPrintPanel(
+      padding: const EdgeInsets.all(HayoooSpacing.sm + 2),
+      borderColor: isActive
+          ? roleColor.withValues(alpha: 0.52)
+          : colors.divider,
+      doubleLine: isActive,
+      innerLineColor: isActive ? roleColor.withValues(alpha: 0.2) : null,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
           HayoooRoleBadge(roleSlug: roleSlug, label: label, compact: true),
           const SizedBox(height: HayoooSpacing.md),
@@ -369,11 +345,8 @@ class _RoleStepperTile extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     child: Text(
                       '$value',
-                      style: text.title.copyWith(
+                      style: text.title.tabular.copyWith(
                         color: colors.onSurface,
-                        fontFeatures: const <FontFeature>[
-                          FontFeature.tabularFigures(),
-                        ],
                       ),
                     ),
                   ),
@@ -410,41 +383,25 @@ class _StepperButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.hayoooColors;
 
-    return Semantics(
-      button: true,
+    return HayoooSelectableTile(
+      onTap: enabled ? onTap : null,
       enabled: enabled,
-      label: tooltip,
-      child: Material(
-        color: enabled ? colors.surfaceRaised : colors.surfaceDisabled,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(HayoooRadius.control),
-        ),
-        child: InkWell(
-          onTap: enabled ? onTap : null,
-          borderRadius: const BorderRadius.all(
-            Radius.circular(HayoooRadius.control),
-          ),
-          child: Container(
-            width: HayoooSpacing.minTouchTarget,
-            height: HayoooSpacing.minTouchTarget,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(HayoooRadius.control),
-              ),
-              border: Border.all(
-                color: enabled ? colors.outline : colors.divider,
-              ),
-            ),
-            child: HayoooSvg(
-              iconAsset,
-              size: 20,
-              color: enabled
-                  ? colors.onSurface
-                  : colors.onSurfaceMuted.withValues(alpha: 0.4),
-            ),
-          ),
-        ),
+      borderRadius: HayoooRadius.control,
+      padding: EdgeInsets.zero,
+      minHeight: HayoooSpacing.minTouchTarget,
+      minWidth: HayoooSpacing.minTouchTarget,
+      alignment: Alignment.center,
+      color: colors.surfaceRaised,
+      borderColor: colors.outline,
+      borderWidth: 1,
+      semanticsLabel: tooltip,
+      excludeChildSemantics: true,
+      child: HayoooSvg(
+        iconAsset,
+        size: 20,
+        color: enabled
+            ? colors.onSurface
+            : colors.onSurfaceMuted.withValues(alpha: 0.4),
       ),
     );
   }

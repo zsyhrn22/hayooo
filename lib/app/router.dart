@@ -684,16 +684,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                   isActive: true,
                 ),
             ];
-            return PopScope(
-              canPop: false,
-              child: ReaperScreen(
-                reaperName: view.reaperName,
-                targetCandidates: candidates,
-                onSelectTarget: (id) => unawaited(
-                  roundAction(
-                    context,
-                    ChooseTarget(id, expectedRevision: round.revision),
-                  ),
+            return ReaperScreen(
+              reaperName: view.reaperName,
+              targetCandidates: candidates,
+              onSelectTarget: (id) => unawaited(
+                roundAction(
+                  context,
+                  ChooseTarget(id, expectedRevision: round.revision),
                 ),
               ),
             );
@@ -893,16 +890,13 @@ class _RevealRouteState extends State<_RevealRoute> {
           return const SizedBox.shrink();
         }
         _announce(view);
-        return PopScope(
-          canPop: false,
-          child: RevealScreen(
-            playerName: view.playerName,
-            role: view.role,
-            wasPulledByReaper: view.isPulled,
-            onNext: () => unawaited(
-              widget.round.dispatch(
-                AdvancePhase(expectedRevision: widget.round.revision),
-              ),
+        return RevealScreen(
+          playerName: view.playerName,
+          role: view.role,
+          wasPulledByReaper: view.isPulled,
+          onNext: () => unawaited(
+            widget.round.dispatch(
+              AdvancePhase(expectedRevision: widget.round.revision),
             ),
           ),
         );
@@ -942,10 +936,8 @@ class _WinRouteState extends State<_WinRoute> {
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: false,
-    child: WinScreen(moment: widget.moment, onViewResult: widget.onViewResult),
-  );
+  Widget build(BuildContext context) =>
+      WinScreen(moment: widget.moment, onViewResult: widget.onViewResult);
 }
 
 class _SetupCategoryRoute extends StatefulWidget {

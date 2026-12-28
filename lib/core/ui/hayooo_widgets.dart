@@ -5,7 +5,8 @@ import 'package:hayooo/core/copy/app_strings.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Clean wrapper around [SvgPicture.asset] applying `BlendMode.srcIn` tinting.
+/// Clean wrapper around [SvgPicture.asset] applying optional tinting or
+/// modulated [ColorFilter] without an offscreen `Opacity` `saveLayer`.
 class HayoooSvg extends StatelessWidget {
   const new(
     this.assetPath, {
@@ -14,6 +15,7 @@ class HayoooSvg extends StatelessWidget {
     this.height,
     this.size,
     this.color,
+    this.colorFilter,
     this.fit = BoxFit.contain,
     this.semanticsLabel,
     this.excludeFromSemantics,
@@ -24,6 +26,7 @@ class HayoooSvg extends StatelessWidget {
   final double? height;
   final double? size;
   final Color? color;
+  final ColorFilter? colorFilter;
   final BoxFit fit;
   final String? semanticsLabel;
   final bool? excludeFromSemantics;
@@ -31,6 +34,9 @@ class HayoooSvg extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final resolvedExclude = excludeFromSemantics ?? (semanticsLabel == null);
+    final effectiveFilter =
+        colorFilter ??
+        (color != null ? ColorFilter.mode(color!, BlendMode.srcIn) : null);
     return SvgPicture.asset(
       assetPath,
       width: width ?? size,
@@ -38,9 +44,7 @@ class HayoooSvg extends StatelessWidget {
       fit: fit,
       semanticsLabel: semanticsLabel,
       excludeFromSemantics: resolvedExclude,
-      colorFilter: color != null
-          ? ColorFilter.mode(color!, BlendMode.srcIn)
-          : null,
+      colorFilter: effectiveFilter,
     );
   }
 }
@@ -73,6 +77,7 @@ class HayoooScaffold extends StatelessWidget {
     this.safeAreaTop = true,
     this.safeAreaBottom = true,
     this.applyHorizontalPadding = true,
+    this.topBarGap = HayoooSpacing.topBarGap,
   });
 
   final Widget? topBar;
@@ -83,6 +88,7 @@ class HayoooScaffold extends StatelessWidget {
   final bool safeAreaTop;
   final bool safeAreaBottom;
   final bool applyHorizontalPadding;
+  final double topBarGap;
 
   static const SystemUiOverlayStyle overlayStyle = SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
@@ -118,12 +124,15 @@ class HayoooScaffold extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    ?topBar,
+                    if (topBar != null) ...<Widget>[
+                      topBar!,
+                      if (topBarGap > 0) SizedBox(height: topBarGap),
+                    ],
                     Expanded(child: body),
                     if (bottomBar != null)
                       Padding(
                         padding: const EdgeInsets.only(
-                          top: HayoooSpacing.xs,
+                          top: HayoooSpacing.bottomBarInset,
                           bottom: HayoooSpacing.bottomBarInset,
                         ),
                         child: bottomBar,
@@ -257,26 +266,6 @@ class _TopBarIconButton extends StatelessWidget {
     return IconButton(
       onPressed: onPressed,
       tooltip: tooltip,
-      constraints: const BoxConstraints(
-        minWidth: HayoooSpacing.minTouchTarget,
-        minHeight: HayoooSpacing.minTouchTarget,
-      ),
-      style: ButtonStyle(
-        minimumSize: const WidgetStatePropertyAll<Size>(
-          Size(HayoooSpacing.minTouchTarget, HayoooSpacing.minTouchTarget),
-        ),
-        shape: WidgetStateProperty.resolveWith<OutlinedBorder>((states) {
-          final focused = states.contains(WidgetState.focused);
-          return RoundedRectangleBorder(
-            borderRadius: const BorderRadius.all(
-              Radius.circular(HayoooRadius.control),
-            ),
-            side: focused
-                ? BorderSide(color: colors.amber, width: 2)
-                : BorderSide.none,
-          );
-        }),
-      ),
       icon: HayoooSvg(assetPath, size: 24, color: colors.onSurface),
     );
   }
@@ -313,47 +302,20 @@ class HayoooPrimaryButton extends StatelessWidget {
         : colors.onPrimary;
 
     final style = ButtonStyle(
-      minimumSize: WidgetStateProperty.all<Size>(
-        Size(
-          expanded ? double.infinity : HayoooSpacing.minTouchTarget,
-          HayoooSpacing.primaryButtonHeight,
-        ),
-      ),
-      padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-        const EdgeInsets.symmetric(
-          horizontal: HayoooSpacing.lg,
-          vertical: HayoooSpacing.md,
-        ),
-      ),
-      shape: WidgetStateProperty.resolveWith<OutlinedBorder>((states) {
-        final focused = states.contains(WidgetState.focused);
-        return RoundedRectangleBorder(
-          borderRadius: const BorderRadius.all(
-            Radius.circular(HayoooRadius.control),
-          ),
-          side: focused
-              ? BorderSide(color: colors.amber, width: 2)
-              : BorderSide.none,
-        );
-      }),
-      backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
-        if (isLoading) {
-          return colors.primary;
-        }
-        if (states.contains(WidgetState.disabled)) {
-          return colors.surfaceDisabled;
-        }
-        if (states.contains(WidgetState.pressed)) {
-          return colors.primaryPressed;
-        }
-        return colors.primary;
-      }),
-      foregroundColor: WidgetStateProperty.all<Color>(foregroundColor),
-      overlayColor: WidgetStateProperty.all<Color>(
-        colors.primaryPressed.withValues(alpha: 0.35),
-      ),
-      elevation: WidgetStateProperty.all<double>(0),
-      textStyle: WidgetStateProperty.all<TextStyle>(HayoooTypography.button),
+      minimumSize: expanded
+          ? null
+          : const WidgetStatePropertyAll<Size>(
+              Size(
+                HayoooSpacing.minTouchTarget,
+                HayoooSpacing.primaryButtonHeight,
+              ),
+            ),
+      backgroundColor: isLoading
+          ? WidgetStatePropertyAll<Color>(colors.primary)
+          : null,
+      foregroundColor: isLoading
+          ? WidgetStatePropertyAll<Color>(colors.onPrimary)
+          : null,
     );
 
     final idleContent = Row(
@@ -460,43 +422,38 @@ class HayoooOutlinedButton extends StatelessWidget {
         : (danger ? colors.onErrorContainer : colors.onSurface);
 
     final style = ButtonStyle(
-      minimumSize: WidgetStateProperty.all<Size>(
-        Size(
-          expanded ? double.infinity : HayoooSpacing.minTouchTarget,
-          HayoooSpacing.outlinedButtonHeight,
-        ),
-      ),
-      padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-        const EdgeInsets.symmetric(
-          horizontal: HayoooSpacing.md,
-          vertical: HayoooSpacing.sm,
-        ),
-      ),
-      backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
-        if (isLoading) {
-          return Colors.transparent;
-        }
-        if (states.contains(WidgetState.disabled)) {
-          return colors.surfaceDisabled.withValues(alpha: 0.45);
-        }
-        if (states.contains(WidgetState.pressed)) {
-          return danger ? colors.errorContainer : colors.surfaceRaised;
-        }
-        return Colors.transparent;
-      }),
-      foregroundColor: WidgetStateProperty.all<Color>(resolvedForeground),
-      side: WidgetStateProperty.resolveWith<BorderSide>((states) {
-        if (states.contains(WidgetState.focused)) {
-          return BorderSide(color: colors.amber, width: 2);
-        }
-        return BorderSide(color: resolvedBorder);
-      }),
-      shape: WidgetStateProperty.all<OutlinedBorder>(
-        const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(HayoooRadius.control)),
-        ),
-      ),
-      textStyle: WidgetStateProperty.all<TextStyle>(HayoooTypography.button),
+      minimumSize: expanded
+          ? null
+          : const WidgetStatePropertyAll<Size>(
+              Size(
+                HayoooSpacing.minTouchTarget,
+                HayoooSpacing.outlinedButtonHeight,
+              ),
+            ),
+      backgroundColor: isLoading
+          ? const WidgetStatePropertyAll<Color>(Colors.transparent)
+          : (danger
+                ? WidgetStateProperty.resolveWith<Color>((states) {
+                    if (states.contains(WidgetState.disabled)) {
+                      return colors.surfaceDisabled;
+                    }
+                    if (states.contains(WidgetState.pressed)) {
+                      return colors.errorContainer;
+                    }
+                    return Colors.transparent;
+                  })
+                : null),
+      foregroundColor: danger || isLoading
+          ? WidgetStatePropertyAll<Color>(resolvedForeground)
+          : null,
+      side: borderColor != null || danger || isLoading
+          ? WidgetStateProperty.resolveWith<BorderSide>((states) {
+              if (states.contains(WidgetState.focused)) {
+                return BorderSide(color: colors.amber, width: 2);
+              }
+              return BorderSide(color: resolvedBorder);
+            })
+          : null,
     );
 
     final idleContent = Row(
@@ -591,31 +548,17 @@ class HayoooGhostButton extends StatelessWidget {
     return TextButton(
       onPressed: onPressed,
       style: ButtonStyle(
-        minimumSize: WidgetStateProperty.all<Size>(
-          const Size(
-            HayoooSpacing.minTouchTarget,
-            HayoooSpacing.minTouchTarget,
-          ),
-        ),
-        padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-          EdgeInsets.symmetric(
-            horizontal: horizontalPadding,
-            vertical: HayoooSpacing.sm,
-          ),
-        ),
-        foregroundColor: WidgetStateProperty.all<Color>(resolvedForeground),
-        shape: WidgetStateProperty.resolveWith<OutlinedBorder>((states) {
-          final focused = states.contains(WidgetState.focused);
-          return RoundedRectangleBorder(
-            borderRadius: const BorderRadius.all(
-              Radius.circular(HayoooRadius.control),
-            ),
-            side: focused
-                ? BorderSide(color: colors.amber, width: 2)
-                : BorderSide.none,
-          );
-        }),
-        textStyle: WidgetStateProperty.all<TextStyle>(HayoooTypography.button),
+        padding: horizontalPadding == HayoooSpacing.md
+            ? null
+            : WidgetStatePropertyAll<EdgeInsetsGeometry>(
+                EdgeInsets.symmetric(
+                  horizontal: horizontalPadding,
+                  vertical: HayoooSpacing.sm,
+                ),
+              ),
+        foregroundColor: foregroundColor == null
+            ? null
+            : WidgetStatePropertyAll<Color>(resolvedForeground),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -682,10 +625,6 @@ class HayoooTextField extends StatelessWidget {
     final text = context.hayoooText;
     final hasError = errorText != null && errorText!.isNotEmpty;
 
-    const borderRadius = BorderRadius.all(
-      Radius.circular(HayoooRadius.control),
-    );
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -712,56 +651,18 @@ class HayoooTextField extends StatelessWidget {
             style: text.body.copyWith(color: colors.onSurface),
             decoration: InputDecoration(
               counterText: '',
-              filled: true,
               fillColor: enabled ? colors.surface : colors.surfaceDisabled,
               hintText: hintText,
-              hintStyle: text.body.copyWith(color: colors.onSurfaceMuted),
+              errorText: hasError ? errorText : null,
+              errorMaxLines: 2,
+              helperText: !hasError && helperText?.isNotEmpty == true
+                  ? helperText
+                  : null,
+              helperMaxLines: 2,
               suffixIcon: suffixIcon,
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: HayoooSpacing.md,
-                vertical: HayoooSpacing.md,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: borderRadius,
-                borderSide: BorderSide(
-                  color: hasError ? colors.onErrorContainer : colors.outline,
-                  width: hasError ? 2 : 1,
-                ),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: borderRadius,
-                borderSide: BorderSide(
-                  color: hasError ? colors.onErrorContainer : colors.outline,
-                  width: hasError ? 2 : 1,
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: borderRadius,
-                borderSide: BorderSide(
-                  color: hasError ? colors.onErrorContainer : colors.amber,
-                  width: 2,
-                ),
-              ),
-              disabledBorder: OutlineInputBorder(
-                borderRadius: borderRadius,
-                borderSide: BorderSide(color: colors.divider),
-              ),
             ),
           ),
         ),
-        if (hasError) ...<Widget>[
-          const SizedBox(height: HayoooSpacing.xs),
-          Text(
-            errorText!,
-            style: text.caption.copyWith(color: colors.onErrorContainer),
-          ),
-        ] else if (helperText != null && helperText!.isNotEmpty) ...<Widget>[
-          const SizedBox(height: HayoooSpacing.xs),
-          Text(
-            helperText!,
-            style: text.caption.copyWith(color: colors.onSurfaceMuted),
-          ),
-        ],
       ],
     );
   }
@@ -860,20 +761,28 @@ class HayoooStatusBanner extends StatelessWidget {
           ),
           if (actionLabel != null && onAction != null) ...<Widget>[
             const SizedBox(width: HayoooSpacing.xs),
-            TextButton(
-              onPressed: onAction,
-              style: TextButton.styleFrom(
-                minimumSize: const Size(
-                  HayoooSpacing.minTouchTarget,
-                  HayoooSpacing.minTouchTarget,
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 132),
+              child: TextButton(
+                onPressed: onAction,
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(
+                    HayoooSpacing.minTouchTarget,
+                    HayoooSpacing.minTouchTarget,
+                  ),
+                  foregroundColor: foregroundColor,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HayoooSpacing.sm,
+                  ),
+                  textStyle: HayoooTypography.label,
                 ),
-                foregroundColor: foregroundColor,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HayoooSpacing.sm,
+                child: Text(
+                  actionLabel!,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                textStyle: HayoooTypography.label,
               ),
-              child: Text(actionLabel!),
             ),
           ],
         ],
@@ -893,14 +802,15 @@ class HayoooModalSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.hayoooColors;
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final viewInsetsBottom = MediaQuery.viewInsetsOf(context).bottom;
+    final topPadding = MediaQuery.paddingOf(context).top;
     final screenWidth = MediaQuery.sizeOf(context).width;
     final horizontalPad = screenWidth < HayoooSpacing.compactBreakpoint
         ? HayoooSpacing.md
         : HayoooSpacing.xl;
 
     return Padding(
-      padding: EdgeInsets.only(bottom: bottomInset),
+      padding: EdgeInsets.only(top: topPadding),
       child: Center(
         heightFactor: 1,
         child: ConstrainedBox(
@@ -915,38 +825,42 @@ class HayoooModalSheet extends StatelessWidget {
               ),
               border: Border(top: BorderSide(color: colors.sheetTopRim)),
             ),
-            child: SafeArea(
-              top: false,
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  horizontalPad,
-                  HayoooSpacing.sm,
-                  horizontalPad,
-                  HayoooSpacing.xl,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    if (showDragHandle) ...<Widget>[
-                      Center(
-                        child: ExcludeSemantics(
-                          child: Container(
-                            width: 40,
-                            height: 4,
-                            decoration: BoxDecoration(
-                              color: colors.outline,
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(HayoooRadius.full),
+            child: Padding(
+              padding: EdgeInsets.only(bottom: viewInsetsBottom),
+              child: SafeArea(
+                top: false,
+                bottom: viewInsetsBottom == 0,
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    horizontalPad,
+                    HayoooSpacing.sm,
+                    horizontalPad,
+                    HayoooSpacing.xl,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      if (showDragHandle) ...<Widget>[
+                        Center(
+                          child: ExcludeSemantics(
+                            child: Container(
+                              width: 40,
+                              height: 4,
+                              decoration: BoxDecoration(
+                                color: colors.outline,
+                                borderRadius: const BorderRadius.all(
+                                  Radius.circular(HayoooRadius.full),
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: HayoooSpacing.lg),
+                        const SizedBox(height: HayoooSpacing.lg),
+                      ],
+                      Flexible(child: SingleChildScrollView(child: child)),
                     ],
-                    Flexible(child: SingleChildScrollView(child: child)),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -971,7 +885,6 @@ Future<T?> showHayoooSheet<T>({
     isScrollControlled: true,
     isDismissible: isDismissible,
     enableDrag: enableDrag,
-    useSafeArea: true,
     backgroundColor: Colors.transparent,
     barrierColor: colors.scrim,
     elevation: 0,
@@ -1103,14 +1016,23 @@ class HayoooOrnamentFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final resolvedOpacity = opacity.clamp(0.0, 1.0);
+    final effectiveColor = color?.withValues(
+      alpha: (color!.a * resolvedOpacity).clamp(0.0, 1.0),
+    );
+    final effectiveFilter = color == null && resolvedOpacity < 1
+        ? ColorFilter.mode(
+            Colors.white.withValues(alpha: resolvedOpacity),
+            BlendMode.modulate,
+          )
+        : null;
+
     final ornament = ExcludeSemantics(
-      child: Opacity(
-        opacity: opacity,
-        child: HayoooSvg(
-          AppAssets.ornamentPointedFrame,
-          fit: BoxFit.fill,
-          color: color,
-        ),
+      child: HayoooSvg(
+        AppAssets.ornamentPointedFrame,
+        fit: BoxFit.fill,
+        color: effectiveColor,
+        colorFilter: effectiveFilter,
       ),
     );
 

@@ -1,5 +1,6 @@
 import 'package:hayooo/core/assets/app_assets.dart';
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,7 +17,7 @@ class PrivacyCurtain extends StatelessWidget {
     this.ctaLabel = defaultCtaLabel,
   });
 
-  static const String defaultCtaLabel = 'Lanjutkan buka kartu';
+  static const String defaultCtaLabel = AppStrings.privacyCurtainDefaultCta;
 
   /// Active player's display name, if known. Never pass secret words or roles.
   final String? playerName;
@@ -32,7 +33,7 @@ class PrivacyCurtain extends StatelessWidget {
     if (trimmed.isEmpty) {
       return AppStrings.privacyCurtainTitle;
     }
-    return 'Kartu $trimmed ditutup';
+    return AppStrings.privacyCurtainClosedTitle(trimmed);
   }
 
   @override
@@ -63,22 +64,11 @@ class PrivacyCurtain extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
-                      ExcludeSemantics(
-                        child: Container(
-                          width: 72,
-                          height: 72,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: colors.surfaceRaised,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: colors.rose),
-                          ),
-                          child: HayoooSvg(
-                            AppAssets.icEyeOff,
-                            size: 32,
-                            color: colors.onSurface,
-                          ),
-                        ),
+                      HayoooIconMedallion(
+                        iconAsset: AppAssets.icEyeOff,
+                        size: 72,
+                        iconSize: 32,
+                        accentColor: colors.rose,
                       ),
                       const SizedBox(height: HayoooSpacing.xl),
                       Text(

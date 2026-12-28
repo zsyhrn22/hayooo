@@ -111,14 +111,14 @@ class _SplashScreenState extends State<SplashScreen>
                         if (widget.onRetry != null) ...<Widget>[
                           const SizedBox(height: HayoooSpacing.md),
                           HayoooPrimaryButton(
-                            label: 'Coba lagi',
+                            label: AppStrings.retry,
                             onPressed: widget.onRetry,
                           ),
                         ],
                       ] else ...<Widget>[
                         const SizedBox(height: HayoooSpacing.xxl),
                         Semantics(
-                          label: 'Memuat',
+                          label: AppStrings.loading,
                           child: SizedBox(
                             width: 20,
                             height: 20,

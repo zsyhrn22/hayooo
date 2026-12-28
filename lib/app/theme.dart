@@ -157,6 +157,144 @@ ThemeData buildHayoooTheme() {
         side: BorderSide(color: colors.divider),
       ),
     ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ButtonStyle(
+        minimumSize: const WidgetStatePropertyAll<Size>(
+          Size(double.infinity, HayoooSpacing.primaryButtonHeight),
+        ),
+        padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
+          EdgeInsets.symmetric(
+            horizontal: HayoooSpacing.lg,
+            vertical: HayoooSpacing.md,
+          ),
+        ),
+        shape: WidgetStateProperty.resolveWith<OutlinedBorder>((states) {
+          final focused = states.contains(WidgetState.focused);
+          return RoundedRectangleBorder(
+            borderRadius: const BorderRadius.all(
+              Radius.circular(HayoooRadius.control),
+            ),
+            side: focused
+                ? BorderSide(color: colors.amber, width: 2)
+                : BorderSide.none,
+          );
+        }),
+        backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.disabled)) {
+            return colors.surfaceDisabled;
+          }
+          if (states.contains(WidgetState.pressed)) {
+            return colors.primaryPressed;
+          }
+          return colors.primary;
+        }),
+        foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.disabled)) {
+            return colors.onSurfaceMuted;
+          }
+          return colors.onPrimary;
+        }),
+        overlayColor: WidgetStatePropertyAll<Color>(
+          colors.primaryPressed.withValues(alpha: 0.35),
+        ),
+        elevation: const WidgetStatePropertyAll<double>(0),
+        textStyle: WidgetStatePropertyAll<TextStyle>(HayoooTypography.button),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: ButtonStyle(
+        minimumSize: const WidgetStatePropertyAll<Size>(
+          Size(double.infinity, HayoooSpacing.outlinedButtonHeight),
+        ),
+        padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
+          EdgeInsets.symmetric(
+            horizontal: HayoooSpacing.md,
+            vertical: HayoooSpacing.sm,
+          ),
+        ),
+        backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.disabled)) {
+            return colors.surfaceDisabled;
+          }
+          if (states.contains(WidgetState.pressed)) {
+            return colors.surfaceRaised;
+          }
+          return Colors.transparent;
+        }),
+        foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.disabled)) {
+            return colors.onSurfaceMuted;
+          }
+          return colors.onSurface;
+        }),
+        side: WidgetStateProperty.resolveWith<BorderSide>((states) {
+          if (states.contains(WidgetState.focused)) {
+            return BorderSide(color: colors.amber, width: 2);
+          }
+          if (states.contains(WidgetState.disabled)) {
+            return BorderSide(color: colors.divider);
+          }
+          return BorderSide(color: colors.outline);
+        }),
+        shape: const WidgetStatePropertyAll<OutlinedBorder>(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(
+              Radius.circular(HayoooRadius.control),
+            ),
+          ),
+        ),
+        textStyle: WidgetStatePropertyAll<TextStyle>(HayoooTypography.button),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: ButtonStyle(
+        minimumSize: const WidgetStatePropertyAll<Size>(
+          Size(HayoooSpacing.minTouchTarget, HayoooSpacing.minTouchTarget),
+        ),
+        padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
+          EdgeInsets.symmetric(
+            horizontal: HayoooSpacing.md,
+            vertical: HayoooSpacing.sm,
+          ),
+        ),
+        foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.disabled)) {
+            return colors.onSurfaceMuted;
+          }
+          return colors.onSurface;
+        }),
+        shape: WidgetStateProperty.resolveWith<OutlinedBorder>((states) {
+          final focused = states.contains(WidgetState.focused);
+          return RoundedRectangleBorder(
+            borderRadius: const BorderRadius.all(
+              Radius.circular(HayoooRadius.control),
+            ),
+            side: focused
+                ? BorderSide(color: colors.amber, width: 2)
+                : BorderSide.none,
+          );
+        }),
+        textStyle: WidgetStatePropertyAll<TextStyle>(HayoooTypography.button),
+      ),
+    ),
+    iconButtonTheme: IconButtonThemeData(
+      style: ButtonStyle(
+        minimumSize: const WidgetStatePropertyAll<Size>(
+          Size(HayoooSpacing.minTouchTarget, HayoooSpacing.minTouchTarget),
+        ),
+        shape: WidgetStateProperty.resolveWith<OutlinedBorder>((states) {
+          final focused = states.contains(WidgetState.focused);
+          return RoundedRectangleBorder(
+            borderRadius: const BorderRadius.all(
+              Radius.circular(HayoooRadius.control),
+            ),
+            side: focused
+                ? BorderSide(color: colors.amber, width: 2)
+                : BorderSide.none,
+          );
+        }),
+      ),
+    ),
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: <TargetPlatform, PageTransitionsBuilder>{
         TargetPlatform.android: _HayoooPageTransitionsBuilder(),

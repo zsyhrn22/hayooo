@@ -1,5 +1,6 @@
 import 'package:hayooo/core/assets/app_assets.dart';
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:hayooo/features/game/domain/types.dart';
@@ -64,18 +65,24 @@ class CategoryScreen extends StatelessWidget {
         label: AppStrings.startRoundCta,
         iconAsset: AppAssets.icPlay,
         isLoading: isStarting,
+        loadingLabel: AppStrings.setupStartingRoundLabel,
         onPressed: canStart ? onStartRound : null,
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final textScale = MediaQuery.textScalerOf(context).scale(1);
+          final screenWidth = MediaQuery.sizeOf(context).width;
           final useSingleColumn =
-              constraints.maxWidth < 340 || textScale >= 1.25;
+              constraints.maxWidth < HayoooSpacing.twoColumnMinWidth ||
+              textScale >= HayoooSpacing.largeTextScale;
+          final useSegmentedTimerRow =
+              screenWidth >= HayoooSpacing.compactBreakpoint &&
+              textScale < HayoooSpacing.largeTextScale;
           final sorted = List<Category>.of(categories)
             ..sort((a, b) => a.position.compareTo(b.position));
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: HayoooSpacing.md),
+            padding: const EdgeInsets.only(bottom: HayoooSpacing.xs),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
@@ -111,18 +118,42 @@ class CategoryScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: HayoooSpacing.sm),
-                Wrap(
-                  spacing: HayoooSpacing.xs,
-                  runSpacing: HayoooSpacing.xs,
-                  children: <Widget>[
-                    for (final duration in TimerDuration.values)
-                      _TimerOptionChip(
-                        label: AppStrings.timerSecondsLabel(duration.seconds),
-                        selected: state.timer == duration,
-                        onTap: () => onTimerChanged(duration),
-                      ),
-                  ],
-                ),
+                if (useSegmentedTimerRow)
+                  Row(
+                    children: <Widget>[
+                      for (
+                        var i = 0;
+                        i < TimerDuration.values.length;
+                        i++
+                      ) ...<Widget>[
+                        Expanded(
+                          child: _TimerOptionChip(
+                            label: AppStrings.timerSecondsLabel(
+                              TimerDuration.values[i].seconds,
+                            ),
+                            selected: state.timer == TimerDuration.values[i],
+                            onTap: () =>
+                                onTimerChanged(TimerDuration.values[i]),
+                          ),
+                        ),
+                        if (i < TimerDuration.values.length - 1)
+                          const SizedBox(width: HayoooSpacing.xs),
+                      ],
+                    ],
+                  )
+                else
+                  Wrap(
+                    spacing: HayoooSpacing.xs,
+                    runSpacing: HayoooSpacing.xs,
+                    children: <Widget>[
+                      for (final duration in TimerDuration.values)
+                        _TimerOptionChip(
+                          label: AppStrings.timerSecondsLabel(duration.seconds),
+                          selected: state.timer == duration,
+                          onTap: () => onTimerChanged(duration),
+                        ),
+                    ],
+                  ),
                 const SizedBox(height: HayoooSpacing.lg),
                 Wrap(
                   alignment: WrapAlignment.spaceBetween,
@@ -175,50 +206,47 @@ class CategoryScreen extends StatelessWidget {
                   Column(
                     children: <Widget>[
                       for (var i = 0; i < sorted.length; i += 2) ...<Widget>[
-                        IntrinsicHeight(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: <Widget>[
-                              Expanded(
-                                child: _CategoryTile(
-                                  category: sorted[i],
-                                  isLocked:
-                                      sorted[i].premium && !isPremiumActive,
-                                  selected: state.selectedCategoryIds.contains(
-                                    sorted[i].id,
-                                  ),
-                                  onTap: () {
-                                    if (sorted[i].premium && !isPremiumActive) {
-                                      onLockedCategoryTap();
-                                    } else {
-                                      onToggleCategory(sorted[i].id);
-                                    }
-                                  },
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Expanded(
+                              child: _CategoryTile(
+                                category: sorted[i],
+                                isLocked: sorted[i].premium && !isPremiumActive,
+                                selected: state.selectedCategoryIds.contains(
+                                  sorted[i].id,
                                 ),
+                                onTap: () {
+                                  if (sorted[i].premium && !isPremiumActive) {
+                                    onLockedCategoryTap();
+                                  } else {
+                                    onToggleCategory(sorted[i].id);
+                                  }
+                                },
                               ),
-                              const SizedBox(width: HayoooSpacing.gridGutter),
-                              Expanded(
-                                child: i + 1 < sorted.length
-                                    ? _CategoryTile(
-                                        category: sorted[i + 1],
-                                        isLocked:
-                                            sorted[i + 1].premium &&
-                                            !isPremiumActive,
-                                        selected: state.selectedCategoryIds
-                                            .contains(sorted[i + 1].id),
-                                        onTap: () {
-                                          if (sorted[i + 1].premium &&
-                                              !isPremiumActive) {
-                                            onLockedCategoryTap();
-                                          } else {
-                                            onToggleCategory(sorted[i + 1].id);
-                                          }
-                                        },
-                                      )
-                                    : const SizedBox.shrink(),
-                              ),
-                            ],
-                          ),
+                            ),
+                            const SizedBox(width: HayoooSpacing.gridGutter),
+                            Expanded(
+                              child: i + 1 < sorted.length
+                                  ? _CategoryTile(
+                                      category: sorted[i + 1],
+                                      isLocked:
+                                          sorted[i + 1].premium &&
+                                          !isPremiumActive,
+                                      selected: state.selectedCategoryIds
+                                          .contains(sorted[i + 1].id),
+                                      onTap: () {
+                                        if (sorted[i + 1].premium &&
+                                            !isPremiumActive) {
+                                          onLockedCategoryTap();
+                                        } else {
+                                          onToggleCategory(sorted[i + 1].id);
+                                        }
+                                      },
+                                    )
+                                  : const SizedBox.shrink(),
+                            ),
+                          ],
                         ),
                         if (i + 2 < sorted.length)
                           const SizedBox(height: HayoooSpacing.gridGutter),
@@ -245,61 +273,43 @@ class _RandomCategoryTile extends StatelessWidget {
     final colors = context.hayoooColors;
     final text = context.hayoooText;
 
-    return Semantics(
-      button: true,
+    return HayoooSelectableTile(
+      onTap: onTap,
       selected: selected,
-      child: Material(
-        color: selected ? colors.surfaceRaised : colors.surface,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(HayoooRadius.panel),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: const BorderRadius.all(
-            Radius.circular(HayoooRadius.panel),
+      minHeight: HayoooSpacing.primaryButtonHeight,
+      color: colors.surface,
+      selectedColor: colors.surfaceRaised,
+      borderColor: colors.divider,
+      selectedBorderColor: colors.rose,
+      borderWidth: 1,
+      shapeBuilder: (side, fill) => HayoooCardShape(
+        side: side,
+        doubleLine: selected,
+        innerLineColor: selected ? colors.rose.withValues(alpha: 0.26) : null,
+      ),
+      child: Row(
+        children: <Widget>[
+          HayoooSvg(
+            AppAssets.icShuffle,
+            size: 22,
+            color: selected ? colors.rose : colors.onSurfaceMuted,
           ),
-          child: Container(
-            constraints: const BoxConstraints(
-              minHeight: HayoooSpacing.primaryButtonHeight,
-            ),
-            padding: const EdgeInsets.all(HayoooSpacing.md),
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(HayoooRadius.panel),
-              ),
-              border: Border.all(
-                color: selected ? colors.rose : colors.divider,
-                width: selected ? 1.5 : 1,
-              ),
-            ),
-            child: Row(
+          const SizedBox(width: HayoooSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                HayoooSvg(
-                  AppAssets.icShuffle,
-                  size: 22,
-                  color: selected ? colors.rose : colors.onSurfaceMuted,
+                Text(AppStrings.categoryRandom, style: text.label),
+                Text(
+                  AppStrings.categoryRandomSubtitle,
+                  style: text.caption.copyWith(color: colors.onSurfaceMuted),
                 ),
-                const SizedBox(width: HayoooSpacing.sm),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(AppStrings.categoryRandom, style: text.label),
-                      Text(
-                        AppStrings.categoryRandomSubtitle,
-                        style: text.caption.copyWith(
-                          color: colors.onSurfaceMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                if (selected)
-                  HayoooSvg(AppAssets.icCheck, size: 20, color: colors.rose),
               ],
             ),
           ),
-        ),
+          if (selected)
+            HayoooSvg(AppAssets.icCheck, size: 20, color: colors.rose),
+        ],
       ),
     );
   }
@@ -322,79 +332,61 @@ class _CategoryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.hayoooColors;
     final text = context.hayoooText;
+    final isSelected = selected && !isLocked;
 
-    return Semantics(
-      button: true,
-      selected: selected && !isLocked,
-      label: isLocked
+    return HayoooSelectableTile(
+      onTap: onTap,
+      selected: isSelected,
+      minHeight: 96,
+      color: colors.surface,
+      selectedColor: colors.surfaceRaised,
+      borderColor: colors.divider,
+      selectedBorderColor: colors.rose,
+      borderWidth: 1,
+      shapeBuilder: (side, fill) => HayoooCardShape(
+        side: side,
+        doubleLine: isSelected,
+        innerLineColor: isSelected ? colors.rose.withValues(alpha: 0.26) : null,
+      ),
+      semanticsLabel: isLocked
           ? '${category.name}, ${AppStrings.categoryLockedSemantics}'
           : category.name,
-      onTap: onTap,
-      excludeSemantics: true,
-      child: Material(
-        color: selected && !isLocked ? colors.surfaceRaised : colors.surface,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(HayoooRadius.panel),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: const BorderRadius.all(
-            Radius.circular(HayoooRadius.panel),
+      excludeChildSemantics: true,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              HayoooSvg(
+                AppAssets.categoryIcon(category.id),
+                size: 22,
+                color: isLocked
+                    ? colors.onSurfaceMuted.withValues(alpha: 0.7)
+                    : (selected ? colors.rose : colors.onSurfaceMuted),
+              ),
+              if (isLocked)
+                HayoooSvg(AppAssets.icLock, size: 16, color: colors.amber)
+              else if (selected)
+                HayoooSvg(AppAssets.icCheck, size: 18, color: colors.rose),
+            ],
           ),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 76),
-            padding: const EdgeInsets.all(HayoooSpacing.sm),
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(HayoooRadius.panel),
-              ),
-              border: Border.all(
-                color: selected && !isLocked ? colors.rose : colors.divider,
-                width: selected && !isLocked ? 1.5 : 1,
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    HayoooSvg(
-                      AppAssets.categoryIcon(category.id),
-                      size: 22,
-                      color: isLocked
-                          ? colors.onSurfaceMuted.withValues(alpha: 0.7)
-                          : (selected ? colors.rose : colors.onSurfaceMuted),
-                    ),
-                    if (isLocked)
-                      HayoooSvg(AppAssets.icLock, size: 16, color: colors.amber)
-                    else if (selected)
-                      HayoooSvg(
-                        AppAssets.icCheck,
-                        size: 18,
-                        color: colors.rose,
-                      ),
-                  ],
-                ),
-                const SizedBox(height: HayoooSpacing.xs),
-                Text(
-                  category.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: text.label.copyWith(
-                    color: isLocked ? colors.onSurfaceMuted : colors.onSurface,
-                  ),
-                ),
-                if (isLocked)
-                  Text(
-                    AppStrings.categoryPremiumBadge,
-                    style: text.caption.copyWith(color: colors.amber),
-                  ),
-              ],
+          const SizedBox(height: HayoooSpacing.xs),
+          Text(
+            category.name,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: text.label.copyWith(
+              color: isLocked ? colors.onSurfaceMuted : colors.onSurface,
             ),
           ),
-        ),
+          if (isLocked)
+            Text(
+              AppStrings.categoryPremiumBadge,
+              style: text.caption.copyWith(color: colors.amber),
+            ),
+        ],
       ),
     );
   }
@@ -412,55 +404,47 @@ class _TimerOptionChip extends StatelessWidget {
     final colors = context.hayoooColors;
     final text = context.hayoooText;
 
-    return Semantics(
-      button: true,
+    return HayoooSelectableTile(
+      onTap: onTap,
       selected: selected,
-      child: Material(
-        color: selected ? colors.surfaceRaised : colors.surface,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(HayoooRadius.control),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: const BorderRadius.all(
-            Radius.circular(HayoooRadius.control),
+      borderRadius: HayoooRadius.control,
+      padding: const EdgeInsets.symmetric(
+        horizontal: HayoooSpacing.xs,
+        vertical: HayoooSpacing.xs,
+      ),
+      minHeight: HayoooSpacing.minTouchTarget,
+      alignment: Alignment.center,
+      color: colors.surface,
+      selectedColor: colors.surfaceRaised,
+      borderColor: colors.divider,
+      selectedBorderColor: colors.rose,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              style: text.label.tabular.copyWith(
+                color: selected ? colors.onSurface : colors.onSurfaceMuted,
+              ),
+            ),
           ),
-          child: Container(
-            constraints: const BoxConstraints(
-              minWidth: 72,
-              minHeight: HayoooSpacing.minTouchTarget,
-            ),
-            padding: const EdgeInsets.symmetric(
-              horizontal: HayoooSpacing.md,
-              vertical: HayoooSpacing.xs,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(HayoooRadius.control),
-              ),
-              border: Border.all(
-                color: selected ? colors.rose : colors.divider,
-                width: selected ? 1.5 : 1,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                if (selected) ...<Widget>[
-                  HayoooSvg(AppAssets.icCheck, size: 16, color: colors.rose),
-                  const SizedBox(width: HayoooSpacing.xxs),
-                ],
-                Text(
-                  label,
-                  style: text.label.copyWith(
-                    color: selected ? colors.onSurface : colors.onSurfaceMuted,
-                  ),
+          const SizedBox(height: 2),
+          SizedBox(
+            width: 16,
+            height: 2,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: selected ? colors.rose : Colors.transparent,
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(HayoooRadius.full),
                 ),
-              ],
+              ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

@@ -135,7 +135,7 @@ void main() {
       ),
     );
     expect(find.text('1'), findsNWidgets(2));
-    expect(find.text('+240 poin'), findsNWidgets(2));
+    expect(find.text('240 poin'), findsNWidgets(2));
     expect(find.text('Jumat Malam'), findsOneWidget);
     expect(find.text(AppStrings.nextRoundCta), findsOneWidget);
     expect(find.text(AppStrings.scoreboardResetSessionCta), findsNothing);

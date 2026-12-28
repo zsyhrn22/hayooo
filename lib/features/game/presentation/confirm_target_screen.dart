@@ -1,5 +1,6 @@
 import 'package:hayooo/core/assets/app_assets.dart';
 import 'package:hayooo/core/copy/app_strings.dart';
+import 'package:hayooo/core/ui/hayooo_components.dart';
 import 'package:hayooo/core/ui/hayooo_widgets.dart';
 import 'package:hayooo/core/ui/tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,26 +44,53 @@ class ConfirmTargetScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                HayoooSvg(
-                  isReaperPull ? AppAssets.roleReaper : AppAssets.icPlayerOut,
-                  size: 56,
-                  color: isReaperPull ? colors.roleReaper : colors.rose,
+                HayoooIconMedallion(
+                  iconAsset: isReaperPull
+                      ? AppAssets.roleReaper
+                      : AppAssets.icPlayerOut,
+                  size: 80,
+                  iconSize: 38,
+                  accentColor: isReaperPull ? colors.roleReaper : colors.rose,
+                  showSeal: isReaperPull,
                 ),
-                const SizedBox(height: HayoooSpacing.md),
-                Text(
-                  isReaperPull
-                      ? AppStrings.reaperPullTitle(playerName)
-                      : AppStrings.eliminateConfirmTitle(playerName),
-                  textAlign: TextAlign.center,
-                  style: text.headline,
-                ),
-                const SizedBox(height: HayoooSpacing.xs),
-                Text(
-                  isReaperPull
-                      ? AppStrings.reaperPullConfirmBody
-                      : AppStrings.eliminateConfirmBody,
-                  textAlign: TextAlign.center,
-                  style: text.body.copyWith(color: colors.onSurfaceMuted),
+                const SizedBox(height: HayoooSpacing.lg),
+                HayoooPrintPanel(
+                  notchRadius: HayoooCardMetrics.notchPlaque,
+                  backgroundColor: colors.surfaceRaised,
+                  borderColor: (isReaperPull ? colors.roleReaper : colors.rose)
+                      .withValues(alpha: 0.52),
+                  doubleLine: true,
+                  innerLineColor:
+                      (isReaperPull ? colors.roleReaper : colors.rose)
+                          .withValues(alpha: 0.2),
+                  showDiamonds: true,
+                  diamondColor: (isReaperPull ? colors.roleReaper : colors.rose)
+                      .withValues(alpha: 0.6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HayoooSpacing.lg,
+                    vertical: HayoooSpacing.xl,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        isReaperPull
+                            ? AppStrings.reaperPullTitle(playerName)
+                            : AppStrings.eliminateConfirmTitle(playerName),
+                        textAlign: TextAlign.center,
+                        style: text.headline,
+                      ),
+                      const SizedBox(height: HayoooSpacing.xs),
+                      Text(
+                        isReaperPull
+                            ? AppStrings.reaperPullConfirmBody
+                            : AppStrings.eliminateConfirmBody,
+                        textAlign: TextAlign.center,
+                        style: text.body.copyWith(color: colors.onSurfaceMuted),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
