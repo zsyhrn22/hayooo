@@ -33,9 +33,9 @@ abstract final class AppStrings {
   static const String premiumActiveShort = 'Aktif';
   static const String homeActiveSessionLabel = 'Sesi aktif';
   static const String homeMenuSubtitleSessions = 'Grup & riwayat';
-  static const String homeMenuSubtitleGuide = 'Alur & 5 peran';
+  static const String homeMenuSubtitleGuide = 'Alur & peran';
   static const String homeMenuSubtitleScoreboard = 'Klasemen sesi';
-  static const String homeMenuSubtitlePremium = '4 dek tambahan';
+  static const String homeMenuSubtitlePremium = 'Konten tambahan';
 
   static String completedRoundsLabel(int count) => '$count ronde';
 
