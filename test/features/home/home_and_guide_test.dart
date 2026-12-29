@@ -163,6 +163,7 @@ void main() {
     expect(find.text(AppStrings.roleVampire), findsOneWidget);
     expect(find.text(AppStrings.rolePhantom), findsOneWidget);
     expect(find.text(AppStrings.roleJester), findsOneWidget);
+    expect(find.text(AppStrings.roleJesterDesc), findsOneWidget);
     expect(find.text(AppStrings.roleReaper), findsOneWidget);
     expect(find.textContaining('Semua peran gratis'), findsNothing);
     expect(find.textContaining(AppStrings.campGood), findsNothing);

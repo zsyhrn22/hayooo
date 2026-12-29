@@ -308,6 +308,7 @@ final class DriftSessionStore implements SessionStore, WordBankRepository {
             attempt: (last?.attempt ?? 0) + 1,
             pairId: next.pair.id,
             aIsOriginal: next.aIsOriginal,
+            jesterUsesSimilarWord: next.jesterUsesSimilarWord,
             status: 'playing',
           ),
         );

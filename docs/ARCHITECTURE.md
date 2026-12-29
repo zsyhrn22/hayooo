@@ -72,7 +72,7 @@ lib/
 | `TimerDuration` | `off, seconds10, seconds15, seconds20` setara 0, 10, 15, 20 detik |
 | `RoundPhase` | `setup, dealClosed, dealPeeking, dealOpen, tableClue, confirmEliminate, revealRole, reaperPickTarget, confirmReaperPull, revealPulledRole, jesterWinSplash, factionWinSplash, roundResult, sessionScoreboard, cancelled` |
 | `Turn` | `(Id picked, Id? pulled)`. Satu entri untuk satu keputusan meja beserta efeknya. |
-| `RoundState` | `(Id id, int revision, RoundPhase phase, List<Player> players, RoleConfig config, TimerDuration timer, WordPair pair, Category category, bool aIsOriginal, Map<Id,Role> roles, Id firstSpeaker, int nextSeat, Id? candidate, List<Turn> turns, Faction? winner)` |
+| `RoundState` | `(Id id, int revision, RoundPhase phase, List<Player> players, RoleConfig config, TimerDuration timer, WordPair pair, Category category, bool aIsOriginal, bool jesterUsesSimilarWord, Map<Id,Role> roles, Id firstSpeaker, int nextSeat, Id? candidate, List<Turn> turns, Faction? winner)` |
 | `ScoreDelta` | `(Id playerId, bool won, int base, int survival, int clean, int pull)`. `bonus = survival + clean + pull`, `total = base + bonus`. |
 | `RoundResult` | `(Id roundId, Faction winner, String original, String similar, Category category, Map<Id,Role> roles, List<ScoreDelta> scores)` |
 | `Standing` | `(Id playerId, int total, int wins, int bonus, int rank)` |
@@ -116,7 +116,7 @@ Untuk enam pemain, alternatifnya mengganti Jester dengan Reaper. Di atas sepuluh
 1. Iris pilihan kategori dengan kategori terbuka. `Acak` memakai pilihan terbuka jika ada, atau semua yang terbuka bila tanpa pilihan. Jika seluruh pilihan terkunci setelah Premium berakhir, gunakan `Acak` dari enam kategori Gratis dan tampilkan P12. Jangan mengubah ronde berjalan.
 2. Misalkan `E` himpunan ID pasangan dalam gabungan kategori efektif dan `U` riwayat sesi. Undi merata dari `E - U`. Hanya jika selisih kosong, keluarkan **seluruh ID dalam E saja** dari `U` dan undi dari `E`. Pergantian kategori tidak menghapus riwayat lainnya. Simpan `U' = (U - clearUsed) ∪ {pair.id}` bersama ronde. Arah terbalik tetap satu ID.
 3. Ronde batal tetap menghabiskan pasangan. Saat mengulang, kecualikan ID yang bocor juga pada awal siklus baru. Bila bank rusak atau tidak ada pengganti, kembali ke persiapan dengan penjelasan. Jangan membuka kategori terkunci.
-4. Tentukan arah A/B dengan peluang sama. Acak multiset peran memakai Fisher-Yates, lalu bagikan sesuai kursi. Undi pembicara pertama satu kali secara merata dari semua pemain aktif selain Phantom, termasuk Jester dan Reaper. Simpan hasil undian dan tampilkan pembicara setelah oper terakhir. Jangan mengundi ulang saat pemulihan.
+4. Tentukan arah A/B dengan peluang sama. Acak multiset peran memakai Fisher-Yates, lalu bagikan sesuai kursi. Jika ada Jester, undi kata Mortal atau Vampire dengan peluang 50:50 dan simpan pilihannya bersama ronde. Saat ronde dimulai, undi pembuka clue secara merata dari pemain aktif selain Phantom. Saat kembali ke meja setelah eliminasi beserta efek Reaper, Phantom yang masih aktif ikut undian. Lewati pembicara terakhir jika ada kandidat lain. Simpan hasil undian dan pulihkan pembicara yang tersimpan. Tombol pemain berikutnya dan timer yang habis meneruskan giliran sesuai urutan kursi aktif. Setelah timer habis, hitung mundur giliran berikutnya langsung berjalan.
 
 ## Mesin keadaan ronde
 
@@ -173,7 +173,7 @@ Selesaikan satu giliran dengan mencatat semua yang gugur, menghitung bonus berta
 
 ## Skor
 
-`won` mengikuti kubu pemenang meski pemain lebih dahulu gugur. Hanya Jester yang dipilih meja dapat menang solo. Poin dasar saat kalah selalu nol. Bonus tetap berlaku saat kalah.
+`won` mengikuti kubu pemenang meski pemain lebih dahulu gugur. Hanya Jester yang dipilih meja dapat menang solo. Poin dasar saat kalah selalu nol. Bonus tetap berlaku jika salah satu kubu menang. Saat Jester menang, hanya Jester mendapat 200 poin dan semua pemain lain mendapat 0, termasuk bonus bertahan dan tarikan.
 
 | Penerima | Dasar jika menang | Bonus |
 | --- | ---: | --- |
@@ -183,7 +183,7 @@ Selesaikan satu giliran dengan mencatat semua yang gugur, menghitung bonus berta
 | Phantom | 180 | `min(30 × k, 120)` |
 | Jester | 200 | 0 |
 
-`k` adalah jumlah pilihan meja yang selesai ketika pemain tersebut masih aktif **setelah** semua efek. Pilihan meja atas Jester ikut dihitung. Tarikan tidak menambah giliran. Contoh jika Jester dipilih pertama, Jester mendapat 200, Vampire aktif 20, dan Phantom aktif 30. Jika Reaper menarik penyusup terakhir saat tinggal tiga pemain, Baik menang dan Reaper mendapat 150.
+`k` adalah jumlah pilihan meja yang selesai ketika pemain tersebut masih aktif **setelah** semua efek. Tarikan tidak menambah giliran. Jika Jester menang, bonus yang terkumpul selama ronde itu bernilai 0. Jika Reaper menarik penyusup terakhir saat tinggal tiga pemain, Baik menang dan Reaper mendapat 150.
 
 Jumlahkan poin, kemenangan, dan bonus per ID pemain dari ronde selesai. Urutkan menurun menurut total, lalu jumlah menang, lalu total bonus. Jika ketiganya sama, bagikan peringkat yang sama. Urutan kursi hanya menstabilkan tampilan. Ronde batal tidak menambah skor maupun jumlah ronde.
 
@@ -263,7 +263,7 @@ Gunakan `ON DELETE CASCADE` dari sesi ke tabel anak dan dari ronde ke rincian. B
 
 **Data yang boleh dilihat.** `RoundState` tetap privat di pengendali. Provider hanya mengirim `RoundView` khusus fase. Selama ronde, Home dan meja tidak menerima skor, kategori, pasangan, atau peran pemain aktif. Meja menerima nama, status, pembicara pertama, timer, dan label pemain gugur. P35 dan W01 sampai W04 hanya mengumumkan pemenang tanpa angka atau identitas peran pemain aktif. Abaikan contoh poin di ilustrasi sampai `roundResult`. Blokir papan skor, bantuan, setup, dan Premium saat ronde berjalan.
 
-**Kartu sekali buka.** P17 dan P18 hanya membangun sampul serta kertas kosong. Ketuk atau tarik hingga `clamp(0,30 × jarak gerak, 72, 120)` dp. Setelah proteksi jendela aktif dan gerakan selesai, naikkan `nextSeat` dan simpan fase `dealOpen` secara atomik sebelum menampilkan kartu kursi `nextSeat - 1` sekali. P19 hanya mendapat kata asli untuk Mortal atau kata mirip untuk Vampire. Jester dan Reaper mendapat kata asli beserta label sendiri. Phantom hanya mendapat label. Jangan mengirim pasangan lengkap ke widget. TalkBack membaca isi hanya saat pengguna memindahkan fokus dengan sengaja.
+**Kartu sekali buka.** P17 dan P18 hanya membangun sampul serta kertas kosong. Ketuk atau tarik hingga `clamp(0,30 × jarak gerak, 72, 120)` dp. Setelah proteksi jendela aktif dan gerakan selesai, naikkan `nextSeat` dan simpan fase `dealOpen` secara atomik sebelum menampilkan kartu kursi `nextSeat - 1` sekali. P19 hanya mendapat kata asli untuk Mortal atau kata mirip untuk Vampire. Jester mendapat kata hasil undian beserta labelnya. Reaper mendapat kata asli beserta labelnya. Phantom hanya mendapat label. Jangan mengirim pasangan lengkap ke widget. TalkBack membaca isi hanya saat pengguna memindahkan fokus dengan sengaja.
 
 **Kembali.** Pakai `PopScope` pada rute privat untuk menahan tombol dan gestur prediktif. Pada P18, tutup sampul tanpa menghabiskan giliran. Pada P19 sampai P22, hapus isi dan semantik seketika, lalu sisakan aksi oper atau mulai tanpa membuka ulang. Pada P17, keluar hanya ke Home aman dengan sesi tersimpan. P27 dan P32 dapat ditutup tanpa mencatat aksi. Kembali dari P31 tidak boleh melewati tarikan. Hapus isi kartu sebelum menampilkan nama berikutnya.
 

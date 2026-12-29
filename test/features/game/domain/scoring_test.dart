@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hayooo/features/game/domain/commands.dart';
+import 'package:hayooo/features/game/domain/composition.dart' show preset;
 import 'package:hayooo/features/game/domain/round_state.dart';
 import 'package:hayooo/features/game/domain/scoring.dart';
 import 'package:hayooo/features/game/domain/types.dart';
@@ -42,18 +43,22 @@ void main() {
     expect(game.result.scores.singleWhere((s) => s.pull > 0).won, isFalse);
   });
 
-  test('S06 first pick Jester wins alone, infiltrators keep survival', () {
-    final game = Game(7)
-      ..deal()
-      ..pick(Role.jester)
-      ..advance();
-    expect(game.result.winner, Faction.solo);
-    expect(game.result.scores.singleWhere((s) => s.won).base, 200);
-    expect(game.totals(Role.jester), [200]);
-    expect(game.totals(Role.vampire), [20]);
-    expect(game.totals(Role.phantom), [30]);
-    expect(game.totals(Role.mortal), [0, 0, 0]);
-    expect(game.totals(Role.reaper), [0]);
+  test('S06 Jester wins 200 and every player gets zero bonus', () {
+    for (final withPull in [false, true]) {
+      final game = Game(7)..deal();
+      if (withPull) game.pick(Role.reaper, pull: Role.vampire);
+      game
+        ..pick(Role.jester)
+        ..advance();
+      expect(game.result.winner, Faction.solo);
+      expect(game.result.scores.singleWhere((s) => s.won).base, 200);
+      expect(game.totals(Role.jester), [200]);
+      expect(game.result.scores.map((s) => s.bonus), everyElement(0));
+      expect(
+        game.result.scores.where((s) => !s.won).map((s) => s.total),
+        everyElement(0),
+      );
+    }
   });
 
   test('S07 five players, three consecutive Mortals', () {
@@ -89,21 +94,25 @@ void main() {
       game.pick(Role.mortal);
     }
     game
-      ..pick(Role.jester)
+      ..pick(Role.vampire)
+      ..pick(Role.vampire)
+      ..pick(Role.phantom)
       ..advance();
     expect(game.totals(Role.vampire), [80, 80]);
     expect(game.totals(Role.phantom), [120]);
   });
 
   test('S02 S03 Reaper retains 50 on a loss, pull adds no survival turn', () {
-    final game = Game(7)
+    final game = Game(6, config: preset(6, reaperAtSix: true))
       ..deal()
       ..pick(Role.reaper, pull: Role.vampire)
-      ..pick(Role.jester)
+      ..pick(Role.mortal)
+      ..pick(Role.mortal)
       ..advance();
+    expect(game.result.winner, Faction.infiltrator);
     expect(game.totals(Role.reaper), [50]);
-    expect(game.totals(Role.vampire), [0]);
-    expect(game.totals(Role.phantom), [60]);
+    expect(game.totals(Role.vampire), [150]);
+    expect(game.totals(Role.phantom), [270]);
     final good = Game(4)
       ..deal()
       ..pick(Role.mortal)

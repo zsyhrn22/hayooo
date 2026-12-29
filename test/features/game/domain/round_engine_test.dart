@@ -8,6 +8,26 @@ import 'package:hayooo/features/game/domain/types.dart';
 import 'fixtures.dart';
 
 void main() {
+  test('draws a new opener only when a reveal returns to the table', () {
+    final game = Game(7, restartSpeakers: [2])..deal();
+    expect(game.state.currentSpeaker, 'p0');
+    game.choose(Role.mortal);
+    game.send(DismissSheet(expectedRevision: game.rev));
+    expect(game.state.currentSpeaker, 'p0');
+
+    game.send(ChooseTarget('p1', expectedRevision: game.rev));
+    game.confirm();
+    expect(game.state.currentSpeaker, 'p0');
+    game.advance();
+    expect(game.state.phase, RoundPhase.tableClue);
+    // After the reveal, Phantom is eligible and the draw skips p0 and p1.
+    expect(game.state.currentSpeaker, game.active(Role.phantom));
+    expect(game.state.firstSpeaker, 'p0');
+
+    game.pick(Role.jester);
+    expect(game.state.phase, RoundPhase.jesterWinSplash);
+  });
+
   test('D14 only one confirmed active target per revision', () {
     final game = Game(5)..deal();
     final id = game.active(Role.vampire);
@@ -98,8 +118,8 @@ void main() {
     expect(game.state.phase, RoundPhase.jesterWinSplash);
     game.advance();
     expect(game.totals(Role.jester), [200]);
-    expect(game.totals(Role.vampire), [80]);
-    expect(game.totals(Role.phantom), [120]);
+    expect(game.totals(Role.vampire), [0]);
+    expect(game.totals(Role.phantom), [0]);
   });
 
   test(

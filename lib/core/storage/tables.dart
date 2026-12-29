@@ -103,6 +103,8 @@ class Rounds extends Table {
   TextColumn get pairId =>
       text().references(WordPairs, #id, onDelete: KeyAction.restrict)();
   BoolColumn get aIsOriginal => boolean()();
+  BoolColumn get jesterUsesSimilarWord =>
+      boolean().withDefault(const Constant(false))();
   TextColumn get status => text()();
   TextColumn get winner => text().nullable()();
   @override

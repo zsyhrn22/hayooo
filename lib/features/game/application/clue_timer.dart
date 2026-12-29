@@ -1,7 +1,7 @@
 import 'package:hayooo/core/time/clock.dart';
 import 'package:hayooo/features/game/domain/types.dart';
 
-/// A passive countdown. Only a user action can start or restart it.
+/// A passive countdown. The round controller decides when to start it.
 final class ClueTimer {
   new({required this._clock, required this.duration, int? remainingMs})
     : _remaining = Duration(

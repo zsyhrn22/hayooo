@@ -43,8 +43,8 @@ void main() {
   });
 
   test('D06 D10 D21 each fully opened card discloses only its own content', () {
-    for (final direction in [0, 1]) {
-      final game = Game(7, direction: direction);
+    for (final (direction, jesterWord) in [(0, 0), (0, 1), (1, 0), (1, 1)]) {
+      final game = Game(7, direction: direction, jesterWord: jesterWord);
       final original = direction == 0 ? pair.a : pair.b;
       final similar = direction == 0 ? pair.b : pair.a;
       for (final player in game.state.players) {
@@ -63,7 +63,11 @@ void main() {
           Role.mortal => (word: original, label: null),
           Role.vampire => (word: similar, label: null),
           Role.phantom => (word: null, label: Role.phantom),
-          Role.jester || Role.reaper => (word: original, label: role),
+          Role.jester => (
+            word: jesterWord == 0 ? original : similar,
+            label: role,
+          ),
+          Role.reaper => (word: original, label: role),
         });
         game.reject(
           OpenCard(expectedRevision: game.rev),

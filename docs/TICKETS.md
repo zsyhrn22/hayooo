@@ -156,7 +156,7 @@ Skala ukuran relatif (*estimasi awal*): `XS` (<= 2 jam), `S` (0,5 hari), `M` (1 
   - Tangani seluruh interaksi khusus: Reaper tarik Phantom (langsung gugur tanpa tebakan), Reaper tarik Jester (gugur biasa, bukan menang), Reaper dipilih saat sisa 3 pemain (tarikan menentukan pemenang sebelum cek selesai), dan pembatalan ronde (ganti pasangan kata baru tanpa mengubah skor sesi).
 - **Acceptance Criteria**:
   - [ ] Phantom tidak pernah terpilih sebagai pembicara pertama selama ada pemain non-Phantom.
-  - [ ] Mortal dan Vampire memiliki struktur informasi kartu awal tanpa label peran; Phantom tanpa kata/kategori; Jester dan Reaper melihat kata asli + label peran.
+  - [ ] Mortal dan Vampire memiliki struktur informasi kartu awal tanpa label peran; Phantom tanpa kata/kategori; Jester melihat kata Mortal atau Vampire hasil undian + label peran. Reaper melihat kata asli + label peran.
   - [ ] Seluruh 5 kasus interaksi khusus pada `GAME_RULES.md` menghasilkan status pemenang yang tepat.
 - **Verifikasi**: Jalankan `flutter test test/domain/game_engine_test.dart`.
 
@@ -166,8 +166,8 @@ Skala ukuran relatif (*estimasi awal*): `XS` (<= 2 jam), `S` (0,5 hari), `M` (1 
 - **Layar / Modul**: `lib/domain/scoring_engine.dart`
 - **Scope**:
   - Hitung skor menang dasar: Mortal `+100`, Reaper `+100`, Vampire `+150`, Phantom `+180`, Jester `+200` (pihak kalah `0`; pemenang tetap dapat penuh meski gugur lebih dulu).
-  - Hitung bonus performa (tetap diterima meski kubu kalah):
-    - Bertahan Vampire `+20` per pilihan meja (maks `+80`), dihitung jika masih aktif setelah pilihan meja dan efek Reaper selesai (termasuk saat pilihan meja jatuh ke Jester).
+  - Hitung bonus performa saat Kubu Baik atau Kubu Penyusup menang. Saat Jester menang, hanya Jester mendapat 200 dan seluruh bonus ronde bernilai 0.
+    - Bertahan Vampire `+20` per pilihan meja (maks `+80`), dihitung jika masih aktif setelah pilihan meja dan efek Reaper selesai.
     - Bertahan Phantom `+30` per pilihan meja (maks `+120`), ketentuan sama.
     - Menang bersih Kubu Baik `+40` (Mortal dan Reaper, bila tidak ada Mortal/Reaper yang gugur).
     - Tarikan akurat Reaper `+50` (menarik Vampire atau Phantom).
@@ -368,7 +368,7 @@ Skala ukuran relatif (*estimasi awal*): `XS` (<= 2 jam), `S` (0,5 hari), `M` (1 
     - `P17 Oper HP · Tertutup`: nama pemain giliran sekarang, nomor urutan oper (mis. `2 dari 7`), dan petunjuk `Tarik ke atas atau ketuk`.
     - `P18 Oper HP · Mengintip (112 dp)`: tarikan sebagian menampilkan kertas krem kosong tanpa isi.
     - `P19 Terbuka · Mortal / Vampire`: tampilkan kata (asli atau mirip) saja tanpa label peran.
-    - `P20 Terbuka · Reaper` (serta varian Jester sadar peran): tampilkan kata asli + badge/label peran.
+    - `P20 Terbuka · Reaper`: tampilkan kata asli + label. Pada varian Jester, tampilkan kata hasil undian + label.
     - `P21 Terbuka · Phantom`: tampilkan label `Phantom` + ikon tanpa kata dan tanpa kategori.
     - `P22 Kartu Terakhir · Mulai Main`: tombol aksi berubah dari `Oper` menjadi `Mulai main`.
   - Pastikan tombol `Oper` baru muncul setelah penutup selesai membuka penuh, dan saat diketuk kartu menutup terlebih dahulu (`140 ms`) sebelum nama pemain berikutnya tampil.

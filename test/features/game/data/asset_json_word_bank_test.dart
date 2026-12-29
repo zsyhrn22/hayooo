@@ -12,14 +12,14 @@ class _Bundle extends Mock implements AssetBundle;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('real asset retains spelling, difficulty and 180/120 split', () async {
+  test('real asset retains spelling, difficulty and 600/400 split', () async {
     final bank = await AssetJsonWordBank().readBundle();
-    expect(bank.version, 1);
+    expect(bank.version, 2);
     expect(bank.categories, hasLength(10));
-    expect(bank.pairs, hasLength(300));
+    expect(bank.pairs, hasLength(1000));
     expect(bank.categories.where((c) => c.premium), hasLength(4));
     for (final c in bank.categories) {
-      expect(bank.eligiblePairs({c.id}), hasLength(30));
+      expect(bank.eligiblePairs({c.id}), hasLength(100));
     }
     expect(bank.pairs.first.a, 'Kopi');
     expect(bank.pairs.first.b, 'Teh');
@@ -56,7 +56,7 @@ void main() {
       await rejects(jsonEncode(json));
       await rejects(
         jsonEncode({
-          'version': 1,
+          'version': 2,
           'categories': [categories.first],
         }),
       );

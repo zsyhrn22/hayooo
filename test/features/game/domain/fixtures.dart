@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hayooo/features/game/domain/commands.dart';
+import 'package:hayooo/features/game/domain/composition.dart' show preset;
 import 'package:hayooo/features/game/domain/random_source.dart';
 import 'package:hayooo/features/game/domain/round_engine.dart';
 import 'package:hayooo/features/game/domain/round_state.dart';
@@ -62,6 +63,8 @@ final class Game {
     RoleConfig? config,
     int direction = 0,
     int speaker = 0,
+    int jesterWord = 0,
+    List<int>? restartSpeakers,
     TimerDuration timer = TimerDuration.off,
     RandomSource? random,
   }) : engine = RoundEngine(
@@ -70,6 +73,8 @@ final class Game {
                direction,
                for (var i = count - 1; i > 0; i--) i,
                speaker,
+               if ((config ?? preset(count)).jester == 1) jesterWord,
+               ...restartSpeakers ?? List<int>.filled(count, 0),
              ]),
        ) {
     state = engine.start(

@@ -570,9 +570,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             return TableScreen(
               seats: seats,
               firstSpeakerName: view.firstSpeakerName,
+              currentSpeakerId: view.currentSpeakerId,
               timerDuration: view.timerDuration,
               remainingMs: view.timerRemainingMs,
               isTimerRunning: view.isTimerRunning,
+              timerExpirations: view.timerExpirations,
               soundEnabled: sound.isEnabled,
               onToggleSound: sound.toggle,
               onFinalCountdownTick: () =>
@@ -597,7 +599,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               onSelectOut: round.beginElimination,
               onCancelRound: () => cancelRound(context),
               onBackToHome: () async {
-                if (view.isTimerRunning || round.isBusy) {
+                if (view.isTimerRunning || view.isTimeUp || round.isBusy) {
                   await round.pauseTimer();
                 }
                 if (context.mounted) context.go('/');

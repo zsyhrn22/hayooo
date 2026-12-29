@@ -9,7 +9,7 @@ import 'scoring.dart';
 import 'types.dart';
 import 'word_pool.dart';
 
-/// Rules for one device. Only starting a round and drawing a pair use entropy.
+/// Rules for one device, including draws for words, roles and clue openers.
 final class RoundEngine {
   /// Inject a secure source in production or a fixed sequence in tests.
   const new(this._random);
@@ -66,10 +66,6 @@ final class RoundEngine {
     final roles = {
       for (final (seat, player) in ordered.indexed) player.id: deck[seat],
     };
-    final speakers = [
-      for (final player in ordered)
-        if (roles[player.id] != Role.phantom) player.id,
-    ];
     return RoundState(
       id: id,
       revision: revision,
@@ -81,10 +77,19 @@ final class RoundEngine {
       category: category,
       aIsOriginal: aIsOriginal,
       roles: roles,
-      firstSpeaker: speakers[_random.nextInt(speakers.length)],
+      firstSpeaker: _drawOpener(
+        ordered.where((player) => roles[player.id] != Role.phantom),
+      ),
+      jesterUsesSimilarWord: config.jester == 1 && _random.nextInt(2) == 1,
       nextSeat: 0,
       turns: const [],
     );
+  }
+
+  String _drawOpener(Iterable<Player> active, {String? previousSpeaker}) {
+    final eligible = [for (final player in active) player.id];
+    if (eligible.length > 1) eligible.remove(previousSpeaker);
+    return eligible[_random.nextInt(eligible.length)];
   }
 
   /// Reject stale actions before any phase-specific processing.
@@ -95,6 +100,7 @@ final class RoundEngine {
     Accepted move(
       RoundPhase phase, {
       int? nextSeat,
+      String? currentSpeaker,
       String? candidate,
       List<Turn>? turns,
       Faction? winner,
@@ -103,6 +109,7 @@ final class RoundEngine {
         revision: state.revision + 1,
         phase: phase,
         nextSeat: nextSeat,
+        currentSpeaker: currentSpeaker,
         candidate: candidate,
         clearCandidate: candidate == null,
         turns: turns,
@@ -164,13 +171,24 @@ final class RoundEngine {
           turns: turns,
           winner: pending ? null : _winner(state.roles, picked, active),
         );
-      case (RoundPhase.revealRole, AdvancePhase()):
-        if (state.roles[state.turns.last.picked] == Role.reaper) {
+      case (
+        RoundPhase.revealRole || RoundPhase.revealPulledRole,
+        AdvancePhase(),
+      ):
+        if (state.phase == RoundPhase.revealRole &&
+            state.roles[state.turns.last.picked] == Role.reaper) {
           return move(RoundPhase.reaperPickTarget);
         }
-        return move(_afterReveal(state.winner));
-      case (RoundPhase.revealPulledRole, AdvancePhase()):
-        return move(_afterReveal(state.winner));
+        final phase = _afterReveal(state.winner);
+        return move(
+          phase,
+          currentSpeaker: phase == RoundPhase.tableClue
+              ? _drawOpener(
+                  state.activePlayers,
+                  previousSpeaker: state.currentSpeaker,
+                )
+              : null,
+        );
       case (
         RoundPhase.jesterWinSplash || RoundPhase.factionWinSplash,
         AdvancePhase(),

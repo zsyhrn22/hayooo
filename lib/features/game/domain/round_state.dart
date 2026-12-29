@@ -41,6 +41,7 @@ final class RoundState {
     required this.firstSpeaker,
     required this.nextSeat,
     required List<Turn> turns,
+    this.jesterUsesSimilarWord = false,
     String? currentSpeaker,
     this.candidate,
     this.winner,
@@ -75,6 +76,9 @@ final class RoundState {
 
   /// Direction chosen once at the deal.
   final bool aIsOriginal;
+
+  /// Jester's word assignment, fixed for the lifetime of the round.
+  final bool jesterUsesSimilarWord;
 
   /// Private assignment by player ID.
   final Map<String, Role> roles;
@@ -128,11 +132,16 @@ final class RoundState {
   ({String? word, Role? label}) cardForSeat(int seat) {
     final role = roles[players[seat].id]!;
     final original = aIsOriginal ? pair.a : pair.b;
+    final similar = aIsOriginal ? pair.b : pair.a;
     return switch (role) {
       Role.mortal => (word: original, label: null),
-      Role.vampire => (word: aIsOriginal ? pair.b : pair.a, label: null),
+      Role.vampire => (word: similar, label: null),
       Role.phantom => (word: null, label: role),
-      Role.jester || Role.reaper => (word: original, label: role),
+      Role.jester => (
+        word: jesterUsesSimilarWord ? similar : original,
+        label: role,
+      ),
+      Role.reaper => (word: original, label: role),
     };
   }
 
@@ -156,6 +165,7 @@ final class RoundState {
     pair: pair,
     category: category,
     aIsOriginal: aIsOriginal,
+    jesterUsesSimilarWord: jesterUsesSimilarWord,
     roles: roles,
     firstSpeaker: firstSpeaker,
     currentSpeaker: currentSpeaker ?? this.currentSpeaker,
@@ -177,6 +187,7 @@ final class RoundState {
       pair == other.pair &&
       category == other.category &&
       aIsOriginal == other.aIsOriginal &&
+      jesterUsesSimilarWord == other.jesterUsesSimilarWord &&
       sameRoles(roles, other.roles) &&
       firstSpeaker == other.firstSpeaker &&
       currentSpeaker == other.currentSpeaker &&
@@ -196,6 +207,7 @@ final class RoundState {
     pair,
     category,
     aIsOriginal,
+    jesterUsesSimilarWord,
     rolesHash(roles),
     firstSpeaker,
     currentSpeaker,

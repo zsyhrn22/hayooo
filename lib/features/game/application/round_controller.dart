@@ -21,6 +21,7 @@ final class RoundController extends ChangeNotifier {
   final SessionStore _store;
   final Clock _clock;
   RoundState? _state;
+  RoundResult? _committedResult;
   RoundPhase _phase = RoundPhase.setup;
   int _revision = 0;
   int _roundNumber = 0;
@@ -30,10 +31,10 @@ final class RoundController extends ChangeNotifier {
   bool _showPeek = false;
   bool _choosing = false;
   int _privacyEpoch = 0;
-  String? _currentSpeakerId;
   late ClueTimer _timer;
   Timer? _ticker;
   int _timerPauseRequests = 0;
+  int _timerExpirations = 0;
 
   int get revision => _revision;
   RoundPhase get phase => _phase;
@@ -53,9 +54,9 @@ final class RoundController extends ChangeNotifier {
   void _install(RoundState? state, {int? remainingMs}) {
     _ticker?.cancel();
     _state = state;
+    _committedResult = null;
     _showCard = false;
     _choosing = false;
-    _currentSpeakerId = state?.currentSpeaker;
     _phase = state?.phase ?? RoundPhase.setup;
     if (state != null) {
       _revision = state.revision;
@@ -76,7 +77,8 @@ final class RoundController extends ChangeNotifier {
   /// Freeze the outgoing round before selecting another session.
   Future<bool> changeSession(Future<void> Function() change) => _run(() async {
     concealCard();
-    if (_phase == RoundPhase.tableClue && _timer.isRunning) {
+    if (_phase == RoundPhase.tableClue &&
+        (_timer.isRunning || _timer.isTimeUp)) {
       await _savePausedTimer();
     }
     await change();
@@ -97,6 +99,11 @@ final class RoundController extends ChangeNotifier {
           : active,
       remainingMs: saved.remainingMs,
     );
+    if (active != null && active.phase == RoundPhase.roundResult) {
+      _committedResult = saved.completedResults
+          .where((result) => result.roundId == active.id)
+          .firstOrNull;
+    }
   }
 
   Future<bool> startRound({
@@ -139,13 +146,15 @@ final class RoundController extends ChangeNotifier {
     final next = transition.next;
     if (_showCard) concealCard();
     final epoch = _privacyEpoch;
+    RoundResult? committedResult;
     switch (next.phase) {
       case RoundPhase.cancelled:
         await _store.cancelRound(before.revision);
       case RoundPhase.sessionScoreboard || RoundPhase.setup:
         await _store.clearActivePointer(before.revision);
       case RoundPhase.roundResult:
-        await _store.commitRoundFinish(next, _engine.result(next));
+        committedResult = _engine.result(next);
+        await _store.commitRoundFinish(next, committedResult);
       case _:
         final keepTimer =
             next.phase == RoundPhase.confirmEliminate ||
@@ -155,6 +164,7 @@ final class RoundController extends ChangeNotifier {
           remainingMs: keepTimer ? _timer.remainingMs : null,
         );
     }
+    _committedResult = committedResult;
     _revision = next.revision;
     _phase = next.phase;
     _choosing = false;
@@ -265,9 +275,28 @@ final class RoundController extends ChangeNotifier {
   void _startTicker() {
     _ticker?.cancel();
     _ticker = Timer.periodic(const Duration(milliseconds: 100), (ticker) {
-      if (!_timer.isRunning) ticker.cancel();
+      if (_timer.isTimeUp) {
+        ticker.cancel();
+        _timerExpirations++;
+        unawaited(_advanceExpiredTimer());
+        return;
+      }
       notifyListeners();
     });
+  }
+
+  Future<void> _advanceExpiredTimer() async {
+    try {
+      await nextSpeaker();
+    } on Object catch (error, stack) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stack,
+          context: ErrorDescription('advancing after the clue timer expired'),
+        ),
+      );
+    }
   }
 
   void startTimer() {
@@ -306,7 +335,6 @@ final class RoundController extends ChangeNotifier {
 
     _stopTicking();
     _timer.reset();
-    _currentSpeakerId = nextId;
     _state = next;
     _revision = next.revision;
     if (pauseRequests == _timerPauseRequests) {
@@ -320,7 +348,7 @@ final class RoundController extends ChangeNotifier {
     final active = state.activePlayers;
     if (active.isEmpty) return state.firstSpeaker;
     final activeIds = active.map((p) => p.id).toSet();
-    final preferred = _currentSpeakerId ?? state.firstSpeaker;
+    final preferred = state.currentSpeaker;
     if (activeIds.contains(preferred)) return preferred;
     final ordered = state.players.toList()
       ..sort((a, b) => a.seat.compareTo(b.seat));
@@ -405,9 +433,11 @@ final class RoundController extends ChangeNotifier {
         }
         return _cardForSeat(state, seat - 1);
       case RoundPhase.tableClue when !_choosing:
+        final speaker = player(_resolveCurrentSpeakerId(state));
         return TableView(
           roundNumber: _roundNumber,
-          firstSpeakerName: player(_resolveCurrentSpeakerId(state)).name,
+          firstSpeakerName: speaker.name,
+          currentSpeakerId: speaker.id,
           activePlayers: state.activePlayers,
           eliminatedPlayers: [
             for (final p in state.eliminatedPlayers)
@@ -417,6 +447,7 @@ final class RoundController extends ChangeNotifier {
           timerRemainingMs: _timer.remainingMs,
           isTimerRunning: _timer.isRunning,
           isTimeUp: _timer.isTimeUp,
+          timerExpirations: _timerExpirations,
         );
       case RoundPhase.tableClue || RoundPhase.confirmEliminate:
         return EliminatePickView(
@@ -450,7 +481,7 @@ final class RoundController extends ChangeNotifier {
       case RoundPhase.roundResult:
         return ResultView(
           roundNumber: _roundNumber,
-          result: _engine.result(state),
+          result: _committedResult ?? _engine.result(state),
           headlineKey: _winHeadline(state),
         );
       case RoundPhase.setup ||

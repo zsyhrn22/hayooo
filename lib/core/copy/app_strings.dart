@@ -94,18 +94,21 @@ abstract final class AppStrings {
 
   static const String howToPlayStep2Title = '2. Kasih clue, lalu diskusi';
   static const String howToPlayStep2Body =
-      'Beri clue 1 sampai 3 kata secara bergantian, lalu diskusikan siapa '
-      'yang paling mencurigakan.';
+      'Mulai dari pemain yang ditunjuk. Beri clue 1 sampai 3 kata bergantian, '
+      'lalu diskusikan siapa yang paling mencurigakan. Jika timer dipakai, '
+      'giliran otomatis berpindah saat waktu habis.';
 
   static const String howToPlayStep3Title = '3. Pilih yang gugur';
   static const String howToPlayStep3Body =
       'Setelah meja sepakat, satu pemain mengetuk nama pilihannya di HP. '
-      'Hanya peran pemain yang gugur yang dibuka.';
+      'Hanya peran pemain yang gugur yang dibuka. Jika ronde berlanjut, '
+      'aplikasi mengundi pemain yang memulai clue lagi.';
 
   static const String howToPlayStep4Title = '4. Siapa yang menang?';
   static const String howToPlayStep4Body =
       'Ronde selesai jika Jester dipilih meja untuk gugur, semua penyusup '
-      'gugur, atau tersisa paling banyak 2 pemain aktif dengan penyusup.';
+      'gugur, atau tersisa paling banyak 2 pemain aktif dengan penyusup. '
+      'Saat Jester menang, hanya Jester yang mendapat 200 poin.';
 
   static const String howToPlayExampleTitle = 'Contoh clue aman';
   static const String howToPlayExampleWordA = 'Lontong';
@@ -148,8 +151,9 @@ abstract final class AppStrings {
   static const String rolePhantomDesc =
       'Tanpa kata. Ikut menang jika Vampire menang.';
   static const String roleJesterDesc =
-      'Dapat kata asli dan label Jester. Langsung menang sendiri jika dipilih '
-      'meja untuk gugur.';
+      'Dapat label Jester dan kata asli (Mortal) atau kata mirip (Vampire), '
+      'masing-masing dengan peluang 50%. Jika dipilih meja untuk gugur, '
+      'Jester menang sendiri dan mendapat 200 poin. Pemain lain mendapat 0.';
   static const String roleReaperDesc =
       'Dapat kata asli dan label Reaper. Jika dipilih meja untuk gugur, '
       'wajib menarik 1 pemain aktif lain.';
@@ -268,7 +272,7 @@ abstract final class AppStrings {
   static const String premiumSubtitle =
       'Satu langganan untuk semua yang main di HP ini.';
   static const String premiumBenefitCategories =
-      '4 kategori tambahan dengan 120 pasangan kata';
+      '4 kategori tambahan dengan 400 pasangan kata';
   static const String premiumBenefitOffline =
       'Bisa dimainkan offline selama langganan aktif';
 
@@ -339,7 +343,6 @@ abstract final class AppStrings {
   // ---------------------------------------------------------------------------
 
   static const String tableTitle = 'Meja main';
-  static const String tableFirstSpeakerLabel = 'Pembicara pertama';
   static const String tableTimerStart = 'Mulai timer';
   static const String tableTimerPause = 'Jeda timer';
   static const String tableTimerResume = 'Lanjutkan timer';

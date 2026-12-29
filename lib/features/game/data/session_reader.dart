@@ -169,6 +169,7 @@ extension _SessionReader on HayoooDatabase {
         pair: pair,
         category: category,
         aIsOriginal: round.aIsOriginal,
+        jesterUsesSimilarWord: round.jesterUsesSimilarWord,
         roles: assigned,
         firstSpeaker: pointer.speakerId,
         nextSeat: pointer.nextSeat,

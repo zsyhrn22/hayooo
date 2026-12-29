@@ -5,10 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hayooo/core/assets/app_assets.dart';
 
 void main() {
-  test('word bank has 10 categories and 300 unique valid pairs', () {
+  test('word bank has 10 categories and 1000 unique valid pairs', () {
     final raw = File(AppAssets.wordBank).readAsStringSync();
     final json = jsonDecode(raw) as Map<String, dynamic>;
-    expect(json['version'], 1);
+    expect(json['version'], 2);
 
     final categories = json['categories'] as List<dynamic>;
     expect(categories.length, 10);
@@ -23,7 +23,7 @@ void main() {
       final cat = item as Map<String, dynamic>;
       final access = cat['access'] as String;
       final pairs = cat['pairs'] as List<dynamic>;
-      expect(pairs.length, 30, reason: 'Category ${cat['id']} must have 30');
+      expect(pairs.length, 100, reason: 'Category ${cat['id']} must have 100');
       expect(access == 'free' || access == 'premium', isTrue);
 
       for (final rawPair in pairs) {
@@ -60,7 +60,7 @@ void main() {
       }
     }
 
-    expect(freeCount, 180);
-    expect(premiumCount, 120);
+    expect(freeCount, 600);
+    expect(premiumCount, 400);
   });
 }

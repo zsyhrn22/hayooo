@@ -46,6 +46,7 @@ class TableScreen extends StatefulWidget {
     required this.onSelectOut,
     required this.onCancelRound,
     required this.onBackToHome,
+    this.timerExpirations = 0,
     this.currentSpeakerId,
     this.onNextSpeaker,
     this.soundEnabled = true,
@@ -61,6 +62,7 @@ class TableScreen extends StatefulWidget {
   final TimerDuration timerDuration;
   final int remainingMs;
   final bool isTimerRunning;
+  final int timerExpirations;
   final VoidCallback onToggleTimer;
   final VoidCallback onResetTimer;
   final VoidCallback? onNextSpeaker;
@@ -83,7 +85,6 @@ class _TableScreenState extends State<TableScreen>
     duration: const Duration(milliseconds: 1400),
   );
   int? _lastTickSecond;
-  bool _notifiedTimeUp = false;
 
   @override
   void didChangeDependencies() {
@@ -115,19 +116,14 @@ class _TableScreenState extends State<TableScreen>
 
   void _checkTimerAudioCues(TableScreen oldWidget) {
     if (widget.timerDuration == TimerDuration.off) return;
+    if (widget.timerExpirations != oldWidget.timerExpirations) {
+      widget.onTimeUp?.call();
+    }
     final totalMs = widget.timerDuration.seconds * 1000;
     if (widget.currentSpeakerId != oldWidget.currentSpeakerId ||
         widget.firstSpeakerName != oldWidget.firstSpeakerName ||
         widget.remainingMs >= totalMs) {
       _lastTickSecond = null;
-      _notifiedTimeUp = false;
-      return;
-    }
-    if (widget.remainingMs <= 0 &&
-        oldWidget.remainingMs > 0 &&
-        !_notifiedTimeUp) {
-      _notifiedTimeUp = true;
-      widget.onTimeUp?.call();
       return;
     }
     if (widget.isTimerRunning && widget.remainingMs > 0) {

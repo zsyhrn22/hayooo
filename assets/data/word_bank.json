@@ -1,11 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "categories": [
     {
       "id": "makanan-minuman",
       "name": "Makanan & Minuman",
-      "position": 1,
       "access": "free",
+      "position": 1,
+      "replaced": [],
       "pairs": [
         {
           "id": "mm-001",
@@ -186,14 +187,457 @@
           "wordA": "Risol",
           "wordB": "Kroket",
           "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-031",
+          "wordA": "Sate Ayam",
+          "wordB": "Sate Kambing",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-032",
+          "wordA": "Rawon",
+          "wordB": "Soto Betawi",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-033",
+          "wordA": "Opor Ayam",
+          "wordB": "Gulai Ayam",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-034",
+          "wordA": "Gado-gado",
+          "wordB": "Ketoprak",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-035",
+          "wordA": "Pecel",
+          "wordB": "Karedok",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-036",
+          "wordA": "Ayam Goreng",
+          "wordB": "Ayam Bakar",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-037",
+          "wordA": "Ayam Geprek",
+          "wordB": "Ayam Penyet",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-038",
+          "wordA": "Tahu Goreng",
+          "wordB": "Tempe Goreng",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-039",
+          "wordA": "Telur Dadar",
+          "wordB": "Telur Ceplok",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-040",
+          "wordA": "Ikan Lele",
+          "wordB": "Ikan Gurame",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-041",
+          "wordA": "Sate Padang",
+          "wordB": "Sate Madura",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-042",
+          "wordA": "Nasi Padang",
+          "wordB": "Nasi Campur",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-043",
+          "wordA": "Seblak",
+          "wordB": "Baso Aci",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-044",
+          "wordA": "Sop Buntut",
+          "wordB": "Tongseng",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-045",
+          "wordA": "Capcay",
+          "wordB": "Tumis Kangkung",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-046",
+          "wordA": "Pepes Ikan",
+          "wordB": "Ikan Bakar",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-047",
+          "wordA": "Dendeng",
+          "wordB": "Abon",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-048",
+          "wordA": "Sambal Terasi",
+          "wordB": "Sambal Matah",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-049",
+          "wordA": "Ramen",
+          "wordB": "Udon",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-050",
+          "wordA": "Spaghetti",
+          "wordB": "Makaroni",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-051",
+          "wordA": "Kwetiau",
+          "wordB": "Bihun",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-052",
+          "wordA": "Sushi",
+          "wordB": "Onigiri",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-053",
+          "wordA": "Dimsum",
+          "wordB": "Gyoza",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-054",
+          "wordA": "Pizza",
+          "wordB": "Lasagna",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-055",
+          "wordA": "Hotdog",
+          "wordB": "Kebab",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-056",
+          "wordA": "Steak",
+          "wordB": "Sosis Bakar",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-057",
+          "wordA": "Takoyaki",
+          "wordB": "Okonomiyaki",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-058",
+          "wordA": "Kimchi",
+          "wordB": "Acar",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-059",
+          "wordA": "Klepon",
+          "wordB": "Onde-onde",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-060",
+          "wordA": "Lemper",
+          "wordB": "Arem-arem",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-061",
+          "wordA": "Kue Lapis",
+          "wordB": "Kue Lumpur",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-062",
+          "wordA": "Serabi",
+          "wordB": "Kue Cubit",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-063",
+          "wordA": "Pisang Goreng",
+          "wordB": "Singkong Goreng",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-064",
+          "wordA": "Pastel",
+          "wordB": "Lumpia",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-065",
+          "wordA": "Kue Putu",
+          "wordB": "Pukis",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-066",
+          "wordA": "Dadar Gulung",
+          "wordB": "Kue Ape",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-067",
+          "wordA": "Putri Salju",
+          "wordB": "Lidah Kucing",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-068",
+          "wordA": "Tape Singkong",
+          "wordB": "Getuk",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-069",
+          "wordA": "Bika Ambon",
+          "wordB": "Lapis Legit",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-070",
+          "wordA": "Kue Pancong",
+          "wordB": "Bandros",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-071",
+          "wordA": "Donat",
+          "wordB": "Churros",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-072",
+          "wordA": "Croissant",
+          "wordB": "Roti Sobek",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-073",
+          "wordA": "Pancake",
+          "wordB": "Wafel",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-074",
+          "wordA": "Kue Tart",
+          "wordB": "Cupcake",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-075",
+          "wordA": "Tiramisu",
+          "wordB": "Cheesecake",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-076",
+          "wordA": "Roti Bakar",
+          "wordB": "Pisang Bakar",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-077",
+          "wordA": "Biskuit",
+          "wordB": "Wafer",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-078",
+          "wordA": "Permen",
+          "wordB": "Cokelat Batang",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-079",
+          "wordA": "Popcorn",
+          "wordB": "Nachos",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-080",
+          "wordA": "Kacang Tanah",
+          "wordB": "Kacang Mete",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-081",
+          "wordA": "Susu UHT",
+          "wordB": "Susu Kedelai",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-082",
+          "wordA": "Es Teh Manis",
+          "wordB": "Es Lemon Tea",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-083",
+          "wordA": "Kopi Susu",
+          "wordB": "Cappuccino",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-084",
+          "wordA": "Matcha Latte",
+          "wordB": "Thai Tea",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-085",
+          "wordA": "Boba",
+          "wordB": "Cincau",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-086",
+          "wordA": "Bajigur",
+          "wordB": "Bandrek",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-087",
+          "wordA": "Wedang Jahe",
+          "wordB": "Sekoteng",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-088",
+          "wordA": "Es Campur",
+          "wordB": "Es Teler",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-089",
+          "wordA": "Air Mineral",
+          "wordB": "Air Soda",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-090",
+          "wordA": "Sirup",
+          "wordB": "Madu",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-091",
+          "wordA": "Jamu Kunyit Asam",
+          "wordB": "Jamu Beras Kencur",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-092",
+          "wordA": "Es Buah",
+          "wordB": "Sop Buah",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-093",
+          "wordA": "Apel",
+          "wordB": "Pir",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mm-094",
+          "wordA": "Anggur",
+          "wordB": "Kelengkeng",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-095",
+          "wordA": "Mangga",
+          "wordB": "Pepaya",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-096",
+          "wordA": "Durian",
+          "wordB": "Nangka",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-097",
+          "wordA": "Stroberi",
+          "wordB": "Ceri",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mm-098",
+          "wordA": "Bawang Merah",
+          "wordB": "Bawang Putih",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-099",
+          "wordA": "Kentang",
+          "wordB": "Ubi Jalar",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mm-100",
+          "wordA": "Saus Tomat",
+          "wordB": "Saus Sambal",
+          "difficulty": "Sedang"
         }
       ]
     },
     {
       "id": "tempat",
       "name": "Tempat",
-      "position": 2,
       "access": "free",
+      "position": 2,
+      "replaced": [
+        {
+          "oldId": "tm-016",
+          "oldPair": "Dapur | Ruang Makan",
+          "newId": "tm-031",
+          "newPair": "Ruang Tamu | Ruang Keluarga",
+          "reason": "Pasangan komplementer (memasak vs makan) diganti dua ruang duduk rumah yang jauh lebih mirip dan seru diperdebatkan."
+        },
+        {
+          "oldId": "tm-024",
+          "oldPair": "Toko Baju | Toko Sepatu",
+          "newId": "tm-032",
+          "newPair": "Butik | Distro",
+          "reason": "Terlalu cepat ketahuan di giliran pertama (atasan vs alas kaki); diganti dua jenis toko pakaian dengan banyak petunjuk bersama."
+        },
+        {
+          "oldId": "tm-026",
+          "oldPair": "Bengkel | Tempat Cuci Mobil",
+          "newId": "tm-033",
+          "newPair": "Bengkel Motor | Bengkel Mobil",
+          "reason": "Fungsi terlalu berbeda (servis vs cuci); diganti dua jenis bengkel kendaraan yang jauh lebih erat kemiripannya."
+        }
+      ],
       "pairs": [
         {
           "id": "tm-001",
@@ -286,12 +730,6 @@
           "difficulty": "Sulit"
         },
         {
-          "id": "tm-016",
-          "wordA": "Dapur",
-          "wordB": "Ruang Makan",
-          "difficulty": "Sedang"
-        },
-        {
           "id": "tm-017",
           "wordA": "Balkon",
           "wordB": "Teras",
@@ -334,22 +772,10 @@
           "difficulty": "Sedang"
         },
         {
-          "id": "tm-024",
-          "wordA": "Toko Baju",
-          "wordB": "Toko Sepatu",
-          "difficulty": "Mudah"
-        },
-        {
           "id": "tm-025",
           "wordA": "Lapangan Basket",
           "wordB": "Lapangan Futsal",
           "difficulty": "Sedang"
-        },
-        {
-          "id": "tm-026",
-          "wordA": "Bengkel",
-          "wordB": "Tempat Cuci Mobil",
-          "difficulty": "Mudah"
         },
         {
           "id": "tm-027",
@@ -374,14 +800,461 @@
           "wordA": "Ruang Kelas",
           "wordB": "Ruang Rapat",
           "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-031",
+          "wordA": "Ruang Tamu",
+          "wordB": "Ruang Keluarga",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-032",
+          "wordA": "Butik",
+          "wordB": "Distro",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-033",
+          "wordA": "Bengkel Motor",
+          "wordB": "Bengkel Mobil",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-034",
+          "wordA": "Kos-kosan",
+          "wordB": "Kontrakan",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-035",
+          "wordA": "Apartemen",
+          "wordB": "Rusun",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-036",
+          "wordA": "Homestay",
+          "wordB": "Guest House",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-037",
+          "wordA": "Kamar Tidur",
+          "wordB": "Kamar Hotel",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-038",
+          "wordA": "Garasi",
+          "wordB": "Carport",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-039",
+          "wordA": "Halaman Depan",
+          "wordB": "Halaman Belakang",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-040",
+          "wordA": "Gudang",
+          "wordB": "Loteng",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-041",
+          "wordA": "Panti Asuhan",
+          "wordB": "Panti Jompo",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-042",
+          "wordA": "Mal",
+          "wordB": "Plaza",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-043",
+          "wordA": "Warung Sembako",
+          "wordB": "Toko Kelontong",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-044",
+          "wordA": "Apotek",
+          "wordB": "Toko Obat",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-045",
+          "wordA": "Toko Emas",
+          "wordB": "Pegadaian",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-046",
+          "wordA": "Toko Komputer",
+          "wordB": "Toko HP",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-047",
+          "wordA": "Laundry Kiloan",
+          "wordB": "Dry Cleaning",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-048",
+          "wordA": "Pasar Ikan",
+          "wordB": "Pasar Sayur",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-049",
+          "wordA": "Pasar Loak",
+          "wordB": "Thrift Shop",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-050",
+          "wordA": "SPBU",
+          "wordB": "Rest Area",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-051",
+          "wordA": "ATM Center",
+          "wordB": "Bank",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-052",
+          "wordA": "Fotokopian",
+          "wordB": "Percetakan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-053",
+          "wordA": "Food Court",
+          "wordB": "Pujasera",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-054",
+          "wordA": "Kedai Kopi",
+          "wordB": "Kedai Es Krim",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-055",
+          "wordA": "Restoran Cepat Saji",
+          "wordB": "Restoran Prasmanan",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-056",
+          "wordA": "Warung Bakso",
+          "wordB": "Warung Soto",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-057",
+          "wordA": "Pecel Lele Tenda",
+          "wordB": "Warung Sate",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-058",
+          "wordA": "Bar",
+          "wordB": "Klub Malam",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-059",
+          "wordA": "Tempat Karaoke",
+          "wordB": "Tempat Biliar",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-060",
+          "wordA": "Waterpark",
+          "wordB": "Taman Bermain",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-061",
+          "wordA": "Kebun Raya",
+          "wordB": "Hutan Kota",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-062",
+          "wordA": "Kebun Teh",
+          "wordB": "Sawah",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-063",
+          "wordA": "Puncak Gunung",
+          "wordB": "Bukit",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-064",
+          "wordA": "Bumi Perkemahan",
+          "wordB": "Glamping",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-065",
+          "wordA": "Pemandian Air Panas",
+          "wordB": "Spa",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-066",
+          "wordA": "Akuarium Raksasa",
+          "wordB": "Planetarium",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-067",
+          "wordA": "Desa Wisata",
+          "wordB": "Kampung Adat",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-068",
+          "wordA": "Dermaga",
+          "wordB": "Mercusuar",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-069",
+          "wordA": "Candi",
+          "wordB": "Keraton",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-070",
+          "wordA": "Monumen",
+          "wordB": "Tugu",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-071",
+          "wordA": "Arena Bowling",
+          "wordB": "Arena Ice Skating",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-072",
+          "wordA": "Rental PS",
+          "wordB": "Warnet",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-073",
+          "wordA": "Jalan Tol",
+          "wordB": "Jalan Raya",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-074",
+          "wordA": "Gang",
+          "wordB": "Trotoar",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-075",
+          "wordA": "Jembatan",
+          "wordB": "Terowongan",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-076",
+          "wordA": "Parkiran Basement",
+          "wordB": "Parkiran Gedung",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-077",
+          "wordA": "Stasiun MRT",
+          "wordB": "Stasiun KRL",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-078",
+          "wordA": "Perempatan",
+          "wordB": "Bundaran",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-079",
+          "wordA": "Puskesmas",
+          "wordB": "Posyandu",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-080",
+          "wordA": "IGD",
+          "wordB": "Ruang Rawat Inap",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-081",
+          "wordA": "Kantor Kelurahan",
+          "wordB": "Kantor Kecamatan",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-082",
+          "wordA": "Kantor Polisi",
+          "wordB": "Pos Polisi",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-083",
+          "wordA": "Penjara",
+          "wordB": "Ruang Tahanan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-084",
+          "wordA": "Kantor Pemadam",
+          "wordB": "Pos SAR",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-085",
+          "wordA": "Kantor",
+          "wordB": "Coworking Space",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-086",
+          "wordA": "Pabrik",
+          "wordB": "Gudang Logistik",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-087",
+          "wordA": "Kantor Imigrasi",
+          "wordB": "Kedutaan Besar",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-088",
+          "wordA": "Taman Kanak-kanak",
+          "wordB": "Tempat Penitipan Anak",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-089",
+          "wordA": "Pesantren",
+          "wordB": "Asrama",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-090",
+          "wordA": "Tempat Les",
+          "wordB": "Bimbingan Belajar",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-091",
+          "wordA": "Studio Foto",
+          "wordB": "Studio Musik",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-092",
+          "wordA": "Laboratorium",
+          "wordB": "Ruang Komputer",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-093",
+          "wordA": "Aula",
+          "wordB": "Ballroom",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-094",
+          "wordA": "Kamar Mandi",
+          "wordB": "Toilet Umum",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-095",
+          "wordA": "Kamar Pas",
+          "wordB": "Ruang Ganti",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-096",
+          "wordA": "Gym",
+          "wordB": "Studio Yoga",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-097",
+          "wordA": "Lapangan Badminton",
+          "wordB": "Lapangan Tenis",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-098",
+          "wordA": "Kolam Pemancingan",
+          "wordB": "Tambak",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-099",
+          "wordA": "Sirkuit Balap",
+          "wordB": "Trek Lari",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tm-100",
+          "wordA": "Gereja",
+          "wordB": "Katedral",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-101",
+          "wordA": "Pura",
+          "wordB": "Vihara",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tm-102",
+          "wordA": "Pemakaman",
+          "wordB": "Taman Makam Pahlawan",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tm-103",
+          "wordA": "Pos Ronda",
+          "wordB": "Pos Satpam",
+          "difficulty": "Sedang"
         }
       ]
     },
     {
       "id": "benda-kendaraan",
       "name": "Benda & Kendaraan",
-      "position": 3,
       "access": "free",
+      "position": 3,
+      "replaced": [
+        {
+          "oldId": "bk-020",
+          "oldPair": "Kunci | Gembok",
+          "newId": "bk-031",
+          "newPair": "Gembok | Grendel",
+          "reason": "Complementary lock-and-key pair with different shapes/roles; replaced with two physical door/gate locking mechanisms."
+        }
+      ],
       "pairs": [
         {
           "id": "bk-001",
@@ -498,12 +1371,6 @@
           "difficulty": "Sulit"
         },
         {
-          "id": "bk-020",
-          "wordA": "Kunci",
-          "wordB": "Gembok",
-          "difficulty": "Sedang"
-        },
-        {
           "id": "bk-021",
           "wordA": "Kompor Gas",
           "wordB": "Kompor Listrik",
@@ -562,14 +1429,449 @@
           "wordA": "Headphone",
           "wordB": "Earbud",
           "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-031",
+          "wordA": "Gembok",
+          "wordB": "Grendel",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-032",
+          "wordA": "Mobil",
+          "wordB": "Motor",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-033",
+          "wordA": "Becak",
+          "wordB": "Bajaj",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-034",
+          "wordA": "Delman",
+          "wordB": "Andong",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-035",
+          "wordA": "Skuter",
+          "wordB": "Skateboard",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-036",
+          "wordA": "Ambulans",
+          "wordB": "Mobil Pemadam",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-037",
+          "wordA": "Traktor",
+          "wordB": "Eskavator",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-038",
+          "wordA": "KRL",
+          "wordB": "TransJakarta",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-039",
+          "wordA": "Rakit",
+          "wordB": "Kano",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-040",
+          "wordA": "Kapal Feri",
+          "wordB": "Kapal Pesiar",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-041",
+          "wordA": "Sepeda Gunung",
+          "wordB": "Sepeda Lipat",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-042",
+          "wordA": "Mobil Pikap",
+          "wordB": "Mobil Van",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-043",
+          "wordA": "Kereta Gantung",
+          "wordB": "Bianglala",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-044",
+          "wordA": "Balon Udara",
+          "wordB": "Paralayang",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-045",
+          "wordA": "Helm",
+          "wordB": "Topi",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-046",
+          "wordA": "Kaus",
+          "wordB": "Kemeja",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-047",
+          "wordA": "Celana Jeans",
+          "wordB": "Celana Chino",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-048",
+          "wordA": "Rok",
+          "wordB": "Gaun",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-049",
+          "wordA": "Dasi",
+          "wordB": "Syal",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-050",
+          "wordA": "Kaus Kaki",
+          "wordB": "Sarung Tangan",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-051",
+          "wordA": "Dompet",
+          "wordB": "Tas Kecil",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-052",
+          "wordA": "Koper",
+          "wordB": "Tas Gunung",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-053",
+          "wordA": "Sepatu Bot",
+          "wordB": "Sepatu Kets",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-054",
+          "wordA": "Cincin",
+          "wordB": "Anting",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-055",
+          "wordA": "Kasur",
+          "wordB": "Sofa",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-056",
+          "wordA": "Meja Belajar",
+          "wordB": "Meja Makan",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-057",
+          "wordA": "Lemari",
+          "wordB": "Laci",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-058",
+          "wordA": "Cermin",
+          "wordB": "Kaca Jendela",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-059",
+          "wordA": "Karpet",
+          "wordB": "Tikar",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-060",
+          "wordA": "Keset",
+          "wordB": "Handuk",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-061",
+          "wordA": "Selimut",
+          "wordB": "Sprei",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-062",
+          "wordA": "Jam Dinding",
+          "wordB": "Jam Weker",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-063",
+          "wordA": "Kulkas",
+          "wordB": "Freezer",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-064",
+          "wordA": "Blender",
+          "wordB": "Mixer",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-065",
+          "wordA": "Rice Cooker",
+          "wordB": "Panci Presto",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-066",
+          "wordA": "Teko",
+          "wordB": "Ceret",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-067",
+          "wordA": "Gelas",
+          "wordB": "Cangkir",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-068",
+          "wordA": "Talenan",
+          "wordB": "Ulekan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-069",
+          "wordA": "Pisau",
+          "wordB": "Gunting",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-070",
+          "wordA": "Spatula",
+          "wordB": "Centong",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-071",
+          "wordA": "Saringan",
+          "wordB": "Parutan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-072",
+          "wordA": "Sikat Gigi",
+          "wordB": "Sikat Cuci",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-073",
+          "wordA": "Ember",
+          "wordB": "Gayung",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-074",
+          "wordA": "Kemoceng",
+          "wordB": "Pengki",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-075",
+          "wordA": "Mesin Cuci",
+          "wordB": "Setrika",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-076",
+          "wordA": "Vacuum Cleaner",
+          "wordB": "Kain Lap",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-077",
+          "wordA": "Televisi",
+          "wordB": "Monitor",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-078",
+          "wordA": "Ponsel",
+          "wordB": "Walkie Talkie",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-079",
+          "wordA": "Speaker",
+          "wordB": "Mikrofon",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-080",
+          "wordA": "Kamera",
+          "wordB": "Teropong",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-081",
+          "wordA": "Power Bank",
+          "wordB": "Charger",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-082",
+          "wordA": "Flashdisk",
+          "wordB": "Kartu Memori",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-083",
+          "wordA": "Keyboard",
+          "wordB": "Mouse",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-084",
+          "wordA": "Printer",
+          "wordB": "Mesin Fotokopi",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-085",
+          "wordA": "Proyektor",
+          "wordB": "Papan Tulis",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-086",
+          "wordA": "Spidol",
+          "wordB": "Krayon",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-087",
+          "wordA": "Penggaris",
+          "wordB": "Meteran",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-088",
+          "wordA": "Penghapus",
+          "wordB": "Tipe-X",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-089",
+          "wordA": "Stapler",
+          "wordB": "Klip Kertas",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-090",
+          "wordA": "Amplop",
+          "wordB": "Map",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-091",
+          "wordA": "Palu",
+          "wordB": "Obeng",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-092",
+          "wordA": "Tang",
+          "wordB": "Kunci Inggris",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-093",
+          "wordA": "Gergaji",
+          "wordB": "Kapak",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-094",
+          "wordA": "Tangga Lipat",
+          "wordB": "Steger",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-095",
+          "wordA": "Lilin",
+          "wordB": "Lampu Minyak",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-096",
+          "wordA": "Korek Api",
+          "wordB": "Pemantik Kompor",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "bk-097",
+          "wordA": "Termometer",
+          "wordB": "Timbangan",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "bk-098",
+          "wordA": "Dispenser",
+          "wordB": "Galon Air",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-099",
+          "wordA": "Tempat Sampah",
+          "wordB": "Keranjang Cucian",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-100",
+          "wordA": "Payung Pantai",
+          "wordB": "Tenda",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "bk-101",
+          "wordA": "Kipas Lipat",
+          "wordB": "Kipas Mini",
+          "difficulty": "Sulit"
         }
       ]
     },
     {
       "id": "hewan-alam",
       "name": "Hewan & Alam",
-      "position": 4,
       "access": "free",
+      "position": 4,
+      "replaced": [
+        {
+          "oldId": "ha-029",
+          "oldPair": "Air Terjun | Mata Air",
+          "newId": "ha-031",
+          "newPair": "Air Terjun | Jeram",
+          "reason": "Replaced with two fast-flowing/cascading river water features that share strong natural clues."
+        }
+      ],
       "pairs": [
         {
           "id": "ha-001",
@@ -740,24 +2042,481 @@
           "difficulty": "Sulit"
         },
         {
-          "id": "ha-029",
-          "wordA": "Air Terjun",
-          "wordB": "Mata Air",
-          "difficulty": "Sedang"
-        },
-        {
           "id": "ha-030",
           "wordA": "Gempa Bumi",
           "wordB": "Tanah Longsor",
           "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-031",
+          "wordA": "Air Terjun",
+          "wordB": "Jeram",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-032",
+          "wordA": "Kelelawar",
+          "wordB": "Burung Hantu",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-033",
+          "wordA": "Ayam",
+          "wordB": "Itik",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-034",
+          "wordA": "Merpati",
+          "wordB": "Burung Gereja",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-035",
+          "wordA": "Kakaktua",
+          "wordB": "Beo",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-036",
+          "wordA": "Bangau",
+          "wordB": "Flamingo",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-037",
+          "wordA": "Gagak",
+          "wordB": "Rajawali",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-038",
+          "wordA": "Lebah",
+          "wordB": "Tawon",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-039",
+          "wordA": "Nyamuk",
+          "wordB": "Lalat",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-040",
+          "wordA": "Kecoak",
+          "wordB": "Kumbang",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-041",
+          "wordA": "Belalang",
+          "wordB": "Jangkrik",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-042",
+          "wordA": "Laba-laba",
+          "wordB": "Kalajengking",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-043",
+          "wordA": "Cacing",
+          "wordB": "Lintah",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-044",
+          "wordA": "Siput",
+          "wordB": "Keong",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-045",
+          "wordA": "Katak",
+          "wordB": "Kodok",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-046",
+          "wordA": "Gurita",
+          "wordB": "Cumi-cumi",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-047",
+          "wordA": "Udang",
+          "wordB": "Rajungan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-048",
+          "wordA": "Paus",
+          "wordB": "Hiu Paus",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-049",
+          "wordA": "Ikan Lele",
+          "wordB": "Ikan Patin",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-050",
+          "wordA": "Ikan Mas",
+          "wordB": "Ikan Koi",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-051",
+          "wordA": "Ikan Badut",
+          "wordB": "Ikan Cupang",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-052",
+          "wordA": "Piranha",
+          "wordB": "Barakuda",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-053",
+          "wordA": "Serigala",
+          "wordB": "Rubah",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-054",
+          "wordA": "Beruang",
+          "wordB": "Panda",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-055",
+          "wordA": "Rusa",
+          "wordB": "Kijang",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-056",
+          "wordA": "Jerapah",
+          "wordB": "Unta",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-057",
+          "wordA": "Kanguru",
+          "wordB": "Koala",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-058",
+          "wordA": "Tupai",
+          "wordB": "Bajing",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-059",
+          "wordA": "Landak",
+          "wordB": "Trenggiling",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-060",
+          "wordA": "Bunglon",
+          "wordB": "Iguana",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-061",
+          "wordA": "Kuda Nil",
+          "wordB": "Walrus",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-062",
+          "wordA": "Cheetah",
+          "wordB": "Macan Tutul",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-063",
+          "wordA": "Kerbau",
+          "wordB": "Banteng",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-064",
+          "wordA": "Merak",
+          "wordB": "Kalkun",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-065",
+          "wordA": "Anggrek",
+          "wordB": "Teratai",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-066",
+          "wordA": "Kaktus",
+          "wordB": "Lidah Buaya",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-067",
+          "wordA": "Pohon Kelapa",
+          "wordB": "Pohon Palem",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-068",
+          "wordA": "Pohon Beringin",
+          "wordB": "Pohon Mangga",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-069",
+          "wordA": "Rumput",
+          "wordB": "Lumut",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-070",
+          "wordA": "Jamur",
+          "wordB": "Ganggang",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-071",
+          "wordA": "Awan",
+          "wordB": "Embun",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-072",
+          "wordA": "Petir",
+          "wordB": "Guntur",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-073",
+          "wordA": "Pelangi",
+          "wordB": "Aurora",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-074",
+          "wordA": "Angin Topan",
+          "wordB": "Puting Beliung",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-075",
+          "wordA": "Ombak",
+          "wordB": "Pasang Surut",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-076",
+          "wordA": "Pantai",
+          "wordB": "Tebing",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-077",
+          "wordA": "Pulau",
+          "wordB": "Semenanjung",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-078",
+          "wordA": "Lembah",
+          "wordB": "Jurang",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-079",
+          "wordA": "Gua",
+          "wordB": "Terowongan Alam",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-080",
+          "wordA": "Gurun",
+          "wordB": "Sabana",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-081",
+          "wordA": "Hutan",
+          "wordB": "Rawa",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-082",
+          "wordA": "Rawa",
+          "wordB": "Bakau",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-083",
+          "wordA": "Batu",
+          "wordB": "Kerikil",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-084",
+          "wordA": "Pasir",
+          "wordB": "Tanah Liat",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-085",
+          "wordA": "Lumpur",
+          "wordB": "Debu",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-086",
+          "wordA": "Salju",
+          "wordB": "Es",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-087",
+          "wordA": "Gunung Berapi",
+          "wordB": "Kawah",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-088",
+          "wordA": "Matahari",
+          "wordB": "Bintang",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-089",
+          "wordA": "Gerhana",
+          "wordB": "Komet",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-090",
+          "wordA": "Sawah",
+          "wordB": "Kebun",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-091",
+          "wordA": "Sungai",
+          "wordB": "Selokan",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ha-092",
+          "wordA": "Kolam",
+          "wordB": "Tambak",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-093",
+          "wordA": "Terumbu Karang",
+          "wordB": "Padang Lamun",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-094",
+          "wordA": "Bintang Laut",
+          "wordB": "Bulu Babi",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-095",
+          "wordA": "Ubur-ubur",
+          "wordB": "Anemon Laut",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-096",
+          "wordA": "Berang-berang",
+          "wordB": "Memerang",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-097",
+          "wordA": "Babi Hutan",
+          "wordB": "Tapir",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-098",
+          "wordA": "Kuda Laut",
+          "wordB": "Ikan Pipih",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ha-099",
+          "wordA": "Musang",
+          "wordB": "Luwak",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-100",
+          "wordA": "Pohon Pinang",
+          "wordB": "Pohon Nipah",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ha-101",
+          "wordA": "Embun",
+          "wordB": "Kabut",
+          "difficulty": "Sedang"
         }
       ]
     },
     {
       "id": "aktivitas-profesi",
       "name": "Aktivitas & Profesi",
-      "position": 5,
       "access": "free",
+      "position": 5,
+      "replaced": [
+        {
+          "oldId": "ap-005",
+          "oldPair": "Pilot | Pramugari",
+          "newId": "ap-031",
+          "newPair": "Pilot | Masinis",
+          "reason": "Pasangan komplementer satu kru pesawat; diganti dua profesi pengemudi transportasi umum besar."
+        },
+        {
+          "oldId": "ap-006",
+          "oldPair": "Sutradara | Aktor",
+          "newId": "ap-032",
+          "newPair": "Aktor Film | Aktor Teater",
+          "reason": "Pasangan komplementer belakang layar vs depan layar; diganti dua profesi pemeran."
+        },
+        {
+          "oldId": "ap-007",
+          "oldPair": "Arsitek | Tukang Bangunan",
+          "newId": "ap-033",
+          "newPair": "Arsitek | Desainer Interior",
+          "reason": "Pasangan komplementer perancang vs pelaksana lapangan; diganti dua profesi desain ruang."
+        },
+        {
+          "oldId": "ap-017",
+          "oldPair": "Ujian | Wawancara Kerja",
+          "newId": "ap-034",
+          "newPair": "Ujian Tulis | Ujian Praktik",
+          "reason": "Konteks berbeda (sekolah vs HRD perusahaan); diganti dua jenis ujian yang lebih dekat."
+        },
+        {
+          "oldId": "ap-028",
+          "oldPair": "Pelatih | Wasit",
+          "newId": "ap-035",
+          "newPair": "Wasit | Hakim Garis",
+          "reason": "Peran berlawanan (berpihak ke tim vs netral); diganti dua ofisial pertandingan."
+        }
+      ],
       "pairs": [
         {
           "id": "ap-001",
@@ -782,24 +2541,6 @@
           "wordA": "Guru",
           "wordB": "Dosen",
           "difficulty": "Sulit"
-        },
-        {
-          "id": "ap-005",
-          "wordA": "Pilot",
-          "wordB": "Pramugari",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "ap-006",
-          "wordA": "Sutradara",
-          "wordB": "Aktor",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "ap-007",
-          "wordA": "Arsitek",
-          "wordB": "Tukang Bangunan",
-          "difficulty": "Sedang"
         },
         {
           "id": "ap-008",
@@ -854,12 +2595,6 @@
           "wordA": "Tidur",
           "wordB": "Rebahan",
           "difficulty": "Sulit"
-        },
-        {
-          "id": "ap-017",
-          "wordA": "Ujian",
-          "wordB": "Wawancara Kerja",
-          "difficulty": "Sedang"
         },
         {
           "id": "ap-018",
@@ -922,12 +2657,6 @@
           "difficulty": "Sedang"
         },
         {
-          "id": "ap-028",
-          "wordA": "Pelatih",
-          "wordB": "Wasit",
-          "difficulty": "Sedang"
-        },
-        {
           "id": "ap-029",
           "wordA": "Presenter",
           "wordB": "Reporter",
@@ -938,26 +2667,514 @@
           "wordA": "Presentasi",
           "wordB": "Pidato",
           "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-031",
+          "wordA": "Pilot",
+          "wordB": "Masinis",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-032",
+          "wordA": "Aktor Film",
+          "wordB": "Aktor Teater",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-033",
+          "wordA": "Arsitek",
+          "wordB": "Desainer Interior",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-034",
+          "wordA": "Ujian Tulis",
+          "wordB": "Ujian Praktik",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-035",
+          "wordA": "Wasit",
+          "wordB": "Hakim Garis",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-036",
+          "wordA": "Catur",
+          "wordB": "Congklak",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-037",
+          "wordA": "Mencuci Piring",
+          "wordB": "Mencuci Baju",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-038",
+          "wordA": "Menyapu",
+          "wordB": "Mengepel",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-039",
+          "wordA": "Memasak",
+          "wordB": "Membuat Kue",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-040",
+          "wordA": "Melukis",
+          "wordB": "Menggambar",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-041",
+          "wordA": "Bersepeda",
+          "wordB": "Jogging",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-042",
+          "wordA": "Menyanyi",
+          "wordB": "Menari",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-043",
+          "wordA": "Membaca",
+          "wordB": "Menulis",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-044",
+          "wordA": "Belanja Online",
+          "wordB": "Belanja di Mall",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-045",
+          "wordA": "Nonton Bioskop",
+          "wordB": "Nonton Konser",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-046",
+          "wordA": "Petani",
+          "wordB": "Peternak",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-047",
+          "wordA": "Montir",
+          "wordB": "Tukang Las",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-048",
+          "wordA": "Dokter Gigi",
+          "wordB": "Dokter Hewan",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-049",
+          "wordA": "Penari",
+          "wordB": "Pesulap",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-050",
+          "wordA": "Penyanyi",
+          "wordB": "Pemain Gitar",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-051",
+          "wordA": "Tinju",
+          "wordB": "Karate",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-052",
+          "wordA": "Yoga",
+          "wordB": "Pilates",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-053",
+          "wordA": "Berkebun",
+          "wordB": "Merawat Akuarium",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-054",
+          "wordA": "Mudik",
+          "wordB": "Liburan",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ap-055",
+          "wordA": "Akuntan",
+          "wordB": "Auditor",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-056",
+          "wordA": "Psikolog",
+          "wordB": "Konselor",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-057",
+          "wordA": "Apoteker",
+          "wordB": "Analis Lab",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-058",
+          "wordA": "Jurnalis",
+          "wordB": "Penulis Novel",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-059",
+          "wordA": "Editor Video",
+          "wordB": "Animator",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-060",
+          "wordA": "Programmer",
+          "wordB": "Teknisi Jaringan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-061",
+          "wordA": "Kasir",
+          "wordB": "Resepsionis",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-062",
+          "wordA": "Sopir Taksi",
+          "wordB": "Driver Ojol",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-063",
+          "wordA": "Chef Pastry",
+          "wordB": "Baker",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-064",
+          "wordA": "Notaris",
+          "wordB": "Konsultan Pajak",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-065",
+          "wordA": "Content Creator",
+          "wordB": "Influencer",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-066",
+          "wordA": "MC",
+          "wordB": "Stand-up Comedian",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-067",
+          "wordA": "Desainer Grafis",
+          "wordB": "Ilustrator",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-068",
+          "wordA": "Penjahit",
+          "wordB": "Desainer Mode",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-069",
+          "wordA": "Kameramen",
+          "wordB": "Produser Film",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-070",
+          "wordA": "Bartender",
+          "wordB": "Sommelier",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-071",
+          "wordA": "Menyetrika",
+          "wordB": "Melipat Baju",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-072",
+          "wordA": "Menyiram Tanaman",
+          "wordB": "Memotong Rumput",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-073",
+          "wordA": "Angkat Beban",
+          "wordB": "Kalistenik",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-074",
+          "wordA": "Silat",
+          "wordB": "Taekwondo",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-075",
+          "wordA": "Panahan",
+          "wordB": "Menembak",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-076",
+          "wordA": "Mahjong",
+          "wordB": "Domino",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-077",
+          "wordA": "Biliar",
+          "wordB": "Boling",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-078",
+          "wordA": "Snorkeling",
+          "wordB": "Surfing",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-079",
+          "wordA": "Arung Jeram",
+          "wordB": "Kayak",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-080",
+          "wordA": "Glamping",
+          "wordB": "Staycation",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-081",
+          "wordA": "Wisuda",
+          "wordB": "Reuni",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-082",
+          "wordA": "Rapat",
+          "wordB": "Brainstorming",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-083",
+          "wordA": "Magang",
+          "wordB": "Freelance",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-084",
+          "wordA": "Wawancara Kerja",
+          "wordB": "Negosiasi Gaji",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-085",
+          "wordA": "Donor Darah",
+          "wordB": "Vaksinasi",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-086",
+          "wordA": "Cuci Motor",
+          "wordB": "Servis Motor",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-087",
+          "wordA": "Nongkrong",
+          "wordB": "Bukber",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-088",
+          "wordA": "Packing",
+          "wordB": "Pindahan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-089",
+          "wordA": "Pramuwisata",
+          "wordB": "Penerjemah",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-090",
+          "wordA": "Petugas Parkir",
+          "wordB": "Penjaga Pintu Tol",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-091",
+          "wordA": "Astronot",
+          "wordB": "Peneliti Kelautan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ap-092",
+          "wordA": "Copywriter",
+          "wordB": "Content Writer",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-093",
+          "wordA": "UI Designer",
+          "wordB": "UX Researcher",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-094",
+          "wordA": "Data Analyst",
+          "wordB": "Data Engineer",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-095",
+          "wordA": "Project Manager",
+          "wordB": "Product Manager",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-096",
+          "wordA": "Sekretaris",
+          "wordB": "Asisten Pribadi",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-097",
+          "wordA": "Terapis Fisik",
+          "wordB": "Tukang Pijat",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-098",
+          "wordA": "Tukang Cukur",
+          "wordB": "Hairstylist",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-099",
+          "wordA": "Atlet Marathon",
+          "wordB": "Atlet Sprint",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-100",
+          "wordA": "Mencuci Mobil",
+          "wordB": "Memoles Mobil",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-101",
+          "wordA": "Meditasi",
+          "wordB": "Refleksi Diri",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-102",
+          "wordA": "Jualan Online",
+          "wordB": "Dropship",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-103",
+          "wordA": "Menawar",
+          "wordB": "Mencicil",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-104",
+          "wordA": "Golf",
+          "wordB": "Mini Golf",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ap-105",
+          "wordA": "Sirkus",
+          "wordB": "Karnaval",
+          "difficulty": "Sulit"
         }
       ]
     },
     {
       "id": "hiburan-digital",
       "name": "Hiburan & Digital",
-      "position": 6,
       "access": "premium",
+      "position": 6,
+      "replaced": [
+        {
+          "oldId": "hd-002",
+          "oldPair": "YouTube | Netflix",
+          "newId": "hd-031",
+          "newPair": "Netflix | Disney+",
+          "reason": "Model berbeda (platform kreator gratis vs streaming film/serial berbayar); diganti dua layanan streaming film/serial."
+        },
+        {
+          "oldId": "hd-005",
+          "oldPair": "Mobile Legends | Free Fire",
+          "newId": "hd-032",
+          "newPair": "Free Fire | PUBG Mobile",
+          "reason": "Genre berbeda (MOBA vs battle royale); diganti dua game battle royale mobile."
+        },
+        {
+          "oldId": "hd-006",
+          "oldPair": "Minecraft | Roblox",
+          "newId": "hd-033",
+          "newPair": "Minecraft | Terraria",
+          "reason": "Platform mini-game vs sandbox survival tunggal; diganti dua game sandbox crafting/survival."
+        },
+        {
+          "oldId": "hd-012",
+          "oldPair": "Karaoke | Paduan Suara",
+          "newId": "hd-034",
+          "newPair": "Paduan Suara | Grup Akapela",
+          "reason": "Suasana terlalu berbeda (hiburan kasual vs vokal harmoni formal); diganti dua grup vokal harmoni."
+        },
+        {
+          "oldId": "hd-018",
+          "oldPair": "Live Streaming | Video Call",
+          "newId": "hd-035",
+          "newPair": "Live Streaming | Vlog",
+          "reason": "Siaran publik satu-ke-banyak vs obrolan privat dua arah; diganti dua format konten video kreator."
+        },
+        {
+          "oldId": "hd-028",
+          "oldPair": "Unduh | Unggah",
+          "newId": "hd-036",
+          "newPair": "Backup | Sinkronisasi",
+          "reason": "Pasangan berlawanan arah (download vs upload); diganti dua fitur penyimpanan data cloud."
+        }
+      ],
       "pairs": [
         {
           "id": "hd-001",
           "wordA": "TikTok",
           "wordB": "Instagram",
           "difficulty": "Sulit"
-        },
-        {
-          "id": "hd-002",
-          "wordA": "YouTube",
-          "wordB": "Netflix",
-          "difficulty": "Sedang"
         },
         {
           "id": "hd-003",
@@ -969,18 +3186,6 @@
           "id": "hd-004",
           "wordA": "Radio",
           "wordB": "Televisi",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "hd-005",
-          "wordA": "Mobile Legends",
-          "wordB": "Free Fire",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "hd-006",
-          "wordA": "Minecraft",
-          "wordB": "Roblox",
           "difficulty": "Sedang"
         },
         {
@@ -1014,12 +3219,6 @@
           "difficulty": "Sulit"
         },
         {
-          "id": "hd-012",
-          "wordA": "Karaoke",
-          "wordB": "Paduan Suara",
-          "difficulty": "Sedang"
-        },
-        {
           "id": "hd-013",
           "wordA": "Voice Note",
           "wordB": "Telepon",
@@ -1048,12 +3247,6 @@
           "wordA": "Screenshot",
           "wordB": "Rekaman Layar",
           "difficulty": "Sulit"
-        },
-        {
-          "id": "hd-018",
-          "wordA": "Live Streaming",
-          "wordB": "Video Call",
-          "difficulty": "Sedang"
         },
         {
           "id": "hd-019",
@@ -1110,12 +3303,6 @@
           "difficulty": "Sulit"
         },
         {
-          "id": "hd-028",
-          "wordA": "Unduh",
-          "wordB": "Unggah",
-          "difficulty": "Sedang"
-        },
-        {
           "id": "hd-029",
           "wordA": "Subtitle",
           "wordB": "Dubbing",
@@ -1126,14 +3313,486 @@
           "wordA": "Konser",
           "wordB": "Festival Musik",
           "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-031",
+          "wordA": "Netflix",
+          "wordB": "Disney+",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-032",
+          "wordA": "Free Fire",
+          "wordB": "PUBG Mobile",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-033",
+          "wordA": "Minecraft",
+          "wordB": "Terraria",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-034",
+          "wordA": "Paduan Suara",
+          "wordB": "Grup Akapela",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-035",
+          "wordA": "Live Streaming",
+          "wordB": "Vlog",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-036",
+          "wordA": "Backup",
+          "wordB": "Sinkronisasi",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-037",
+          "wordA": "Film Komedi",
+          "wordB": "Stand-up Comedy",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-038",
+          "wordA": "Musik Pop",
+          "wordB": "Musik Rock",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-039",
+          "wordA": "Grup Musik",
+          "wordB": "Penyanyi Solo",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-040",
+          "wordA": "Tiket Fisik",
+          "wordB": "E-Ticket",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-041",
+          "wordA": "PlayStation",
+          "wordB": "Xbox",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-042",
+          "wordA": "Game Balap",
+          "wordB": "Game Sepak Bola",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-043",
+          "wordA": "Tokopedia",
+          "wordB": "Shopee",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-044",
+          "wordA": "Gojek",
+          "wordB": "Grab",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-045",
+          "wordA": "QRIS",
+          "wordB": "Transfer Bank",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-046",
+          "wordA": "Foto Selfie",
+          "wordB": "Foto Grup",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-047",
+          "wordA": "Filter Foto",
+          "wordB": "Stiker Foto",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-048",
+          "wordA": "Wishlist",
+          "wordB": "Keranjang",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-049",
+          "wordA": "Kamera HP",
+          "wordB": "Kamera DSLR",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-050",
+          "wordA": "Televisi Kabel",
+          "wordB": "Smart TV",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-051",
+          "wordA": "Board Game",
+          "wordB": "Game Kartu",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-052",
+          "wordA": "Teka-teki Silang",
+          "wordB": "Sudoku",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-053",
+          "wordA": "Lagu Galau",
+          "wordB": "Lagu Semangat",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-054",
+          "wordA": "Casing HP",
+          "wordB": "Tempered Glass",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-055",
+          "wordA": "Bluetooth",
+          "wordB": "Hotspot",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "hd-056",
+          "wordA": "Mobile Legends",
+          "wordB": "Honor of Kings",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-057",
+          "wordA": "Valorant",
+          "wordB": "Counter-Strike",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-058",
+          "wordA": "Genshin Impact",
+          "wordB": "Honkai Star Rail",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-059",
+          "wordA": "FIFA",
+          "wordB": "eFootball",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-060",
+          "wordA": "Candy Crush",
+          "wordB": "Tetris",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-061",
+          "wordA": "The Sims",
+          "wordB": "Animal Crossing",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-062",
+          "wordA": "Drama Korea",
+          "wordB": "Drama China",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-063",
+          "wordA": "Film Dokumenter",
+          "wordB": "Biopik",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-064",
+          "wordA": "Film Aksi",
+          "wordB": "Film Petualangan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-065",
+          "wordA": "Sinetron",
+          "wordB": "FTV",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-066",
+          "wordA": "Manga",
+          "wordB": "Webtoon",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-067",
+          "wordA": "Talk Show",
+          "wordB": "Podcast Video",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-068",
+          "wordA": "X (Twitter)",
+          "wordB": "Threads",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-069",
+          "wordA": "Facebook",
+          "wordB": "LinkedIn",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-070",
+          "wordA": "Discord",
+          "wordB": "Slack",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-071",
+          "wordA": "Snapchat",
+          "wordB": "Instagram Story",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-072",
+          "wordA": "Pinterest",
+          "wordB": "Behance",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-073",
+          "wordA": "Canva",
+          "wordB": "Photoshop",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-074",
+          "wordA": "CapCut",
+          "wordB": "Premiere Pro",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-075",
+          "wordA": "Google Drive",
+          "wordB": "Dropbox",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-076",
+          "wordA": "Google Sheets",
+          "wordB": "Microsoft Excel",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-077",
+          "wordA": "PowerPoint",
+          "wordB": "Google Slides",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-078",
+          "wordA": "Notion",
+          "wordB": "Trello",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-079",
+          "wordA": "ChatGPT",
+          "wordB": "Gemini",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-080",
+          "wordA": "OVO",
+          "wordB": "DANA",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-081",
+          "wordA": "GoPay",
+          "wordB": "ShopeePay",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-082",
+          "wordA": "PayLater",
+          "wordB": "Kartu Kredit",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-083",
+          "wordA": "Vidio",
+          "wordB": "Viu",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-084",
+          "wordA": "SoundCloud",
+          "wordB": "YouTube Music",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-085",
+          "wordA": "Meme",
+          "wordB": "Parodi",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-086",
+          "wordA": "Hashtag",
+          "wordB": "Keyword",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-087",
+          "wordA": "Komentar",
+          "wordB": "Direct Message",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-088",
+          "wordA": "Mode Pesawat",
+          "wordB": "Mode Hemat Daya",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-089",
+          "wordA": "Face ID",
+          "wordB": "Sidik Jari",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-090",
+          "wordA": "Clear Cache",
+          "wordB": "Hapus Aplikasi",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-091",
+          "wordA": "Spam",
+          "wordB": "Phishing",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-092",
+          "wordA": "Kabel HDMI",
+          "wordB": "Kabel USB-C",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-093",
+          "wordA": "Flashdisk",
+          "wordB": "SSD Eksternal",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-094",
+          "wordA": "Smartwatch",
+          "wordB": "Smartband",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-095",
+          "wordA": "QR Code",
+          "wordB": "Barcode",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "hd-096",
+          "wordA": "Google Chrome",
+          "wordB": "Safari",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-097",
+          "wordA": "Mode Incognito",
+          "wordB": "VPN",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-098",
+          "wordA": "OTP",
+          "wordB": "Verifikasi Dua Langkah",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-099",
+          "wordA": "Linktree",
+          "wordB": "Bio Instagram",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-100",
+          "wordA": "Autoplay",
+          "wordB": "Loop Video",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-101",
+          "wordA": "Spoiler",
+          "wordB": "Plot Twist",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-102",
+          "wordA": "Remake",
+          "wordB": "Sequel",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-103",
+          "wordA": "Cameo",
+          "wordB": "Bintang Tamu",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-104",
+          "wordA": "Dark Mode",
+          "wordB": "Light Mode",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-105",
+          "wordA": "Swipe",
+          "wordB": "Scroll",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "hd-106",
+          "wordA": "Buffer",
+          "wordB": "Lag",
+          "difficulty": "Sulit"
         }
       ]
     },
     {
       "id": "emosi-situasi",
       "name": "Emosi & Situasi",
-      "position": 7,
       "access": "premium",
+      "position": 7,
+      "replaced": [
+        {
+          "oldId": "es-004",
+          "oldPair": "Takut | Kaget",
+          "newId": "es-031",
+          "newPair": "Takut | Cemas",
+          "reason": "Kaget bisa positif/refleks sesaat sehingga mudah terpisah dari Takut; Cemas jauh lebih dekat secara emosional dan seru didebatkan."
+        },
+        {
+          "oldId": "es-016",
+          "oldPair": "Salah Paham | Fitnah",
+          "newId": "es-032",
+          "newPair": "Fitnah | Gosip",
+          "reason": "Salah Paham bersifat tidak sengaja, sedangkan Fitnah berniat menjatuhkan; Fitnah | Gosip lebih setara dan natural untuk 3+ petunjuk."
+        }
+      ],
       "pairs": [
         {
           "id": "es-001",
@@ -1151,12 +3810,6 @@
           "id": "es-003",
           "wordA": "Marah",
           "wordB": "Frustrasi",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "es-004",
-          "wordA": "Takut",
-          "wordB": "Kaget",
           "difficulty": "Sedang"
         },
         {
@@ -1223,12 +3876,6 @@
           "id": "es-015",
           "wordA": "Lupa Janji",
           "wordB": "Salah Jadwal",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "es-016",
-          "wordA": "Salah Paham",
-          "wordB": "Fitnah",
           "difficulty": "Sedang"
         },
         {
@@ -1314,14 +3961,532 @@
           "wordA": "Salah Alamat",
           "wordB": "Nyasar",
           "difficulty": "Sulit"
+        },
+        {
+          "id": "es-031",
+          "wordA": "Takut",
+          "wordB": "Cemas",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-032",
+          "wordA": "Fitnah",
+          "wordB": "Gosip",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-033",
+          "wordA": "Lupa Balas Chat",
+          "wordB": "Sengaja Gak Balas",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-034",
+          "wordA": "Unfollow",
+          "wordB": "Blokir",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-035",
+          "wordA": "Chat Garing",
+          "wordB": "Obrolan Canggung",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-036",
+          "wordA": "Friendzone",
+          "wordB": "HTS",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-037",
+          "wordA": "CLBK",
+          "wordB": "Gagal Move On",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-038",
+          "wordA": "Baper",
+          "wordB": "Sensitif",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-039",
+          "wordA": "FOMO",
+          "wordB": "Ikut-ikutan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-040",
+          "wordA": "Oversharing",
+          "wordB": "Curhat",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-041",
+          "wordA": "Pencitraan",
+          "wordB": "Cari Perhatian",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-042",
+          "wordA": "Sarkas",
+          "wordB": "Nyinyir",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-043",
+          "wordA": "Flexing",
+          "wordB": "Pamer",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-044",
+          "wordA": "Burnout",
+          "wordB": "Capek Mental",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-045",
+          "wordA": "Ngambek",
+          "wordB": "Tantrum",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-046",
+          "wordA": "Grogi",
+          "wordB": "Salah Tingkah",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-047",
+          "wordA": "Gengsi",
+          "wordB": "Jaim",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-048",
+          "wordA": "Pasrah",
+          "wordB": "Ikhlas",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-049",
+          "wordA": "Sabar",
+          "wordB": "Menahan Emosi",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-050",
+          "wordA": "Kaget",
+          "wordB": "Syok",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-051",
+          "wordA": "Dendam",
+          "wordB": "Sakit Hati",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-052",
+          "wordA": "Kagum",
+          "wordB": "Terpesona",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-053",
+          "wordA": "Lelah",
+          "wordB": "Jenuh",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-054",
+          "wordA": "Penasaran",
+          "wordB": "Kepo",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-055",
+          "wordA": "Salting",
+          "wordB": "Kepedean",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-056",
+          "wordA": "Jijik",
+          "wordB": "Risih",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-057",
+          "wordA": "Bimbang",
+          "wordB": "Dilema",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-058",
+          "wordA": "Menyesal",
+          "wordB": "Merasa Bersalah",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-059",
+          "wordA": "Paranoid",
+          "wordB": "Waspada",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-060",
+          "wordA": "Antusias",
+          "wordB": "Bersemangat",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-061",
+          "wordA": "Senyum Palsu",
+          "wordB": "Ramah Terpaksa",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-062",
+          "wordA": "Cuek",
+          "wordB": "Acuh Tak Acuh",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-063",
+          "wordA": "Latahan",
+          "wordB": "Refleks",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-064",
+          "wordA": "Pelit",
+          "wordB": "Hemat",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-065",
+          "wordA": "Boros",
+          "wordB": "Impulsif",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-066",
+          "wordA": "Keras Kepala",
+          "wordB": "Ambisius",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-067",
+          "wordA": "Ceroboh",
+          "wordB": "Teledor",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-068",
+          "wordA": "Lembur",
+          "wordB": "Kerja Shift Malam",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-069",
+          "wordA": "Kesiangan",
+          "wordB": "Begadang",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-070",
+          "wordA": "Ketinggalan Kereta",
+          "wordB": "Ketinggalan Pesawat",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-071",
+          "wordA": "Salah Naik Angkot",
+          "wordB": "Salah Turun Halte",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-072",
+          "wordA": "Kehujanan",
+          "wordB": "Kebanjiran",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-073",
+          "wordA": "Mati Lampu",
+          "wordB": "Sinyal Hilang",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-074",
+          "wordA": "Baterai Lowbat",
+          "wordB": "Lupa Bawa Charger",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-075",
+          "wordA": "Dompet Ketinggalan",
+          "wordB": "Saldo Kurang",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-076",
+          "wordA": "Salah Sebut Nama",
+          "wordB": "Lupa Nama Orang",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-077",
+          "wordA": "Salah Masuk Toilet",
+          "wordB": "Salah Masuk Kelas",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-078",
+          "wordA": "Baju Kebalik",
+          "wordB": "Baju Kena Noda",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-079",
+          "wordA": "Keseleo",
+          "wordB": "Kram Kaki",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-080",
+          "wordA": "Cegukan",
+          "wordB": "Bersin Terus",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-081",
+          "wordA": "Tersedak",
+          "wordB": "Kepedasan",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-082",
+          "wordA": "Ngidam",
+          "wordB": "Lapar Mata",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-083",
+          "wordA": "Batal Liburan",
+          "wordB": "Reschedule",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-084",
+          "wordA": "Kena Tilang",
+          "wordB": "Kena Razia",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-085",
+          "wordA": "Ban Bocor",
+          "wordB": "Mogok di Jalan",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-086",
+          "wordA": "Terkunci di Luar",
+          "wordB": "Kunci Hilang",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-087",
+          "wordA": "Salah Transfer",
+          "wordB": "Kena Tipu Online",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-088",
+          "wordA": "Reuni",
+          "wordB": "Halalbihalal",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-089",
+          "wordA": "Arisan",
+          "wordB": "Kumpul Keluarga",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-090",
+          "wordA": "Diomelin Bos",
+          "wordB": "Diomelin Orang Tua",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-091",
+          "wordA": "Gagal Ujian",
+          "wordB": "Ditolak Kerja",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-092",
+          "wordA": "Miskomunikasi",
+          "wordB": "Gagal Fokus",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-093",
+          "wordA": "Salah Potong Rambut",
+          "wordB": "Salah Beli Ukuran",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-094",
+          "wordA": "Kebelet di Jalan",
+          "wordB": "Antre Toilet",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-095",
+          "wordA": "Salah Kostum",
+          "wordB": "Baju Kembaran",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-096",
+          "wordA": "Mabuk Perjalanan",
+          "wordB": "Masuk Angin",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "es-097",
+          "wordA": "Rapat Dadakan",
+          "wordB": "Deadline Mepet",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-098",
+          "wordA": "Lupa Matikan Kompor",
+          "wordB": "Lupa Kunci Pintu",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-099",
+          "wordA": "Traktir",
+          "wordB": "Bayarin Diam-diam",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-100",
+          "wordA": "Menunggu Balasan",
+          "wordB": "Digantung",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "es-101",
+          "wordA": "Ditinggal Nikah",
+          "wordB": "Ditolak Gebetan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "es-102",
+          "wordA": "Tidur di Kelas",
+          "wordB": "Main HP Diam-diam",
+          "difficulty": "Mudah"
         }
       ]
     },
     {
       "id": "misteri-gotik",
       "name": "Misteri & Gotik",
-      "position": 8,
       "access": "free",
+      "position": 8,
+      "replaced": [
+        {
+          "oldId": "mg-005",
+          "oldPair": "Penampakan | Bayangan",
+          "newId": "mg-031",
+          "newPair": "Penampakan | Halusinasi",
+          "reason": "Bayangan adalah fenomena sehari-hari non-mistis; Halusinasi berbagi pengalaman visual meragukan dan memicu debat seru."
+        },
+        {
+          "oldId": "mg-007",
+          "oldPair": "Mumi | Kerangka Manusia",
+          "newId": "mg-032",
+          "newPair": "Pocong | Mumi",
+          "reason": "Mumi dan Kerangka Manusia berbeda jauh wujud visualnya; Pocong | Mumi sama-sama jenazah terbungkus kain putih ikonik."
+        },
+        {
+          "oldId": "mg-011",
+          "oldPair": "Ramalan | Mantra",
+          "newId": "mg-033",
+          "newPair": "Mantra | Jampi-jampi",
+          "reason": "Ramalan memprediksi masa depan sedangkan Mantra mengucapkan sihir; Mantra | Jampi-jampi jauh lebih setara."
+        },
+        {
+          "oldId": "mg-012",
+          "oldPair": "Batu Nisan | Peti Mati",
+          "newId": "mg-034",
+          "newPair": "Peti Mati | Keranda",
+          "reason": "Batu Nisan dan Peti Mati berbeda fungsi/bentuk; Peti Mati | Keranda sama-sama wadah jenazah di pemakaman."
+        },
+        {
+          "oldId": "mg-013",
+          "oldPair": "Jimat | Keris",
+          "newId": "mg-035",
+          "newPair": "Jimat | Susuk",
+          "reason": "Keris terlalu spesifik dibanding Jimat yang umum; Jimat | Susuk sama-sama benda gaib penarik/pelindung diri."
+        },
+        {
+          "oldId": "mg-015",
+          "oldPair": "Gerhana | Bulan Purnama",
+          "newId": "mg-036",
+          "newPair": "Gerhana Bulan | Bulan Purnama",
+          "reason": "Gerhana bisa berarti gerhana matahari siang hari; dispesifikkan ke Gerhana Bulan agar sama-sama fenomena bulan malam."
+        },
+        {
+          "oldId": "mg-016",
+          "oldPair": "Kelelawar | Burung Gagak",
+          "newId": "mg-037",
+          "newPair": "Kastil | Istana Tua",
+          "reason": "Hewan asli tumpang tindih dengan kategori Hewan & Alam dan terlalu mudah dibedakan; diganti latar gotik klasik."
+        },
+        {
+          "oldId": "mg-017",
+          "oldPair": "Topeng | Kostum",
+          "newId": "mg-038",
+          "newPair": "Pesta Topeng | Pesta Halloween",
+          "reason": "Topeng dan Kostum terlalu berbeda skala/fungsi; diganti acara bertema misterius yang berbagi banyak petunjuk."
+        },
+        {
+          "oldId": "mg-018",
+          "oldPair": "Racun | Ramuan",
+          "newId": "mg-039",
+          "newPair": "Ramuan Cinta | Pelet",
+          "reason": "Racun selalu mematikan sementara Ramuan bisa menyembuhkan; Ramuan Cinta | Pelet sama-sama sihir pemikat hati."
+        },
+        {
+          "oldId": "mg-024",
+          "oldPair": "Pemanggilan Roh | Pengusiran Roh",
+          "newId": "mg-040",
+          "newPair": "Ruqyah | Pengusiran Roh",
+          "reason": "Pasangan lama saling berlawanan (antonim); Ruqyah | Pengusiran Roh sama-sama ritual membersihkan gangguan gaib."
+        },
+        {
+          "oldId": "mg-026",
+          "oldPair": "Lilin | Obor",
+          "newId": "mg-041",
+          "newPair": "Lilin | Lentera",
+          "reason": "Obor terlalu besar/outdoor dibanding Lilin; Lilin | Lentera lebih serasi sebagai penerangan gotik remang-remang."
+        },
+        {
+          "oldId": "mg-027",
+          "oldPair": "Naga | Ular Raksasa",
+          "newId": "mg-042",
+          "newPair": "Naga | Phoenix",
+          "reason": "Naga bersayap/berapi terlalu mudah terpisah dari Ular Raksasa; Naga | Phoenix sama-sama makhluk mitologi api bersayap."
+        }
+      ],
       "pairs": [
         {
           "id": "mg-001",
@@ -1348,22 +4513,10 @@
           "difficulty": "Sulit"
         },
         {
-          "id": "mg-005",
-          "wordA": "Penampakan",
-          "wordB": "Bayangan",
-          "difficulty": "Sedang"
-        },
-        {
           "id": "mg-006",
           "wordA": "Penyihir",
           "wordB": "Dukun",
           "difficulty": "Sulit"
-        },
-        {
-          "id": "mg-007",
-          "wordA": "Mumi",
-          "wordB": "Kerangka Manusia",
-          "difficulty": "Sedang"
         },
         {
           "id": "mg-008",
@@ -1384,51 +4537,9 @@
           "difficulty": "Sedang"
         },
         {
-          "id": "mg-011",
-          "wordA": "Ramalan",
-          "wordB": "Mantra",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "mg-012",
-          "wordA": "Batu Nisan",
-          "wordB": "Peti Mati",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "mg-013",
-          "wordA": "Jimat",
-          "wordB": "Keris",
-          "difficulty": "Sedang"
-        },
-        {
           "id": "mg-014",
           "wordA": "Jailangkung",
           "wordB": "Boneka Berhantu",
-          "difficulty": "Sulit"
-        },
-        {
-          "id": "mg-015",
-          "wordA": "Gerhana",
-          "wordB": "Bulan Purnama",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "mg-016",
-          "wordA": "Kelelawar",
-          "wordB": "Burung Gagak",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "mg-017",
-          "wordA": "Topeng",
-          "wordB": "Kostum",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "mg-018",
-          "wordA": "Racun",
-          "wordB": "Ramuan",
           "difficulty": "Sulit"
         },
         {
@@ -1462,27 +4573,9 @@
           "difficulty": "Sulit"
         },
         {
-          "id": "mg-024",
-          "wordA": "Pemanggilan Roh",
-          "wordB": "Pengusiran Roh",
-          "difficulty": "Sulit"
-        },
-        {
           "id": "mg-025",
           "wordA": "Kesurupan",
           "wordB": "Hipnosis",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "mg-026",
-          "wordA": "Lilin",
-          "wordB": "Obor",
-          "difficulty": "Mudah"
-        },
-        {
-          "id": "mg-027",
-          "wordA": "Naga",
-          "wordB": "Ular Raksasa",
           "difficulty": "Sedang"
         },
         {
@@ -1502,14 +4595,543 @@
           "wordA": "Sulap",
           "wordB": "Sihir",
           "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-031",
+          "wordA": "Penampakan",
+          "wordB": "Halusinasi",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-032",
+          "wordA": "Pocong",
+          "wordB": "Mumi",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-033",
+          "wordA": "Mantra",
+          "wordB": "Jampi-jampi",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-034",
+          "wordA": "Peti Mati",
+          "wordB": "Keranda",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-035",
+          "wordA": "Jimat",
+          "wordB": "Susuk",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-036",
+          "wordA": "Gerhana Bulan",
+          "wordB": "Bulan Purnama",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-037",
+          "wordA": "Kastil",
+          "wordB": "Istana Tua",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-038",
+          "wordA": "Pesta Topeng",
+          "wordB": "Pesta Halloween",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-039",
+          "wordA": "Ramuan Cinta",
+          "wordB": "Pelet",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-040",
+          "wordA": "Ruqyah",
+          "wordB": "Pengusiran Roh",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-041",
+          "wordA": "Lilin",
+          "wordB": "Lentera",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-042",
+          "wordA": "Naga",
+          "wordB": "Phoenix",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-043",
+          "wordA": "Genderuwo",
+          "wordB": "Buto Ijo",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-044",
+          "wordA": "Sundel Bolong",
+          "wordB": "Wewe Gombel",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-045",
+          "wordA": "Nyi Roro Kidul",
+          "wordB": "Nyi Blorong",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-046",
+          "wordA": "Leak",
+          "wordB": "Rangda",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-047",
+          "wordA": "Kuyang",
+          "wordB": "Palasik",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-048",
+          "wordA": "Suster Ngesot",
+          "wordB": "Hantu Tanpa Kepala",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-049",
+          "wordA": "Jenglot",
+          "wordB": "Boneka Santet",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-050",
+          "wordA": "Siluman Buaya",
+          "wordB": "Siluman Ular",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-051",
+          "wordA": "Arwah Gentayangan",
+          "wordB": "Roh Penasaran",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-052",
+          "wordA": "Penunggu Pohon",
+          "wordB": "Jin Penunggu",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-053",
+          "wordA": "Pesugihan",
+          "wordB": "Tumbal",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-054",
+          "wordA": "Kembang Tujuh Rupa",
+          "wordB": "Sesajen",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-055",
+          "wordA": "Malam Jumat Kliwon",
+          "wordB": "Malam Satu Suro",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-056",
+          "wordA": "Keris Pusaka",
+          "wordB": "Batu Akik Bertuah",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-057",
+          "wordA": "Orang Pintar",
+          "wordB": "Paranormal",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-058",
+          "wordA": "Indigo",
+          "wordB": "Medium",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-059",
+          "wordA": "Gunung Angker",
+          "wordB": "Hutan Larangan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-060",
+          "wordA": "Vampir",
+          "wordB": "Drakula",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-061",
+          "wordA": "Penyihir",
+          "wordB": "Nenek Sihir",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-062",
+          "wordA": "Grim Reaper",
+          "wordB": "Malaikat Maut",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-063",
+          "wordA": "Frankenstein",
+          "wordB": "Golem",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-064",
+          "wordA": "Poltergeist",
+          "wordB": "Hantu Jail",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-065",
+          "wordA": "Siren",
+          "wordB": "Putri Duyung",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-066",
+          "wordA": "Unicorn",
+          "wordB": "Pegasus",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-067",
+          "wordA": "Centaur",
+          "wordB": "Minotaur",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-068",
+          "wordA": "Troll",
+          "wordB": "Ogre",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-069",
+          "wordA": "Elf",
+          "wordB": "Peri Hutan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-070",
+          "wordA": "Raksasa",
+          "wordB": "Cyclops",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-071",
+          "wordA": "Hydra",
+          "wordB": "Kraken",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-072",
+          "wordA": "Sphinx",
+          "wordB": "Griffin",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-073",
+          "wordA": "Yeti",
+          "wordB": "Bigfoot",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-074",
+          "wordA": "Slenderman",
+          "wordB": "Sadako",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-075",
+          "wordA": "Kuburan",
+          "wordB": "Makam",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-076",
+          "wordA": "Ruang Bawah Tanah",
+          "wordB": "Loteng Gelap",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-077",
+          "wordA": "Rumah Tua",
+          "wordB": "Vila Terbengkalai",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-078",
+          "wordA": "Menara Tua",
+          "wordB": "Mercusuar",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-079",
+          "wordA": "Labirin",
+          "wordB": "Lorong Gelap",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-080",
+          "wordA": "Gereja Tua",
+          "wordB": "Katedral",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-081",
+          "wordA": "Penjara Bawah Tanah",
+          "wordB": "Ruang Siksa",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-082",
+          "wordA": "Jembatan Angker",
+          "wordB": "Terowongan Angker",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-083",
+          "wordA": "Sekolah Kosong",
+          "wordB": "Rumah Sakit Tua",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-084",
+          "wordA": "Kamar Hotel Berhantu",
+          "wordB": "Asrama Angker",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-085",
+          "wordA": "Rawa Gelap",
+          "wordB": "Gua Gelap",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-086",
+          "wordA": "Katakomba",
+          "wordB": "Makam Bawah Tanah",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-087",
+          "wordA": "Patung Gargoyle",
+          "wordB": "Patung Malaikat",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-088",
+          "wordA": "Ramalan Bintang",
+          "wordB": "Kartu Tarot",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-089",
+          "wordA": "Papan Ouija",
+          "wordB": "Bola Kristal",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-090",
+          "wordA": "Cermin Antik",
+          "wordB": "Lukisan Tua",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-091",
+          "wordA": "Lampu Minyak",
+          "wordB": "Lilin Altar",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-092",
+          "wordA": "Buku Mantra",
+          "wordB": "Naskah Kuno",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-093",
+          "wordA": "Sapu Terbang",
+          "wordB": "Karpet Ajaib",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-094",
+          "wordA": "Tongkat Sihir",
+          "wordB": "Tongkat Pusaka",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-095",
+          "wordA": "Jam Saku Antik",
+          "wordB": "Jam Dinding Tua",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-096",
+          "wordA": "Boneka Porselen",
+          "wordB": "Boneka Kain",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-097",
+          "wordA": "Rantai Besi",
+          "wordB": "Belenggu",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-098",
+          "wordA": "Pentagram",
+          "wordB": "Simbol Alkimia",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-099",
+          "wordA": "Topeng Plague Doctor",
+          "wordB": "Topeng Badut Seram",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-100",
+          "wordA": "Segitiga Bermuda",
+          "wordB": "Area 51",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-101",
+          "wordA": "Teori Konspirasi",
+          "wordB": "Legenda Urban",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-102",
+          "wordA": "Kultus",
+          "wordB": "Sekte Rahasia",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-103",
+          "wordA": "Uji Nyali",
+          "wordB": "Wisata Mistis",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-104",
+          "wordA": "Tanda Misterius",
+          "wordB": "Sandi Rahasia",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-105",
+          "wordA": "Kasus Dingin",
+          "wordB": "Pembunuhan Misterius",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-106",
+          "wordA": "Ilusi Optik",
+          "wordB": "Tipuan Kamera",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-107",
+          "wordA": "Aura",
+          "wordB": "Cakra",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-108",
+          "wordA": "Telepati",
+          "wordB": "Penerawangan",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-109",
+          "wordA": "Reinkarnasi",
+          "wordB": "Kehidupan Masa Lalu",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "mg-110",
+          "wordA": "Perjanjian Darah",
+          "wordB": "Sumpah Serapah",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "mg-111",
+          "wordA": "Gerbang Dunia Lain",
+          "wordB": "Portal Gaib",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "mg-112",
+          "wordA": "Bisikan Gaib",
+          "wordB": "Suara Aneh",
+          "difficulty": "Mudah"
         }
       ]
     },
     {
       "id": "tokoh",
       "name": "Tokoh",
-      "position": 9,
       "access": "premium",
+      "position": 9,
+      "replaced": [
+        {
+          "oldId": "tk-005",
+          "oldPair": "Hulk | Shrek",
+          "newId": "tk-031",
+          "newPair": "Shrek | Fiona",
+          "reason": "Hulk (superhero Marvel) dan Shrek (ogre dongeng rawa) hanya berbagi warna hijau dan tubuh besar sehingga petunjuk langsung terbelah di giliran pertama; Shrek | Fiona berbagi dunia dongeng, ras ogre hijau, dan tempat tinggal di rawa dengan ciri pembeda jelas."
+        },
+        {
+          "oldId": "tk-008",
+          "oldPair": "Tom | Jerry",
+          "newId": "tk-032",
+          "newPair": "Tom | Garfield",
+          "reason": "Tom (kucing pemburu) dan Jerry (tikus buruan) langsung terbelah oleh petunjuk spesies maupun peran di giliran pertama; Tom | Garfield sama-sama kucing kartun rumahan populer yang penuh ulah dengan sifat berbeda tajam."
+        },
+        {
+          "oldId": "tk-009",
+          "oldPair": "Doraemon | Nobita",
+          "newId": "tk-033",
+          "newPair": "Doraemon | Dorami",
+          "reason": "Doraemon (robot kucing masa depan) dan Nobita (anak SD manusia) terbelah seketika pada petunjuk dasar; Doraemon | Dorami sama-sama robot kucing abad ke-22 berkantong ajaib dengan warna, pita telinga, dan makanan favorit berbeda."
+        },
+        {
+          "oldId": "tk-010",
+          "oldPair": "Upin | Ipin",
+          "newId": "tk-034",
+          "newPair": "Jarjit | Mail",
+          "reason": "Upin dan Ipin terlalu identik sebagai anak kembar sehingga minim petunjuk pembeda bagi pemain kasual; Jarjit | Mail sama-sama teman sekelas TK Tadika Mesra yang ikonik namun mudah didebat lewat hobi berpantun vs berjualan."
+        },
+        {
+          "oldId": "tk-017",
+          "oldPair": "Aladdin | Peter Pan",
+          "newId": "tk-035",
+          "newPair": "Aladdin | Ali Baba",
+          "reason": "Aladdin (pemuda Timur Tengah berlampu ajaib) dan Peter Pan (bocah terbang Neverland) berbeda latar budaya dan usia secara drastis; Aladdin | Ali Baba sama-sama tokoh cerdik Kisah 1001 Malam dengan gua harta karun namun alur berbeda."
+        }
+      ],
       "pairs": [
         {
           "id": "tk-001",
@@ -1536,12 +5158,6 @@
           "difficulty": "Sulit"
         },
         {
-          "id": "tk-005",
-          "wordA": "Hulk",
-          "wordB": "Shrek",
-          "difficulty": "Sedang"
-        },
-        {
           "id": "tk-006",
           "wordA": "Thanos",
           "wordB": "Darth Vader",
@@ -1552,24 +5168,6 @@
           "wordA": "SpongeBob",
           "wordB": "Patrick",
           "difficulty": "Sedang"
-        },
-        {
-          "id": "tk-008",
-          "wordA": "Tom",
-          "wordB": "Jerry",
-          "difficulty": "Sulit"
-        },
-        {
-          "id": "tk-009",
-          "wordA": "Doraemon",
-          "wordB": "Nobita",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "tk-010",
-          "wordA": "Upin",
-          "wordB": "Ipin",
-          "difficulty": "Sulit"
         },
         {
           "id": "tk-011",
@@ -1605,12 +5203,6 @@
           "id": "tk-016",
           "wordA": "Mickey Mouse",
           "wordB": "Donald Duck",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "tk-017",
-          "wordA": "Aladdin",
-          "wordB": "Peter Pan",
           "difficulty": "Sedang"
         },
         {
@@ -1690,14 +5282,508 @@
           "wordA": "Gatotkaca",
           "wordB": "Hanoman",
           "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-031",
+          "wordA": "Shrek",
+          "wordB": "Fiona",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-032",
+          "wordA": "Tom",
+          "wordB": "Garfield",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-033",
+          "wordA": "Doraemon",
+          "wordB": "Dorami",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-034",
+          "wordA": "Jarjit",
+          "wordB": "Mail",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-035",
+          "wordA": "Aladdin",
+          "wordB": "Ali Baba",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-036",
+          "wordA": "Godzilla",
+          "wordB": "King Kong",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-037",
+          "wordA": "Nemo",
+          "wordB": "Dory",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-038",
+          "wordA": "Lightning McQueen",
+          "wordB": "Mater",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-039",
+          "wordA": "Ultraman",
+          "wordB": "Kamen Rider",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-040",
+          "wordA": "Upin",
+          "wordB": "Adit",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-041",
+          "wordA": "Optimus Prime",
+          "wordB": "Bumblebee",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-042",
+          "wordA": "Hulk",
+          "wordB": "Venom",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-043",
+          "wordA": "Ron Weasley",
+          "wordB": "Hermione Granger",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-044",
+          "wordA": "Groot",
+          "wordB": "Rocket Raccoon",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-045",
+          "wordA": "Shinchan",
+          "wordB": "Chibi Maruko-chan",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-046",
+          "wordA": "Sulley",
+          "wordB": "Mike Wazowski",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-047",
+          "wordA": "Timon",
+          "wordB": "Pumbaa",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-048",
+          "wordA": "Dracula",
+          "wordB": "Frankenstein",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-049",
+          "wordA": "Rambo",
+          "wordB": "Terminator",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-050",
+          "wordA": "Giant",
+          "wordB": "Suneo",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-051",
+          "wordA": "Winnie the Pooh",
+          "wordB": "Paddington",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-052",
+          "wordA": "Pac-Man",
+          "wordB": "Kirby",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-053",
+          "wordA": "Tweety",
+          "wordB": "Jerry",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "tk-054",
+          "wordA": "Dilan",
+          "wordB": "Rangga",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-055",
+          "wordA": "Wiro Sableng",
+          "wordB": "Si Buta dari Gua Hantu",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-056",
+          "wordA": "Timun Mas",
+          "wordB": "Bawang Putih",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-057",
+          "wordA": "Jaka Tarub",
+          "wordB": "Bandung Bondowoso",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-058",
+          "wordA": "Arjuna",
+          "wordB": "Bima",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-059",
+          "wordA": "Gundala",
+          "wordB": "Sri Asih",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-060",
+          "wordA": "Si Kabayan",
+          "wordB": "Abu Nawas",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-061",
+          "wordA": "Pak Ogah",
+          "wordB": "Bang Jarwo",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-062",
+          "wordA": "Thor",
+          "wordB": "Aquaman",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-063",
+          "wordA": "Wonder Woman",
+          "wordB": "Captain Marvel",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-064",
+          "wordA": "Joker",
+          "wordB": "Green Goblin",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-065",
+          "wordA": "Black Widow",
+          "wordB": "Hawkeye",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-066",
+          "wordA": "Catwoman",
+          "wordB": "Harley Quinn",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-067",
+          "wordA": "Ben 10",
+          "wordB": "BoBoiBoy",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-068",
+          "wordA": "Chucky",
+          "wordB": "Annabelle",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-069",
+          "wordA": "Tanjiro",
+          "wordB": "Zenitsu",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-070",
+          "wordA": "Sakura",
+          "wordB": "Hinata",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-071",
+          "wordA": "Gojo Satoru",
+          "wordB": "Levi Ackerman",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-072",
+          "wordA": "Vegeta",
+          "wordB": "Piccolo",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-073",
+          "wordA": "Stitch",
+          "wordB": "Toothless",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-074",
+          "wordA": "Simba",
+          "wordB": "Mufasa",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-075",
+          "wordA": "Baymax",
+          "wordB": "WALL-E",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-076",
+          "wordA": "Belle",
+          "wordB": "Jasmine",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-077",
+          "wordA": "Maleficent",
+          "wordB": "Ursula",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-078",
+          "wordA": "Squidward",
+          "wordB": "Mr. Krabs",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-079",
+          "wordA": "Bugs Bunny",
+          "wordB": "Daffy Duck",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-080",
+          "wordA": "Bowser",
+          "wordB": "Donkey Kong",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-081",
+          "wordA": "Si Unyil",
+          "wordB": "Si Bolang",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-082",
+          "wordA": "Indiana Jones",
+          "wordB": "Lara Croft",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-083",
+          "wordA": "Jack Sparrow",
+          "wordB": "Sinbad",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "tk-084",
+          "wordA": "Si Pitung",
+          "wordB": "Si Jampang",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-085",
+          "wordA": "Itachi",
+          "wordB": "Madara",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-086",
+          "wordA": "Nami",
+          "wordB": "Nico Robin",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-087",
+          "wordA": "Portgas D. Ace",
+          "wordB": "Sabo",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-088",
+          "wordA": "Eren Yeager",
+          "wordB": "Light Yagami",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-089",
+          "wordA": "Tsubasa Ozora",
+          "wordB": "Kojiro Hyuga",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-090",
+          "wordA": "The Flash",
+          "wordB": "Quicksilver",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-091",
+          "wordA": "Professor X",
+          "wordB": "Magneto",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-092",
+          "wordA": "Mei-Mei",
+          "wordB": "Susanti",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-093",
+          "wordA": "Tarzan",
+          "wordB": "Mowgli",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-094",
+          "wordA": "Kuromi",
+          "wordB": "Cinnamoroll",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-095",
+          "wordA": "Aang",
+          "wordB": "Korra",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-096",
+          "wordA": "Phineas",
+          "wordB": "Ferb",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-097",
+          "wordA": "Blossom",
+          "wordB": "Buttercup",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-098",
+          "wordA": "Dora",
+          "wordB": "Diego",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-099",
+          "wordA": "Zilong",
+          "wordB": "Alucard",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-100",
+          "wordA": "Ryu",
+          "wordB": "Ken",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-101",
+          "wordA": "Sub-Zero",
+          "wordB": "Scorpion",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-102",
+          "wordA": "Miya",
+          "wordB": "Layla",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-103",
+          "wordA": "Dumbledore",
+          "wordB": "Gandalf",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-104",
+          "wordA": "Draco Malfoy",
+          "wordB": "Severus Snape",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "tk-105",
+          "wordA": "James Bond",
+          "wordB": "John Wick",
+          "difficulty": "Sulit"
         }
       ]
     },
     {
       "id": "negara",
       "name": "Negara",
-      "position": 10,
       "access": "premium",
+      "position": 10,
+      "replaced": [
+        {
+          "oldId": "ng-005",
+          "oldPair": "Inggris | Jerman",
+          "newId": "ng-031",
+          "newPair": "Jerman | Austria",
+          "reason": "Inggris dan Jerman terlalu cepat terbelah antara monarki kepulauan berbahasa Inggris vs republik daratan Eropa Tengah; Jerman | Austria berbagi bahasa Jerman, Pegunungan Alpen, dan sejarah budaya Eropa Tengah."
+        },
+        {
+          "oldId": "ng-013",
+          "oldPair": "China | India",
+          "newId": "ng-032",
+          "newPair": "China | Taiwan",
+          "reason": "China dan India hanya berbagi populasi besar sedangkan budaya, bahasa, aksara, dan kuliner langsung terbelah di giliran pertama; China | Taiwan berbagi bahasa Mandarin, akar budaya Tionghoa, dan kawasan Asia Timur."
+        },
+        {
+          "oldId": "ng-017",
+          "oldPair": "Rusia | Finlandia",
+          "newId": "ng-033",
+          "newPair": "Rusia | Ukraina",
+          "reason": "Rusia (raksasa Slavia lintas benua) dan Finlandia (negara Nordik kecil) berbeda tajam dalam bahasa dan identitas budaya; Rusia | Ukraina berbagi akar Slavia Timur, aksara Sirilik, sejarah Uni Soviet, dan musim dingin Eropa Timur."
+        },
+        {
+          "oldId": "ng-018",
+          "oldPair": "Islandia | Irlandia",
+          "newId": "ng-034",
+          "newPair": "Inggris | Irlandia",
+          "reason": "Islandia dan Irlandia hanya mirip bunyi nama namun kontras secara geografi dan budaya (pulau vulkanik Arktik vs kepulauan hijau dekat Britania); Inggris | Irlandia berbagi kawasan Kepulauan Britania, bahasa Inggris, dan iklim sejuk berhujan."
+        },
+        {
+          "oldId": "ng-022",
+          "oldPair": "Filipina | Timor Leste",
+          "newId": "ng-035",
+          "newPair": "Indonesia | Filipina",
+          "reason": "Filipina dan Timor Leste timpang jauh dari segi skala negara dan sejarah; Indonesia | Filipina sama-sama negara kepulauan besar tropis ASEAN di Cincin Api Pasifik dengan rumpun budaya serumpun."
+        },
+        {
+          "oldId": "ng-029",
+          "oldPair": "Cile | Bolivia",
+          "newId": "ng-036",
+          "newPair": "Argentina | Uruguay",
+          "reason": "Bolivia kurang familier bagi pemain kasual Indonesia dan kontras dengan Cile yang bergaris pantai panjang; Argentina | Uruguay sama-sama tetangga Amerika Selatan berbahasa Spanyol dengan tradisi juara Piala Dunia."
+        }
+      ],
       "pairs": [
         {
           "id": "ng-001",
@@ -1722,12 +5808,6 @@
           "wordA": "Amerika Serikat",
           "wordB": "Kanada",
           "difficulty": "Sedang"
-        },
-        {
-          "id": "ng-005",
-          "wordA": "Inggris",
-          "wordB": "Jerman",
-          "difficulty": "Mudah"
         },
         {
           "id": "ng-006",
@@ -1772,12 +5852,6 @@
           "difficulty": "Sulit"
         },
         {
-          "id": "ng-013",
-          "wordA": "China",
-          "wordB": "India",
-          "difficulty": "Mudah"
-        },
-        {
           "id": "ng-014",
           "wordA": "Belanda",
           "wordB": "Belgia",
@@ -1796,18 +5870,6 @@
           "difficulty": "Sulit"
         },
         {
-          "id": "ng-017",
-          "wordA": "Rusia",
-          "wordB": "Finlandia",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "ng-018",
-          "wordA": "Islandia",
-          "wordB": "Irlandia",
-          "difficulty": "Sulit"
-        },
-        {
           "id": "ng-019",
           "wordA": "Afrika Selatan",
           "wordB": "Kenya",
@@ -1823,12 +5885,6 @@
           "id": "ng-021",
           "wordA": "Laos",
           "wordB": "Kamboja",
-          "difficulty": "Sedang"
-        },
-        {
-          "id": "ng-022",
-          "wordA": "Filipina",
-          "wordB": "Timor Leste",
           "difficulty": "Sedang"
         },
         {
@@ -1868,14 +5924,464 @@
           "difficulty": "Sulit"
         },
         {
-          "id": "ng-029",
-          "wordA": "Cile",
-          "wordB": "Bolivia",
+          "id": "ng-030",
+          "wordA": "Nigeria",
+          "wordB": "Ghana",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-031",
+          "wordA": "Jerman",
+          "wordB": "Austria",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-032",
+          "wordA": "China",
+          "wordB": "Taiwan",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-033",
+          "wordA": "Rusia",
+          "wordB": "Ukraina",
           "difficulty": "Sedang"
         },
         {
-          "id": "ng-030",
-          "wordA": "Nigeria",
+          "id": "ng-034",
+          "wordA": "Inggris",
+          "wordB": "Irlandia",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-035",
+          "wordA": "Indonesia",
+          "wordB": "Filipina",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-036",
+          "wordA": "Argentina",
+          "wordB": "Uruguay",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-037",
+          "wordA": "Jepang",
+          "wordB": "China",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-038",
+          "wordA": "Indonesia",
+          "wordB": "Thailand",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-039",
+          "wordA": "Inggris",
+          "wordB": "Prancis",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-040",
+          "wordA": "Mesir",
+          "wordB": "Tunisia",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-041",
+          "wordA": "Amerika Serikat",
+          "wordB": "Meksiko",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-042",
+          "wordA": "Spanyol",
+          "wordB": "Italia",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-043",
+          "wordA": "Singapura",
+          "wordB": "Malaysia",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-044",
+          "wordA": "Korea Selatan",
+          "wordB": "Korea Utara",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-045",
+          "wordA": "India",
+          "wordB": "Sri Lanka",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-046",
+          "wordA": "Argentina",
+          "wordB": "Kolombia",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-047",
+          "wordA": "Arab Saudi",
+          "wordB": "Irak",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-048",
+          "wordA": "Jerman",
+          "wordB": "Prancis",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-049",
+          "wordA": "Brasil",
+          "wordB": "Peru",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-050",
+          "wordA": "Malaysia",
+          "wordB": "Filipina",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-051",
+          "wordA": "Jerman",
+          "wordB": "Swiss",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-052",
+          "wordA": "Belanda",
+          "wordB": "Inggris",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-053",
+          "wordA": "Vietnam",
+          "wordB": "Filipina",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-054",
+          "wordA": "Swiss",
+          "wordB": "Prancis",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-055",
+          "wordA": "India",
+          "wordB": "Nepal",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-056",
+          "wordA": "Yunani",
+          "wordB": "Italia",
+          "difficulty": "Mudah"
+        },
+        {
+          "id": "ng-057",
+          "wordA": "Malaysia",
+          "wordB": "Brunei",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-058",
+          "wordA": "Thailand",
+          "wordB": "Kamboja",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-059",
+          "wordA": "Myanmar",
+          "wordB": "Thailand",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-060",
+          "wordA": "Vietnam",
+          "wordB": "Kamboja",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-061",
+          "wordA": "Papua Nugini",
+          "wordB": "Timor Leste",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-062",
+          "wordA": "Papua Nugini",
+          "wordB": "Fiji",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-063",
+          "wordA": "Jepang",
+          "wordB": "Taiwan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-064",
+          "wordA": "Korea Selatan",
+          "wordB": "Taiwan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-065",
+          "wordA": "China",
+          "wordB": "Mongolia",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-066",
+          "wordA": "India",
+          "wordB": "Pakistan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-067",
+          "wordA": "Pakistan",
+          "wordB": "Afganistan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-068",
+          "wordA": "Kazakhstan",
+          "wordB": "Uzbekistan",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-069",
+          "wordA": "Vietnam",
+          "wordB": "Laos",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-070",
+          "wordA": "Arab Saudi",
+          "wordB": "Uni Emirat Arab",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-071",
+          "wordA": "Yordania",
+          "wordB": "Palestina",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-072",
+          "wordA": "Arab Saudi",
+          "wordB": "Yordania",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-073",
+          "wordA": "Lebanon",
+          "wordB": "Suriah",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-074",
+          "wordA": "Turki",
+          "wordB": "Iran",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-075",
+          "wordA": "Yaman",
+          "wordB": "Oman",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-076",
+          "wordA": "Inggris",
+          "wordB": "Skotlandia",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-077",
+          "wordA": "Jerman",
+          "wordB": "Belanda",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-078",
+          "wordA": "Denmark",
+          "wordB": "Swedia",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-079",
+          "wordA": "Finlandia",
+          "wordB": "Norwegia",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-080",
+          "wordA": "Islandia",
+          "wordB": "Norwegia",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-081",
+          "wordA": "Polandia",
+          "wordB": "Ukraina",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-082",
+          "wordA": "Kroasia",
+          "wordB": "Serbia",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-083",
+          "wordA": "Rumania",
+          "wordB": "Hungaria",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-084",
+          "wordA": "Vatikan",
+          "wordB": "Monako",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-085",
+          "wordA": "Brasil",
+          "wordB": "Kolombia",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-086",
+          "wordA": "Kolombia",
+          "wordB": "Venezuela",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-087",
+          "wordA": "Cile",
+          "wordB": "Argentina",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-088",
+          "wordA": "Kuba",
+          "wordB": "Jamaika",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-089",
+          "wordA": "Meksiko",
+          "wordB": "Kuba",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-090",
+          "wordA": "Maroko",
+          "wordB": "Aljazair",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-091",
+          "wordA": "Portugal",
+          "wordB": "Italia",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-092",
+          "wordA": "Kamerun",
+          "wordB": "Senegal",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-093",
+          "wordA": "Kenya",
+          "wordB": "Tanzania",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-094",
+          "wordA": "Afrika Selatan",
+          "wordB": "Madagaskar",
+          "difficulty": "Sedang"
+        },
+        {
+          "id": "ng-095",
+          "wordA": "India",
+          "wordB": "Bangladesh",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-096",
+          "wordA": "Qatar",
+          "wordB": "Bahrain",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-097",
+          "wordA": "Kuwait",
+          "wordB": "Uni Emirat Arab",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-098",
+          "wordA": "Tunisia",
+          "wordB": "Aljazair",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-099",
+          "wordA": "Denmark",
+          "wordB": "Norwegia",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-100",
+          "wordA": "Swedia",
+          "wordB": "Finlandia",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-101",
+          "wordA": "Ceko",
+          "wordB": "Slowakia",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-102",
+          "wordA": "Belgia",
+          "wordB": "Luksemburg",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-103",
+          "wordA": "Rusia",
+          "wordB": "Belarus",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-104",
+          "wordA": "Peru",
+          "wordB": "Ekuador",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-105",
+          "wordA": "Kosta Rika",
+          "wordB": "Panama",
+          "difficulty": "Sulit"
+        },
+        {
+          "id": "ng-106",
+          "wordA": "Pantai Gading",
           "wordB": "Ghana",
           "difficulty": "Sulit"
         }

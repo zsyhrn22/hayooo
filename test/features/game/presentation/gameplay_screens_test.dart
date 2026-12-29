@@ -180,9 +180,10 @@ void main() {
     );
     expect(find.text(AppStrings.tableActiveCount(2)), findsOneWidget);
     expect(find.text('00:00'), findsNothing);
+    expect(find.text('Ayu'), findsOneWidget);
     expect(
-      find.textContaining(AppStrings.tableFirstSpeakerLabel),
-      findsNothing,
+      find.bySemanticsLabel(AppStrings.tableSeatCurrentSemantics('Ayu')),
+      findsOneWidget,
     );
     expect(find.text(AppStrings.tableOutPlayersHeader), findsNothing);
 

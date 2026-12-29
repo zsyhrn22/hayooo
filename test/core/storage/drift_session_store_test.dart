@@ -30,7 +30,7 @@ WordBankBundle bank(int version, List<WordPair> pairs) => WordBankBundle(
 
 void main() {
   test('version 1 keeps its active round and roster on upgrade', () async {
-    final engine = RoundEngine(SequenceRandom([0, 0, 6, 5, 4, 3, 2, 1, 0]));
+    final engine = RoundEngine(SequenceRandom([0, 0, 6, 5, 4, 3, 2, 1, 0, 0]));
     final directory = Directory.systemTemp.createTempSync('hayooo-migration-');
     addTearDown(() => directory.deleteSync(recursive: true));
     final file = File('${directory.path}/hayooo.sqlite');
@@ -83,6 +83,9 @@ void main() {
       await legacy.customStatement(
         'ALTER TABLE sessions_v1 RENAME TO sessions',
       );
+      await legacy.customStatement(
+        'ALTER TABLE rounds DROP COLUMN jester_uses_similar_word',
+      );
       await legacy.customStatement('PRAGMA user_version = 1');
     });
     await legacy.close();
@@ -123,11 +126,7 @@ void main() {
       db = HayoooDatabase(NativeDatabase.memory());
       addTearDown(db.close);
       store = DriftSessionStore(db);
-      engine = RoundEngine(
-        SequenceRandom([
-          for (var i = 0; i < 3; i++) ...[0, 0, 6, 5, 4, 3, 2, 1, 0],
-        ]),
-      );
+      engine = RoundEngine(SequenceRandom([]));
       controller = reload();
       await store.syncBank(bank(1, [pair, other]));
       await store.saveSetup(
@@ -141,7 +140,14 @@ void main() {
       );
     });
 
-    Future<void> start([String id = 'r']) async {
+    Future<void> start([
+      String id = 'r',
+      List<int> restartSpeakers = const [],
+    ]) async {
+      engine = RoundEngine(
+        SequenceRandom([0, 0, 6, 5, 4, 3, 2, 1, 0, 1, ...restartSpeakers]),
+      );
+      controller = reload();
       expect(
         await controller.startRound(
           id: id,
@@ -220,10 +226,11 @@ void main() {
     test(
       'deal, mandatory Reaper pull, score commit and replay survive reload',
       () async {
-        await start();
+        await start('r', [3]);
         final frozen = (await store.load()).activeRound!;
         expect(frozen.roles['p6'], Role.reaper);
         expect(frozen.roles['p3'], Role.vampire);
+        expect(frozen.cardForSeat(5), (word: pair.b, label: Role.jester));
         await deal();
         await controller.pauseTimer();
         await recover();
@@ -231,6 +238,9 @@ void main() {
         await choose('p4');
         await confirm();
         await advance();
+        expect((controller.view! as TableView).firstSpeakerName, 'Nama 5');
+        await recover();
+        expect((controller.view! as TableView).firstSpeakerName, 'Nama 5');
         await choose('p6');
         await confirm();
         await advance();
@@ -243,13 +253,14 @@ void main() {
         await recover();
         expect((controller.view! as RevealView).isPulled, isTrue);
         final active = (await store.load()).activeRound!;
+        expect(active.cardForSeat(5), frozen.cardForSeat(5));
         expect(active.turns, const [
           Turn(picked: 'p4'),
           Turn(picked: 'p6', pulled: 'p3'),
         ]);
         expect(active.winner, Faction.good);
         expect(active.roles, frozen.roles);
-        expect(active.firstSpeaker, frozen.firstSpeaker);
+        expect(active.currentSpeaker, 'p5');
         await advance();
         expect((controller.view! as WinSplashView).reaperPulledLast, isTrue);
         expect((await store.load()).completedResults, isEmpty);
@@ -278,7 +289,7 @@ void main() {
     test(
       'cancel erases the deal but excludes leaked pair on pool rollover',
       () async {
-        await start();
+        await start('r', [0]);
         await deal();
         await choose('p0');
         await confirm();

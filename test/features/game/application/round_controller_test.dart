@@ -23,12 +23,16 @@ class _DelayedStore extends InMemorySessionStore {
   }
 }
 
-SessionSnapshot _snapshot(Game game) => SessionSnapshot(
+SessionSnapshot _snapshot(
+  Game game, {
+  List<RoundResult> completedResults = const [],
+}) => SessionSnapshot(
   players: game.state.players,
   config: game.state.config,
   timer: game.state.timer,
   activeRound: game.state,
   sessionRevision: game.rev,
+  completedResults: completedResults,
 );
 
 void main() {
@@ -155,7 +159,7 @@ void main() {
   test(
     'Reaper pull reveals only eliminated players, Jester pull is ordinary',
     () async {
-      game.deal();
+      game = Game(7, restartSpeakers: [1])..deal();
       await restore();
       controller.beginElimination();
       expect((controller.view! as EliminatePickView).candidate, isNull);
@@ -180,6 +184,7 @@ void main() {
         Role.reaper,
       ]);
       expect(table.activePlayers, roster(5));
+      expect(table.firstSpeakerName, 'Nama 2');
     },
   );
 
@@ -202,12 +207,54 @@ void main() {
       expect(result.category, category);
       expect(result.roles, game.state.roles);
       expect(result.scores[5].total, 200);
+      expect((await store.load()).completedResults, [result]);
+      expect(
+        result.scores.where((score) => !score.won).map((s) => s.total),
+        everyElement(0),
+      );
       await send(ShowScores(expectedRevision: controller.revision));
       expect(controller.view, isNull);
       expect((await store.load()).activeRound, isNull);
       await store.resetSessionKeepPlayers(controller.revision);
       expect((await store.load()).completedResults, isEmpty);
       expect((await store.load()).players, roster(7));
+    },
+  );
+
+  test(
+    'restores the committed result from before the Jester rule changed',
+    () async {
+      game
+        ..deal()
+        ..pick(Role.jester)
+        ..advance();
+      final savedResult = RoundResult(
+        roundId: game.state.id,
+        winner: Faction.solo,
+        original: pair.a,
+        similar: pair.b,
+        category: category,
+        roles: game.state.roles,
+        scores: [
+          for (final player in game.state.players)
+            ScoreDelta(
+              playerId: player.id,
+              won: game.state.roles[player.id] == Role.jester,
+              base: game.state.roles[player.id] == Role.jester ? 200 : 0,
+              survival: switch (game.state.roles[player.id]) {
+                Role.vampire => 20,
+                Role.phantom => 30,
+                _ => 0,
+              },
+              clean: 0,
+              pull: 0,
+            ),
+        ],
+      );
+      await restore(
+        InMemorySessionStore(_snapshot(game, completedResults: [savedResult])),
+      );
+      expect((controller.view! as ResultView).result, savedResult);
     },
   );
 
@@ -233,10 +280,45 @@ void main() {
     expect((controller.view! as TableView).timerRemainingMs, 10000);
   });
 
+  testWidgets('timer expiry starts the next active player automatically', (
+    tester,
+  ) async {
+    game = Game(
+      7,
+      speaker: 4,
+      timer: TimerDuration.seconds10,
+      restartSpeakers: [0],
+    )..deal();
+    game
+      ..send(ChooseTarget('p1', expectedRevision: game.rev))
+      ..confirm()
+      ..advance();
+    await restore();
+    controller.startTimer();
+
+    for (final seat in [2, 3]) {
+      clock.time += const Duration(seconds: 10);
+      await tester.pump(const Duration(milliseconds: 100));
+      final table = controller.view! as TableView;
+      expect(table.firstSpeakerName, 'Nama $seat');
+      expect(table.isTimerRunning, isTrue);
+      expect(table.timerRemainingMs, 10000);
+      final saved = (await store.load()).activeRound!;
+      expect(saved.currentSpeaker, 'p$seat');
+      expect(saved.turns, [const Turn(picked: 'p1')]);
+    }
+
+    expect((controller.view! as TableView).timerExpirations, 2);
+    await controller.pauseTimer();
+    clock.time += const Duration(seconds: 20);
+    await tester.pump(const Duration(seconds: 20));
+    expect((await store.load()).activeRound!.currentSpeaker, 'p3');
+  });
+
   test(
     'nextSpeaker skips eliminated players and starts a fresh countdown',
     () async {
-      game.deal();
+      game = Game(7, speaker: 4, timer: TimerDuration.seconds10)..deal();
       // Eliminate seat 1 (Nama 1) so turn jumps from Nama 0 -> Nama 2.
       final second = game.state.players[1];
       await restore();

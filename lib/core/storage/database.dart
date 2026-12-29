@@ -27,8 +27,14 @@ class HayoooDatabase extends _$HayoooDatabase {
     : super(executor ?? driftDatabase(name: 'hayooo'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
-  MigrationStrategy get migration => migrations(this, sessions, sessions.title);
+  MigrationStrategy get migration => migrations(
+    this,
+    sessions,
+    sessions.title,
+    rounds,
+    rounds.jesterUsesSimilarWord,
+  );
 }

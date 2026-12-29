@@ -19,7 +19,7 @@ import 'package:hayooo/features/premium/data/entitlement_cache.dart';
 import 'package:hayooo/main.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../features/game/domain/fixtures.dart' show Game;
+import '../features/game/domain/fixtures.dart' show Game, SequenceRandom;
 
 class _FakeClock implements Clock {
   @override
@@ -103,6 +103,7 @@ Future<void> _pumpApp(
   WidgetTester tester,
   SessionStore store, {
   SoundEngine? soundEngine,
+  RandomSource? random,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -110,7 +111,7 @@ Future<void> _pumpApp(
         sessionStoreProvider.overrideWithValue(store),
         assetWordBankProvider.overrideWithValue(_InMemoryWordBank()),
         clockProvider.overrideWithValue(_FakeClock()),
-        randomSourceProvider.overrideWithValue(_FixedRandom()),
+        randomSourceProvider.overrideWithValue(random ?? _FixedRandom()),
         privacyShieldProvider.overrideWithValue(const NoopPrivacyShield()),
         soundEngineProvider.overrideWithValue(soundEngine ?? NoopSoundEngine()),
         billingGatewayProvider.overrideWithValue(_FakeBillingGateway()),
@@ -147,7 +148,12 @@ void main() {
 
       final store = InMemorySessionStore();
       final sound = NoopSoundEngine();
-      await _pumpApp(tester, store, soundEngine: sound);
+      await _pumpApp(
+        tester,
+        store,
+        soundEngine: sound,
+        random: SequenceRandom([0, 0, 0, 0, 1]),
+      );
 
       // Settle Splash -> Home (P02).
       await tester.pumpAndSettle();
@@ -255,6 +261,10 @@ void main() {
 
       // Now on Table (P23). Go to Eliminate (P26).
       expect(find.text(AppStrings.tableTitle), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(AppStrings.tableSeatCurrentSemantics('Budi')),
+        findsOneWidget,
+      );
       await tester.tap(find.byTooltip(AppStrings.back));
       await tester.pumpAndSettle();
       await tester.tap(find.text(AppStrings.homeHowToPlay));
@@ -334,7 +344,11 @@ void main() {
             setupStep: SetupStep.category,
           ),
         );
-        await _pumpApp(tester, store);
+        await _pumpApp(
+          tester,
+          store,
+          random: reaper ? null : SequenceRandom([2]),
+        );
         await tester.pumpAndSettle();
         await tester.tap(find.text(AppStrings.homeResumeSession));
         await tester.pumpAndSettle();
@@ -361,6 +375,17 @@ void main() {
           reaper ? RoundPhase.revealPulledRole : RoundPhase.revealRole,
         );
         expect(saved.turns.last.pulled ?? saved.turns.last.picked, target.id);
+        if (!reaper) {
+          await tester.tap(find.text(AppStrings.next));
+          await tester.pumpAndSettle();
+          expect(
+            find.bySemanticsLabel(
+              AppStrings.tableSeatCurrentSemantics('Nama 4'),
+            ),
+            findsOneWidget,
+          );
+          expect((await store.load()).activeRound!.currentSpeaker, 'p4');
+        }
       },
     );
   }

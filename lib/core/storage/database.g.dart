@@ -2502,6 +2502,21 @@ class $RoundsTable extends Rounds with TableInfo<$RoundsTable, Round> {
       'CHECK ("a_is_original" IN (0, 1))',
     ),
   );
+  static const VerificationMeta _jesterUsesSimilarWordMeta =
+      const VerificationMeta('jesterUsesSimilarWord');
+  @override
+  late final GeneratedColumn<bool> jesterUsesSimilarWord =
+      GeneratedColumn<bool>(
+        'jester_uses_similar_word',
+        aliasedName,
+        false,
+        type: DriftSqlType.bool,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("jester_uses_similar_word" IN (0, 1))',
+        ),
+        defaultValue: const Constant(false),
+      );
   static const VerificationMeta _statusMeta = const VerificationMeta('status');
   @override
   late final GeneratedColumn<String> status = GeneratedColumn<String>(
@@ -2527,6 +2542,7 @@ class $RoundsTable extends Rounds with TableInfo<$RoundsTable, Round> {
     attempt,
     pairId,
     aIsOriginal,
+    jesterUsesSimilarWord,
     status,
     winner,
   ];
@@ -2582,6 +2598,15 @@ class $RoundsTable extends Rounds with TableInfo<$RoundsTable, Round> {
     } else if (isInserting) {
       context.missing(_aIsOriginalMeta);
     }
+    if (data.containsKey('jester_uses_similar_word')) {
+      context.handle(
+        _jesterUsesSimilarWordMeta,
+        jesterUsesSimilarWord.isAcceptableOrUnknown(
+          data['jester_uses_similar_word']!,
+          _jesterUsesSimilarWordMeta,
+        ),
+      );
+    }
     if (data.containsKey('status')) {
       context.handle(
         _statusMeta,
@@ -2630,6 +2655,10 @@ class $RoundsTable extends Rounds with TableInfo<$RoundsTable, Round> {
         DriftSqlType.bool,
         data['${effectivePrefix}a_is_original'],
       )!,
+      jesterUsesSimilarWord: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}jester_uses_similar_word'],
+      )!,
       status: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}status'],
@@ -2653,6 +2682,7 @@ class Round extends DataClass implements Insertable<Round> {
   final int attempt;
   final String pairId;
   final bool aIsOriginal;
+  final bool jesterUsesSimilarWord;
   final String status;
   final String? winner;
   const Round({
@@ -2661,6 +2691,7 @@ class Round extends DataClass implements Insertable<Round> {
     required this.attempt,
     required this.pairId,
     required this.aIsOriginal,
+    required this.jesterUsesSimilarWord,
     required this.status,
     this.winner,
   });
@@ -2672,6 +2703,7 @@ class Round extends DataClass implements Insertable<Round> {
     map['attempt'] = Variable<int>(attempt);
     map['pair_id'] = Variable<String>(pairId);
     map['a_is_original'] = Variable<bool>(aIsOriginal);
+    map['jester_uses_similar_word'] = Variable<bool>(jesterUsesSimilarWord);
     map['status'] = Variable<String>(status);
     if (!nullToAbsent || winner != null) {
       map['winner'] = Variable<String>(winner);
@@ -2686,6 +2718,7 @@ class Round extends DataClass implements Insertable<Round> {
       attempt: Value(attempt),
       pairId: Value(pairId),
       aIsOriginal: Value(aIsOriginal),
+      jesterUsesSimilarWord: Value(jesterUsesSimilarWord),
       status: Value(status),
       winner: winner == null && nullToAbsent
           ? const Value.absent()
@@ -2704,6 +2737,9 @@ class Round extends DataClass implements Insertable<Round> {
       attempt: serializer.fromJson<int>(json['attempt']),
       pairId: serializer.fromJson<String>(json['pairId']),
       aIsOriginal: serializer.fromJson<bool>(json['aIsOriginal']),
+      jesterUsesSimilarWord: serializer.fromJson<bool>(
+        json['jesterUsesSimilarWord'],
+      ),
       status: serializer.fromJson<String>(json['status']),
       winner: serializer.fromJson<String?>(json['winner']),
     );
@@ -2717,6 +2753,7 @@ class Round extends DataClass implements Insertable<Round> {
       'attempt': serializer.toJson<int>(attempt),
       'pairId': serializer.toJson<String>(pairId),
       'aIsOriginal': serializer.toJson<bool>(aIsOriginal),
+      'jesterUsesSimilarWord': serializer.toJson<bool>(jesterUsesSimilarWord),
       'status': serializer.toJson<String>(status),
       'winner': serializer.toJson<String?>(winner),
     };
@@ -2728,6 +2765,7 @@ class Round extends DataClass implements Insertable<Round> {
     int? attempt,
     String? pairId,
     bool? aIsOriginal,
+    bool? jesterUsesSimilarWord,
     String? status,
     Value<String?> winner = const Value.absent(),
   }) => Round(
@@ -2736,6 +2774,7 @@ class Round extends DataClass implements Insertable<Round> {
     attempt: attempt ?? this.attempt,
     pairId: pairId ?? this.pairId,
     aIsOriginal: aIsOriginal ?? this.aIsOriginal,
+    jesterUsesSimilarWord: jesterUsesSimilarWord ?? this.jesterUsesSimilarWord,
     status: status ?? this.status,
     winner: winner.present ? winner.value : this.winner,
   );
@@ -2748,6 +2787,9 @@ class Round extends DataClass implements Insertable<Round> {
       aIsOriginal: data.aIsOriginal.present
           ? data.aIsOriginal.value
           : this.aIsOriginal,
+      jesterUsesSimilarWord: data.jesterUsesSimilarWord.present
+          ? data.jesterUsesSimilarWord.value
+          : this.jesterUsesSimilarWord,
       status: data.status.present ? data.status.value : this.status,
       winner: data.winner.present ? data.winner.value : this.winner,
     );
@@ -2761,6 +2803,7 @@ class Round extends DataClass implements Insertable<Round> {
           ..write('attempt: $attempt, ')
           ..write('pairId: $pairId, ')
           ..write('aIsOriginal: $aIsOriginal, ')
+          ..write('jesterUsesSimilarWord: $jesterUsesSimilarWord, ')
           ..write('status: $status, ')
           ..write('winner: $winner')
           ..write(')'))
@@ -2768,8 +2811,16 @@ class Round extends DataClass implements Insertable<Round> {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, sessionId, attempt, pairId, aIsOriginal, status, winner);
+  int get hashCode => Object.hash(
+    id,
+    sessionId,
+    attempt,
+    pairId,
+    aIsOriginal,
+    jesterUsesSimilarWord,
+    status,
+    winner,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -2779,6 +2830,7 @@ class Round extends DataClass implements Insertable<Round> {
           other.attempt == this.attempt &&
           other.pairId == this.pairId &&
           other.aIsOriginal == this.aIsOriginal &&
+          other.jesterUsesSimilarWord == this.jesterUsesSimilarWord &&
           other.status == this.status &&
           other.winner == this.winner);
 }
@@ -2789,6 +2841,7 @@ class RoundsCompanion extends UpdateCompanion<Round> {
   final Value<int> attempt;
   final Value<String> pairId;
   final Value<bool> aIsOriginal;
+  final Value<bool> jesterUsesSimilarWord;
   final Value<String> status;
   final Value<String?> winner;
   final Value<int> rowid;
@@ -2798,6 +2851,7 @@ class RoundsCompanion extends UpdateCompanion<Round> {
     this.attempt = const Value.absent(),
     this.pairId = const Value.absent(),
     this.aIsOriginal = const Value.absent(),
+    this.jesterUsesSimilarWord = const Value.absent(),
     this.status = const Value.absent(),
     this.winner = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -2808,6 +2862,7 @@ class RoundsCompanion extends UpdateCompanion<Round> {
     required int attempt,
     required String pairId,
     required bool aIsOriginal,
+    this.jesterUsesSimilarWord = const Value.absent(),
     required String status,
     this.winner = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -2823,6 +2878,7 @@ class RoundsCompanion extends UpdateCompanion<Round> {
     Expression<int>? attempt,
     Expression<String>? pairId,
     Expression<bool>? aIsOriginal,
+    Expression<bool>? jesterUsesSimilarWord,
     Expression<String>? status,
     Expression<String>? winner,
     Expression<int>? rowid,
@@ -2833,6 +2889,8 @@ class RoundsCompanion extends UpdateCompanion<Round> {
       if (attempt != null) 'attempt': attempt,
       if (pairId != null) 'pair_id': pairId,
       if (aIsOriginal != null) 'a_is_original': aIsOriginal,
+      if (jesterUsesSimilarWord != null)
+        'jester_uses_similar_word': jesterUsesSimilarWord,
       if (status != null) 'status': status,
       if (winner != null) 'winner': winner,
       if (rowid != null) 'rowid': rowid,
@@ -2845,6 +2903,7 @@ class RoundsCompanion extends UpdateCompanion<Round> {
     Value<int>? attempt,
     Value<String>? pairId,
     Value<bool>? aIsOriginal,
+    Value<bool>? jesterUsesSimilarWord,
     Value<String>? status,
     Value<String?>? winner,
     Value<int>? rowid,
@@ -2855,6 +2914,8 @@ class RoundsCompanion extends UpdateCompanion<Round> {
       attempt: attempt ?? this.attempt,
       pairId: pairId ?? this.pairId,
       aIsOriginal: aIsOriginal ?? this.aIsOriginal,
+      jesterUsesSimilarWord:
+          jesterUsesSimilarWord ?? this.jesterUsesSimilarWord,
       status: status ?? this.status,
       winner: winner ?? this.winner,
       rowid: rowid ?? this.rowid,
@@ -2879,6 +2940,11 @@ class RoundsCompanion extends UpdateCompanion<Round> {
     if (aIsOriginal.present) {
       map['a_is_original'] = Variable<bool>(aIsOriginal.value);
     }
+    if (jesterUsesSimilarWord.present) {
+      map['jester_uses_similar_word'] = Variable<bool>(
+        jesterUsesSimilarWord.value,
+      );
+    }
     if (status.present) {
       map['status'] = Variable<String>(status.value);
     }
@@ -2899,6 +2965,7 @@ class RoundsCompanion extends UpdateCompanion<Round> {
           ..write('attempt: $attempt, ')
           ..write('pairId: $pairId, ')
           ..write('aIsOriginal: $aIsOriginal, ')
+          ..write('jesterUsesSimilarWord: $jesterUsesSimilarWord, ')
           ..write('status: $status, ')
           ..write('winner: $winner, ')
           ..write('rowid: $rowid')
@@ -8041,6 +8108,7 @@ typedef $$RoundsTableCreateCompanionBuilder = RoundsCompanion Function({
   required int attempt,
   required String pairId,
   required bool aIsOriginal,
+  Value<bool> jesterUsesSimilarWord,
   required String status,
   Value<String?> winner,
   Value<int> rowid,
@@ -8051,6 +8119,7 @@ typedef $$RoundsTableUpdateCompanionBuilder = RoundsCompanion Function({
   Value<int> attempt,
   Value<String> pairId,
   Value<bool> aIsOriginal,
+  Value<bool> jesterUsesSimilarWord,
   Value<String> status,
   Value<String?> winner,
   Value<int> rowid,
@@ -8153,6 +8222,11 @@ class $$RoundsTableFilterComposer
 
   ColumnFilters<bool> get aIsOriginal => $composableBuilder(
     column: $table.aIsOriginal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get jesterUsesSimilarWord => $composableBuilder(
+    column: $table.jesterUsesSimilarWord,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8287,6 +8361,11 @@ class $$RoundsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get jesterUsesSimilarWord => $composableBuilder(
+    column: $table.jesterUsesSimilarWord,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get status => $composableBuilder(
     column: $table.status,
     builder: (column) => ColumnOrderings(column),
@@ -8361,6 +8440,11 @@ class $$RoundsTableAnnotationComposer
 
   GeneratedColumn<bool> get aIsOriginal => $composableBuilder(
     column: $table.aIsOriginal,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get jesterUsesSimilarWord => $composableBuilder(
+    column: $table.jesterUsesSimilarWord,
     builder: (column) => column,
   );
 
@@ -8505,6 +8589,7 @@ class $$RoundsTableTableManager
                 Value<int> attempt = const Value.absent(),
                 Value<String> pairId = const Value.absent(),
                 Value<bool> aIsOriginal = const Value.absent(),
+                Value<bool> jesterUsesSimilarWord = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<String?> winner = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -8514,6 +8599,7 @@ class $$RoundsTableTableManager
                 attempt: attempt,
                 pairId: pairId,
                 aIsOriginal: aIsOriginal,
+                jesterUsesSimilarWord: jesterUsesSimilarWord,
                 status: status,
                 winner: winner,
                 rowid: rowid,
@@ -8525,6 +8611,7 @@ class $$RoundsTableTableManager
                 required int attempt,
                 required String pairId,
                 required bool aIsOriginal,
+                Value<bool> jesterUsesSimilarWord = const Value.absent(),
                 required String status,
                 Value<String?> winner = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -8534,6 +8621,7 @@ class $$RoundsTableTableManager
                 attempt: attempt,
                 pairId: pairId,
                 aIsOriginal: aIsOriginal,
+                jesterUsesSimilarWord: jesterUsesSimilarWord,
                 status: status,
                 winner: winner,
                 rowid: rowid,

@@ -109,7 +109,9 @@ class HayoooLifecycleGuard extends ChangeNotifier with WidgetsBindingObserver {
       } else if (roundController.phase == RoundPhase.tableClue) {
         final currentView = roundController.view;
         if (currentView is TableView &&
-            (currentView.isTimerRunning || roundController.isBusy)) {
+            (currentView.isTimerRunning ||
+                currentView.isTimeUp ||
+                roundController.isBusy)) {
           unawaited(roundController.pauseTimer());
         }
       }

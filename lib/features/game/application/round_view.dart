@@ -59,23 +59,27 @@ final class TableView extends RoundView {
   new({
     required this.roundNumber,
     required this.firstSpeakerName,
+    required this.currentSpeakerId,
     required List<Player> activePlayers,
     required List<EliminatedPlayer> eliminatedPlayers,
     required this.timerDuration,
     required this.timerRemainingMs,
     required this.isTimerRunning,
     required this.isTimeUp,
+    required this.timerExpirations,
   }) : activePlayers = List.unmodifiable(activePlayers),
        eliminatedPlayers = List.unmodifiable(eliminatedPlayers);
 
   final int roundNumber;
   final String firstSpeakerName;
+  final String currentSpeakerId;
   final List<Player> activePlayers;
   final List<EliminatedPlayer> eliminatedPlayers;
   final TimerDuration timerDuration;
   final int timerRemainingMs;
   final bool isTimerRunning;
   final bool isTimeUp;
+  final int timerExpirations;
 }
 
 final class EliminatePickView extends RoundView {

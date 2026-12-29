@@ -31,6 +31,7 @@ RoundResult calculateRoundResult(RoundState state) {
     }
   }
 
+  final awardBonuses = winner != Faction.solo;
   final clean =
       winner == Faction.good &&
       !survived.keys.any((id) => state.roles[id]!.faction == Faction.good);
@@ -45,7 +46,9 @@ RoundResult calculateRoundResult(RoundState state) {
       Role.phantom => 180,
       Role.jester => 200,
     };
-    final count = min(survived[player.id] ?? state.turns.length, 4);
+    final count = awardBonuses
+        ? min(survived[player.id] ?? state.turns.length, 4)
+        : 0;
     return ScoreDelta(
       playerId: player.id,
       won: won,
@@ -56,7 +59,7 @@ RoundResult calculateRoundResult(RoundState state) {
         _ => 0,
       },
       clean: clean && won ? 40 : 0,
-      pull: role == Role.reaper ? pullBonus : 0,
+      pull: awardBonuses && role == Role.reaper ? pullBonus : 0,
     );
   }
 

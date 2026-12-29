@@ -46,7 +46,7 @@ final class AssetJsonWordBank implements WordBankRepository {
       final id = _text(item['id']).trim();
       final position = _require<int>(item['position']);
       final words = _require<List<dynamic>>(item['pairs']);
-      if (!ids.add(id) || !positions.add(position) || words.length != 30) {
+      if (!ids.add(id) || !positions.add(position) || words.length != 100) {
         throw const FormatException();
       }
       categories.add(
